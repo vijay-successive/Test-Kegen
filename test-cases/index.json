@@ -30,7 +30,16 @@
       "test_case_count": 17,
       "positive_count": 10,
       "negative_count": 7,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "filter",
+        "search",
+        "sort",
+        "assign"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 14,
@@ -46,7 +55,11 @@
       "test_case_count": 17,
       "positive_count": 10,
       "negative_count": 7,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read",
+        "update"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 12,
@@ -62,7 +75,12 @@
       "test_case_count": 12,
       "positive_count": 7,
       "negative_count": 5,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 10,
@@ -78,7 +96,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -94,7 +115,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -110,7 +134,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -126,7 +153,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -142,7 +172,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -158,7 +191,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -174,7 +210,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -185,12 +224,15 @@
       "name": "GitHub Issues",
       "abbreviation": "GHISSUES",
       "slug": "github-issues",
-      "description": "GitHub Issues",
+      "description": "Mission Control",
       "file_path": "TC-GITHUB_ISSUES-github-issues.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -201,12 +243,15 @@
       "name": "GitHub PRs",
       "abbreviation": "GHPRS",
       "slug": "github-prs",
-      "description": "GitHub PRs",
+      "description": "Mission Control",
       "file_path": "TC-GITHUB_PRS-github-prs.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -222,7 +267,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -238,7 +286,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
@@ -254,7 +305,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [],
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
       "priority_distribution": {
         "critical": 1,
         "high": 5,
