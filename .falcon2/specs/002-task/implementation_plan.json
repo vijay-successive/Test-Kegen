@@ -210,7 +210,7 @@
               "Confirm subtask-4-1 schema validation reports schema_failures: 0 and duplicates: 0"
             ]
           },
-          "status": "pending"
+          "status": "completed"
         }
       ]
     }
