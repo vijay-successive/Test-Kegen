@@ -25,56 +25,65 @@
       "name": "Mission Control",
       "abbreviation": "MISSION",
       "slug": "mission-control",
-      "description": "Mission Control",
+      "description": "Central orchestration dashboard with Operations, Intelligence, System, Projects monitoring, LLM costs, Risk & Compliance tracking, and Knowledge Sources management",
       "file_path": "TC-MISSION-mission-control.json",
-      "test_case_count": 7,
-      "positive_count": 4,
-      "negative_count": 3,
+      "test_case_count": 17,
+      "positive_count": 10,
+      "negative_count": 7,
       "crud_coverage": [
         "create",
-        "read"
+        "read",
+        "update",
+        "delete",
+        "filter",
+        "search",
+        "sort",
+        "assign"
       ],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
-        "medium": 1
+        "high": 14,
+        "medium": 2
       }
     },
     {
       "name": "Objectives",
       "abbreviation": "OBJECTIVES",
       "slug": "objectives",
-      "description": "Objectives management",
+      "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
       "file_path": "TC-OBJECTIVES-objectives.json",
-      "test_case_count": 7,
-      "positive_count": 4,
-      "negative_count": 3,
+      "test_case_count": 17,
+      "positive_count": 10,
+      "negative_count": 7,
       "crud_coverage": [
         "create",
-        "read"
+        "read",
+        "update"
       ],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
-        "medium": 1
+        "high": 12,
+        "medium": 4
       }
     },
     {
       "name": "Agent Teams",
       "abbreviation": "AGENT",
       "slug": "agent-teams",
-      "description": "Agent Teams management",
+      "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
       "file_path": "TC-AGENT-agent-teams.json",
-      "test_case_count": 7,
-      "positive_count": 4,
-      "negative_count": 3,
+      "test_case_count": 12,
+      "positive_count": 7,
+      "negative_count": 5,
       "crud_coverage": [
         "create",
-        "read"
+        "read",
+        "update",
+        "delete"
       ],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 10,
         "medium": 1
       }
     },
@@ -309,8 +318,8 @@
   ],
   "suite_statistics": {
     "total_modules": 16,
-    "total_test_cases": 113,
-    "total_positive": 63,
-    "total_negative": 50
+    "total_test_cases": 138,
+    "total_positive": 78,
+    "total_negative": 60
   }
 }

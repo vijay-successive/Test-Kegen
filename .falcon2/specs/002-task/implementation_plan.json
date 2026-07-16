@@ -152,7 +152,7 @@
             "expected": "positive: >=7 | negative: >=5"
           },
           "notes": "Do not delete existing cases; only add real-flow cases derived from observed UI.",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "subtask-3-4",
