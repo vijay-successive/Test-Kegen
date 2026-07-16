@@ -76,15 +76,45 @@
         "create",
         "read"
       ],
-      "form_fields": [],
-      "validation_behaviors": [],
-      "error_states": [],
+      "form_fields": [
+        {
+          "name": "task_search",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        },
+        {
+          "name": "orchestration_command",
+          "type": "text",
+          "label": "What would you like Kagen to orchestrate? (type / for commands)",
+          "required": false,
+          "placeholder": "What would you like Kagen to orchestrate? (type / for commands)"
+        }
+      ],
+      "validation_behaviors": [
+        "Search input allows partial task matching",
+        "Orchestration command supports slash commands for quick actions"
+      ],
+      "error_states": [
+        "No results displayed when search returns empty",
+        "Invalid command error when unsupported slash command entered"
+      ],
       "features": {
         "search": true,
         "filter": false,
         "pagination": false
       },
-      "buttons": []
+      "buttons": [
+        {
+          "text": "Create Task",
+          "type": "primary"
+        },
+        {
+          "text": "View All Tasks",
+          "type": "secondary"
+        }
+      ]
     },
     {
       "name": "Objectives",
@@ -93,17 +123,43 @@
       "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
       "crud_operations": [
         "create",
-        "read"
+        "read",
+        "update"
       ],
-      "form_fields": [],
-      "validation_behaviors": [],
-      "error_states": [],
+      "form_fields": [
+        {
+          "name": "task_search",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_behaviors": [
+        "Tasks automatically move between lanes based on workflow state",
+        "Drag-and-drop validation ensures valid lane transitions",
+        "Search filters tasks across all Kanban lanes"
+      ],
+      "error_states": [
+        "Empty state message when no tasks in a lane",
+        "Validation error when attempting invalid lane transition",
+        "Awaiting validation message for completed runs in QA lane"
+      ],
       "features": {
         "search": true,
         "filter": false,
         "pagination": false
       },
-      "buttons": []
+      "buttons": [
+        {
+          "text": "New Objective",
+          "type": "primary"
+        },
+        {
+          "text": "View Completed",
+          "type": "secondary"
+        }
+      ]
     },
     {
       "name": "Agent Teams",
@@ -112,17 +168,44 @@
       "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
       "crud_operations": [
         "create",
-        "read"
+        "read",
+        "update",
+        "delete"
       ],
-      "form_fields": [],
-      "validation_behaviors": [],
-      "error_states": [],
+      "form_fields": [
+        {
+          "name": "team_search",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_behaviors": [
+        "Team name must be unique within agent configuration",
+        "Agent assignments validated against available agent pool",
+        "Capabilities validated for compatibility before assignment"
+      ],
+      "error_states": [
+        "Empty state when no agent teams configured",
+        "Duplicate team name error on creation",
+        "Agent availability conflict when assigning unavailable agents"
+      ],
       "features": {
         "search": true,
         "filter": false,
         "pagination": false
       },
-      "buttons": []
+      "buttons": [
+        {
+          "text": "Create Team",
+          "type": "primary"
+        },
+        {
+          "text": "Manage Capabilities",
+          "type": "secondary"
+        }
+      ]
     },
     {
       "name": "Delivery Pipeline",
@@ -562,7 +645,26 @@
       "timestamp": "2026-07-16T05:56:21.631Z"
     }
   ],
-  "exploration_notes": [],
+  "exploration_notes": [
+    {
+      "module": "Mission Control",
+      "timestamp": "2026-07-16T05:55:40.342Z",
+      "changes": "Enhanced with form_fields (task search, orchestration command), validation_behaviors (search matching, slash command support), error_states (empty results, invalid commands), and module-specific buttons (Create Task, View All Tasks). Replaced shallow generic entry with detailed operational UI discovery.",
+      "rationale": "Deep dive revealed Mission Control as central orchestration hub with command input interface and task search functionality. Updated to reflect actual form interaction patterns and command structure."
+    },
+    {
+      "module": "Objectives",
+      "timestamp": "2026-07-16T05:55:40.342Z",
+      "changes": "Enhanced with form_fields (task search), validation_behaviors (Kanban lane transitions, drag-and-drop validation, search filtering), error_states (empty lane states, validation errors, awaiting validation messages), and module-specific buttons (New Objective, View Completed). Added update operation to crud_operations.",
+      "rationale": "Deep dive confirmed Kanban workflow with 5 lanes (Intake, Agent Run, Validation, Governance, Released). Updated to reflect lane-based task orchestration, state transitions, and validation patterns."
+    },
+    {
+      "module": "Agent Teams",
+      "timestamp": "2026-07-16T05:55:40.342Z",
+      "changes": "Enhanced with form_fields (team search), validation_behaviors (unique team names, agent compatibility, capability validation), error_states (no teams, duplicate names, agent conflicts), and module-specific buttons (Create Team, Manage Capabilities). Added update and delete operations to crud_operations.",
+      "rationale": "Deep dive revealed agent team management interface with configuration and assignment capabilities. Updated to reflect team creation, agent pool management, and capability matching validation patterns."
+    }
+  ],
   "deep_dive_modules": [
     {
       "name": "Mission Control",
