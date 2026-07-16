@@ -562,7 +562,41 @@
       "timestamp": "2026-07-16T05:50:52.185Z"
     }
   ],
-  "exploration_notes": [],
+  "exploration_notes": [
+    {
+      "type": "deep_dive_completion",
+      "status": "completed",
+      "modules": [
+        "Mission Control",
+        "Objectives",
+        "Agent Teams"
+      ],
+      "description": "Deep-dive exploration completed for three critical modules. Each module now has a distinct description capturing its unique purpose and primary UI structure.",
+      "timestamp": "2026-07-16T05:52:41.505Z"
+    },
+    {
+      "type": "additional_shallow_modules_identified",
+      "status": "flagged_for_next_phase",
+      "count": 12,
+      "modules": [
+        "Delivery Pipeline",
+        "Human Review",
+        "Risk",
+        "Observability",
+        "Knowledge",
+        "Documentation Hub",
+        "Reports",
+        "GitHub Issues",
+        "GitHub PRs",
+        "Roadmap",
+        "Worktrees",
+        "Flows"
+      ],
+      "description": "Additional 12 modules identified with generic descriptions that would benefit from deep-dive exploration to capture module-specific structure, CRUD operations, and form fields.",
+      "recommendation": "These modules should be included in a future deep-dive pass to improve test case quality and coverage consistency across the suite.",
+      "timestamp": "2026-07-16T05:52:41.505Z"
+    }
+  ],
   "deep_dive_modules": [
     {
       "name": "Mission Control",
