@@ -2,13 +2,17 @@
   "module_info": {
     "name": "Mission Control",
     "abbreviation": "MISSION",
-    "description": "Mission Control module for managing mission records with create, read, update, delete operations, filtering, sorting, and team member assignments",
+    "description": "Mission Control module for managing mission records with full CRUD operations (create, read, update, delete), advanced filtering by status and text search, sorting by priority, owner/team member assignment with multiple assignees, date range validation, optional field support (dates, tags, notes, priority), data format validation, duplicate prevention, immutability rules for active records, and comprehensive positive and negative validation scenarios",
     "url": "mission-control",
     "crud_coverage": [
       "create",
       "read",
       "update",
-      "delete"
+      "delete",
+      "filter",
+      "search",
+      "sort",
+      "assign"
     ]
   },
   "test_cases": [
@@ -660,6 +664,318 @@
         "mission-control"
       ],
       "automation_hint": "Use Playwright: navigate to existing record details. Click edit button using page.getByRole('button', { name: /edit/i }). Find mission name field using page.getByLabel(/mission.*name/i). Clear field using page.getByLabel(/mission.*name/i).fill(''). Click save button using page.getByRole('button', { name: /save|update/i }). Check for validation error using page.getByText() or page.getByRole('alert'). Assert error message contains \"required\", \"cannot be empty\", or \"please fill in\"."
+    },
+    {
+      "test_case_id": "TC-MISSION-013",
+      "module": "Mission Control",
+      "title": "Search mission control records using text filter",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "Multiple mission control records with different names exist in the system",
+        "User has navigated to the Mission Control module list view"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module list view",
+          "input_data": "",
+          "expected_result": "Mission Control list is displayed showing all records"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate the search or text filter input field",
+          "input_data": "",
+          "expected_result": "Search input field is visible at the top of the list or in a filter toolbar"
+        },
+        {
+          "step_number": 3,
+          "action": "Type a mission name or keyword into the search field",
+          "input_data": "Search term: 'Deployment'",
+          "expected_result": "Text is entered in the search input field"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the list updates to show only records matching the search term",
+          "input_data": "",
+          "expected_result": "List is filtered and displays only mission control records containing 'Deployment' in their name or description"
+        },
+        {
+          "step_number": 5,
+          "action": "Clear the search field by clicking the clear button or deleting the text",
+          "input_data": "",
+          "expected_result": "Search field is cleared and the full list of mission control records is displayed again"
+        }
+      ],
+      "expected_result": "User successfully searches and filters mission control records by text and can clear the filter to view all records",
+      "test_data": {
+        "search_term": "Deployment",
+        "expected_filter_result": "Only records with 'Deployment' in name or description shown"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "mission-control",
+        "search",
+        "filtering"
+      ],
+      "automation_hint": "Use Playwright: navigate to list view. Find search input using page.getByPlaceholder(/search|filter/i) or page.getByRole('textbox'). Type search term using page.getByPlaceholder(/search/i).fill('Deployment'). Wait for list update using page.waitForLoadState('networkidle'). Verify filtered results by checking visible records contain search term using page.locator('table tbody tr').count(). Find and click clear button using page.getByRole('button', { name: /clear|reset/i }) to reset filter."
+    },
+    {
+      "test_case_id": "TC-MISSION-014",
+      "module": "Mission Control",
+      "title": "Create mission control record with all optional fields populated",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "Multiple team members are available in the system",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required and optional fields"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill in required fields: mission name and description",
+          "input_data": "Name: Infrastructure Upgrade v2.0, Description: Complete infrastructure overhaul",
+          "expected_result": "Required fields are populated with entered data"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in optional fields: start date, end date, tags, and notes",
+          "input_data": "Start: 2026-08-01, End: 2026-08-15, Tags: infrastructure,critical, Notes: Requires rollback plan",
+          "expected_result": "All optional fields are populated with entered data"
+        },
+        {
+          "step_number": 4,
+          "action": "Select priority and status from dropdown fields",
+          "input_data": "Priority: critical, Status: planned",
+          "expected_result": "Dropdown selections are applied with correct values displayed"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the \"Create\" button to submit the form with all fields populated",
+          "input_data": "",
+          "expected_result": "Mission control record is created with all provided data"
+        }
+      ],
+      "expected_result": "User successfully creates a mission control record with all optional fields populated and the complete record is displayed in the list",
+      "test_data": {
+        "mission_name": "Infrastructure Upgrade v2.0",
+        "description": "Complete infrastructure overhaul",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-15",
+        "priority": "critical",
+        "status": "planned",
+        "tags": "infrastructure,critical",
+        "notes": "Requires rollback plan"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "positive",
+        "high",
+        "mission-control",
+        "complex"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Fill mission name using page.getByLabel(/mission.*name/i).fill('Infrastructure Upgrade v2.0'). Fill description using page.getByLabel(/description/i).fill('Complete infrastructure overhaul'). Fill start date using page.getByLabel(/start.*date/i).fill('2026-08-01'). Fill end date using page.getByLabel(/end.*date/i).fill('2026-08-15'). Select priority dropdown using page.getByLabel(/priority/i).selectOption('critical'). Select status dropdown using page.getByLabel(/status/i).selectOption('planned'). Fill tags using page.getByLabel(/tags/i).fill('infrastructure,critical'). Fill notes using page.getByLabel(/notes/i).fill('Requires rollback plan'). Click create using page.getByRole('button', { name: /create|submit/i }). Verify all fields in created record match input."
+    },
+    {
+      "test_case_id": "TC-MISSION-015",
+      "module": "Mission Control",
+      "title": "Assign multiple team members to a mission control record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one mission control record exists in the system",
+        "Multiple team members are available in the system",
+        "User has navigated to and opened an existing mission control record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing mission control record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate the 'Team Members' or 'Assignees' section on the record details",
+          "input_data": "",
+          "expected_result": "Team members section is visible with an option to add or edit members"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the 'Add Team Member' or 'Edit' button",
+          "input_data": "",
+          "expected_result": "Team member selection interface is displayed (multiselect dropdown or modal dialog)"
+        },
+        {
+          "step_number": 4,
+          "action": "Select multiple team members from the available list",
+          "input_data": "Select: John Smith, Sarah Johnson, Mike Davis",
+          "expected_result": "Multiple team members are selected and displayed as selected items"
+        },
+        {
+          "step_number": 5,
+          "action": "Click 'Save' or 'Confirm' to apply the team member assignments",
+          "input_data": "",
+          "expected_result": "Team member assignments are saved and list updates showing all assigned members"
+        }
+      ],
+      "expected_result": "User successfully assigns multiple team members to a mission control record and the assignments are persisted",
+      "test_data": {
+        "record_id": "existing-record-id",
+        "team_members": ["John Smith", "Sarah Johnson", "Mike Davis"]
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "mission-control",
+        "assignment",
+        "team"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find team members section using page.getByText(/team.*member|assignee/i). Click add/edit button using page.getByRole('button', { name: /add|edit|assign/i }). For multiselect: click each option using page.getByRole('option', { name: /John Smith|Sarah Johnson|Mike Davis/i }).click(). For modal: find members in dialog and select using page.locator('[role=\"dialog\"] input[type=\"checkbox\"]'). Click confirm/save using page.getByRole('button', { name: /save|confirm|apply/i }). Verify assignments by checking member names are visible in the team members list."
+    },
+    {
+      "test_case_id": "TC-MISSION-016",
+      "module": "Mission Control",
+      "title": "Attempt to create mission with end date before start date",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required and optional fields including date fields"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill in mission name and description",
+          "input_data": "Name: Timeline Test Mission, Description: Testing date validation",
+          "expected_result": "Required fields are populated"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in start date field with a date",
+          "input_data": "Start Date: 2026-09-15",
+          "expected_result": "Start date field shows the entered date"
+        },
+        {
+          "step_number": 4,
+          "action": "Fill in end date field with a date before the start date",
+          "input_data": "End Date: 2026-08-01",
+          "expected_result": "End date field is populated with earlier date than start date"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the \"Create\" button to attempt form submission",
+          "input_data": "",
+          "expected_result": "Form submission is blocked and validation error is displayed"
+        },
+        {
+          "step_number": 6,
+          "action": "Verify error message indicates invalid date range",
+          "input_data": "",
+          "expected_result": "Validation error message clearly states that end date must be after start date"
+        }
+      ],
+      "expected_result": "System prevents creation of mission control record when end date is before start date and displays appropriate validation error",
+      "test_data": {
+        "mission_name": "Timeline Test Mission",
+        "description": "Testing date validation",
+        "start_date": "2026-09-15",
+        "end_date": "2026-08-01"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "mission-control",
+        "date-range"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Fill mission name using page.getByLabel(/mission.*name/i).fill('Timeline Test Mission'). Fill description using page.getByLabel(/description/i).fill('Testing date validation'). Fill start date using page.getByLabel(/start.*date/i).fill('2026-09-15'). Fill end date using page.getByLabel(/end.*date/i).fill('2026-08-01'). Click create button using page.getByRole('button', { name: /create|submit/i }). Check for validation error using page.getByText() or page.getByRole('alert'). Assert error message contains \"end date\", \"before start date\", \"invalid\", or \"date range\"."
+    },
+    {
+      "test_case_id": "TC-MISSION-017",
+      "module": "Mission Control",
+      "title": "Attempt to delete mission control record with active status",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one mission control record exists with status 'active'",
+        "User has navigated to and opened an active mission control record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module and locate a record with status 'Active'",
+          "input_data": "Status: active",
+          "expected_result": "Active mission control record is found and displayed in the list"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the active mission control record to open its details",
+          "input_data": "",
+          "expected_result": "Record details page is displayed with status showing 'Active'"
+        },
+        {
+          "step_number": 3,
+          "action": "Locate and click the 'Delete' or 'Remove' button",
+          "input_data": "",
+          "expected_result": "Delete button is visible and clickable"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the delete button to attempt deletion",
+          "input_data": "",
+          "expected_result": "Error message or dialog appears preventing deletion"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify error message indicates active records cannot be deleted",
+          "input_data": "",
+          "expected_result": "Error message clearly states that active mission control records cannot be deleted and must be archived or closed first"
+        }
+      ],
+      "expected_result": "System prevents deletion of active mission control records and displays appropriate error message instructing user to change status before deletion",
+      "test_data": {
+        "record_status": "active"
+      },
+      "tags": [
+        "crud",
+        "delete",
+        "negative",
+        "validation",
+        "high",
+        "mission-control",
+        "protection"
+      ],
+      "automation_hint": "Use Playwright: navigate to list view and find active records using page.getByText(/active/i). Click an active record to open details. Find delete button using page.getByRole('button', { name: /delete|remove/i }). Click delete button. Check for error message or dialog using page.getByText() or page.getByRole('dialog'). Assert error contains \"active\", \"cannot delete\", \"change status\", or \"archive first\". Verify delete action is blocked and record remains in the system."
     }
   ]
 }
