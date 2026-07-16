@@ -1,0 +1,8 @@
+# Falcon2.0 data directory
+.falcon2/
+
+# Playwright test artifacts
+.auth/
+test-results/
+playwright-report/
+node_modules/

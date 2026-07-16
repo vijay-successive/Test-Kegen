@@ -5,7 +5,12 @@
   "main": "exploration-script.js",
   "scripts": {
     "explore": "node exploration-script.js",
-    "playwright-install": "playwright install chromium"
+    "playwright-install": "playwright install chromium",
+    "generate": "node generate-tests.js",
+    "test": "npx playwright test",
+    "test:list": "npx playwright test --list",
+    "test:report": "npx playwright show-report",
+    "pw:install": "playwright install chromium"
   },
   "keywords": [
     "playwright",
