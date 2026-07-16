@@ -2,11 +2,13 @@
   "module_info": {
     "name": "Mission Control",
     "abbreviation": "MISSION",
-    "description": "Mission Control",
+    "description": "Mission Control module for managing mission records with create, read, update, delete operations, filtering, sorting, and team member assignments",
     "url": "mission-control",
     "crud_coverage": [
       "create",
-      "read"
+      "read",
+      "update",
+      "delete"
     ]
   },
   "test_cases": [
@@ -371,6 +373,293 @@
         "mission-control"
       ],
       "automation_hint": "Use Playwright: navigate to record details. Find and click delete button using page.getByRole('button', { name: /delete|remove/i }). If confirmation dialog appears, click confirm using page.getByRole('button', { name: /confirm|yes|delete/i }). Wait for page.waitForLoadState('networkidle'). Verify deletion by checking the record is no longer in the list using page.getByText() or page.getByRole('row')."
+    },
+    {
+      "test_case_id": "TC-MISSION-008",
+      "module": "Mission Control",
+      "title": "Filter mission control records by status",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "Multiple mission control records with different statuses exist in the system",
+        "User has navigated to the Mission Control module list view"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module list view",
+          "input_data": "",
+          "expected_result": "Mission Control list is displayed with all records visible"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate the status filter dropdown or filter control",
+          "input_data": "",
+          "expected_result": "Status filter dropdown or filter button is visible and accessible"
+        },
+        {
+          "step_number": 3,
+          "action": "Click on the status filter control and select 'Active' status",
+          "input_data": "Status: active",
+          "expected_result": "Filter is applied and only mission control records with active status are displayed"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify filtered results show only active mission control records",
+          "input_data": "",
+          "expected_result": "List displays only records with status 'Active', inactive records are hidden"
+        }
+      ],
+      "expected_result": "User successfully filters mission control records by status and views only matching records",
+      "test_data": {
+        "filter_field": "status",
+        "filter_value": "active"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "mission-control",
+        "filtering"
+      ],
+      "automation_hint": "Use Playwright: navigate to list view. Find status filter using page.getByLabel(/status.*filter/i) or page.getByRole('combobox', { name: /status/i }). Click filter control. Select active option using page.getByRole('option', { name: /active/i }).click(). Wait for list update using page.waitForLoadState('networkidle'). Verify filtered records using page.locator('table tbody tr') or page.getByText() to confirm all visible records have status 'Active'."
+    },
+    {
+      "test_case_id": "TC-MISSION-009",
+      "module": "Mission Control",
+      "title": "Sort mission control records by priority in descending order",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "Multiple mission control records with different priority levels exist in the system",
+        "User has navigated to the Mission Control module list view"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module list view",
+          "input_data": "",
+          "expected_result": "Mission Control list is displayed with multiple records"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate the 'Priority' column header in the table",
+          "input_data": "",
+          "expected_result": "Priority column header is visible with sort indicator or clickable"
+        },
+        {
+          "step_number": 3,
+          "action": "Click on the 'Priority' column header to sort records",
+          "input_data": "",
+          "expected_result": "Records are sorted by priority level with highest priority first"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify records are displayed in correct priority order (critical, high, medium, low)",
+          "input_data": "",
+          "expected_result": "Mission control records are ordered with critical priority first, then high, medium, and low"
+        }
+      ],
+      "expected_result": "User successfully sorts mission control records by priority and views records in priority order",
+      "test_data": {
+        "sort_column": "priority",
+        "sort_order": "descending"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "mission-control",
+        "sorting"
+      ],
+      "automation_hint": "Use Playwright: navigate to list view. Find Priority column header using page.getByRole('columnheader', { name: /priority/i }). Click header to trigger sort. Wait for list update using page.waitForLoadState('networkidle'). Get all priority values from visible rows using page.locator('table tbody tr td').allTextContents(). Verify values are in correct order: critical > high > medium > low."
+    },
+    {
+      "test_case_id": "TC-MISSION-010",
+      "module": "Mission Control",
+      "title": "Create mission control record with owner assignment",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "Multiple team members are available in the system for assignment",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required and optional fields"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill in mission name and description fields",
+          "input_data": "Mission Name: Team Alpha Deployment, Description: Critical production deployment",
+          "expected_result": "Mission name and description fields are populated with entered data"
+        },
+        {
+          "step_number": 3,
+          "action": "Locate and click on the 'Owner' or 'Assigned To' field dropdown",
+          "input_data": "Owner field",
+          "expected_result": "Owner dropdown is opened showing list of available team members"
+        },
+        {
+          "step_number": 4,
+          "action": "Select a team member from the owner dropdown",
+          "input_data": "Select: John Smith",
+          "expected_result": "Selected team member is displayed in the Owner field"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the \"Create\" button to submit the form",
+          "input_data": "",
+          "expected_result": "Mission control record is created with the assigned owner"
+        }
+      ],
+      "expected_result": "User successfully creates a mission control record with owner assignment and the record is displayed in the list with owner information",
+      "test_data": {
+        "mission_name": "Team Alpha Deployment",
+        "description": "Critical production deployment",
+        "owner": "John Smith",
+        "priority": "high",
+        "status": "active"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "positive",
+        "high",
+        "mission-control",
+        "assignment"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Fill mission name using page.getByLabel(/mission.*name/i).fill('Team Alpha Deployment'). Fill description using page.getByLabel(/description/i).fill('Critical production deployment'). Find owner dropdown using page.getByLabel(/owner|assigned to/i). Click dropdown to open. Select team member using page.getByRole('option', { name: /John Smith/i }).click(). Click create button using page.getByRole('button', { name: /create|submit/i }). Verify record appears in list with owner name visible."
+    },
+    {
+      "test_case_id": "TC-MISSION-011",
+      "module": "Mission Control",
+      "title": "Attempt to create mission control with special characters in mission name",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required fields"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill in mission name field with special characters",
+          "input_data": "Mission Name: '<script>alert(1)</script>@#$%^&*()",
+          "expected_result": "Special characters are entered in the mission name field"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in other required fields with valid data",
+          "input_data": "Description: Valid description, Status: active",
+          "expected_result": "Other required fields are populated with valid data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Create\" button to submit the form",
+          "input_data": "",
+          "expected_result": "Form submission is rejected with validation error message"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify error message indicates invalid characters in mission name",
+          "input_data": "",
+          "expected_result": "Validation error message clearly indicates that special characters are not allowed in mission name"
+        }
+      ],
+      "expected_result": "System rejects mission control creation when mission name contains special characters and displays validation error",
+      "test_data": {
+        "invalid_mission_name": "'<script>alert(1)</script>@#$%^&*()",
+        "description": "Valid description for testing",
+        "status": "active"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "medium",
+        "mission-control",
+        "security"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Use page.getByLabel(/mission.*name/i).fill('<script>alert(1)</script>@#$%^&*()') to enter special characters. Fill other required fields with valid data. Click submit using page.getByRole('button', { name: /create|submit/i }). Check for validation error using page.getByText() or page.getByRole('alert'). Assert error message contains text like \"invalid characters\", \"special characters not allowed\", or \"alphanumeric\"."
+    },
+    {
+      "test_case_id": "TC-MISSION-012",
+      "module": "Mission Control",
+      "title": "Attempt to update mission control by removing required field value",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one mission control record exists in the system with complete data",
+        "User has navigated to and opened an existing mission control record in edit mode"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing mission control record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Edit\" button to enter edit mode",
+          "input_data": "",
+          "expected_result": "Edit form is displayed with all fields populated with current values"
+        },
+        {
+          "step_number": 3,
+          "action": "Clear the mission name field (required field) by deleting all text",
+          "input_data": "",
+          "expected_result": "Mission name field becomes empty"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Save\" or \"Update\" button to submit the form",
+          "input_data": "",
+          "expected_result": "Form submission is blocked and validation error message is displayed"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify error message indicates mission name is required",
+          "input_data": "",
+          "expected_result": "Validation error message clearly states that mission name field cannot be empty"
+        }
+      ],
+      "expected_result": "System prevents update of mission control record when required field is cleared and displays appropriate validation error",
+      "test_data": {
+        "record_id": "existing-record-id",
+        "mission_name": ""
+      },
+      "tags": [
+        "crud",
+        "update",
+        "negative",
+        "validation",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to existing record details. Click edit button using page.getByRole('button', { name: /edit/i }). Find mission name field using page.getByLabel(/mission.*name/i). Clear field using page.getByLabel(/mission.*name/i).fill(''). Click save button using page.getByRole('button', { name: /save|update/i }). Check for validation error using page.getByText() or page.getByRole('alert'). Assert error message contains \"required\", \"cannot be empty\", or \"please fill in\"."
     }
   ]
 }
