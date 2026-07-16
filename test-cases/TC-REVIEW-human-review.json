@@ -1,0 +1,376 @@
+{
+  "module_info": {
+    "name": "Human Review",
+    "abbreviation": "REVIEW",
+    "description": "Human Review",
+    "url": "human-review",
+    "crud_coverage": [
+      "create",
+      "read"
+    ]
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-REVIEW-001",
+      "module": "Human Review",
+      "title": "Create new human review record with valid data",
+      "type": "positive",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Human Review module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Human Review module",
+          "input_data": "",
+          "expected_result": "Human Review page is displayed with all expected elements"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on \"Create\" or \"New\" button",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in all required fields with valid data",
+          "input_data": "Valid data for module fields",
+          "expected_result": "All fields are populated with entered data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "New human review record is created and displayed in the list"
+        }
+      ],
+      "expected_result": "User successfully creates a new human review record and is returned to the list view",
+      "test_data": {
+        "record_name": "Test Human Review Record",
+        "description": "Sample human review for testing",
+        "status": "active"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "create",
+        "positive",
+        "critical",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to human review module using page.click() on the nav item. Wait for page.waitForLoadState('networkidle'). Find and click the create button using page.getByRole('button', { name: /create|new/i }). Fill form fields using page.getByLabel() or page.getByPlaceholder(). Click submit using page.getByRole('button', { name: /submit|save|create/i }). Verify success by checking for the new record in the list using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-REVIEW-002",
+      "module": "Human Review",
+      "title": "View/Read existing human review record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one human review record exists in the system",
+        "User has navigated to the Human Review module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Human Review module",
+          "input_data": "",
+          "expected_result": "Human Review list is displayed with existing records"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on a record in the list to open its details",
+          "input_data": "Valid record ID or name",
+          "expected_result": "Record details are displayed with all fields visible"
+        },
+        {
+          "step_number": 3,
+          "action": "Verify all fields are populated with correct data",
+          "input_data": "",
+          "expected_result": "All fields display the correct data for the selected record"
+        }
+      ],
+      "expected_result": "User successfully views the details of an existing human review record",
+      "test_data": {
+        "record_id": "existing-record-id"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to human review module. Wait for list to load using page.waitForSelector() or page.getByRole('table'). Click on a record row using page.getByRole('row').first().click() or page.getByText(/record name/i).click(). Wait for detail view using page.waitForLoadState('networkidle'). Verify fields are visible using page.getByLabel() or page.getByText()."
+    },
+    {
+      "test_case_id": "TC-REVIEW-003",
+      "module": "Human Review",
+      "title": "Update/Edit existing human review record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one human review record exists in the system",
+        "User has navigated to and opened an existing record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing human review record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Edit\" or \"Update\" button",
+          "input_data": "",
+          "expected_result": "Edit form is displayed with all fields editable and current values shown"
+        },
+        {
+          "step_number": 3,
+          "action": "Modify one or more fields with valid new data",
+          "input_data": "Updated field values",
+          "expected_result": "Fields reflect the new input data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Save\" or \"Update\" button",
+          "input_data": "",
+          "expected_result": "Record is updated and user is returned to the list or detail view with updated data displayed"
+        }
+      ],
+      "expected_result": "User successfully updates an existing human review record with new data",
+      "test_data": {
+        "record_id": "existing-record-id",
+        "updated_name": "Updated Human Review",
+        "updated_description": "Updated description for testing"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find and click edit button using page.getByRole('button', { name: /edit|update/i }). Get form fields using page.getByLabel() and fill with new data. Click save using page.getByRole('button', { name: /save|submit/i }). Wait for page.waitForLoadState('networkidle'). Verify update by checking the displayed values match the input using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-REVIEW-004",
+      "module": "Human Review",
+      "title": "Attempt to create human review with required fields blank",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Human Review create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Human Review create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all fields empty"
+        },
+        {
+          "step_number": 2,
+          "action": "Leave all required fields blank",
+          "input_data": "",
+          "expected_result": "Required fields remain empty"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is blocked and validation error message is displayed"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify error messages for required fields",
+          "input_data": "",
+          "expected_result": "Validation error messages clearly indicate which fields are required"
+        }
+      ],
+      "expected_result": "System prevents creation of human review record when required fields are blank and displays appropriate validation errors",
+      "test_data": {
+        "record_name": "",
+        "description": ""
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Do not fill any fields. Click submit using page.getByRole('button', { name: /submit|create/i }). Check for validation messages using page.getByText() or page.getByRole('alert'). Look for error text like \"required\", \"cannot be empty\", \"please fill in\". Assert validation errors are visible."
+    },
+    {
+      "test_case_id": "TC-REVIEW-005",
+      "module": "Human Review",
+      "title": "Attempt to create human review with invalid data format",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Human Review create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Human Review create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)",
+          "input_data": "Invalid: date=\"not-a-date\", amount=\"-100\", email=\"invalid-email\"",
+          "expected_result": "Invalid data is entered in the fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is rejected with validation error messages"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify specific error messages for invalid fields",
+          "input_data": "",
+          "expected_result": "Error messages clearly indicate which fields have invalid data and why"
+        }
+      ],
+      "expected_result": "System rejects human review creation with invalid data format and displays field-specific error messages",
+      "test_data": {
+        "record_name": "Test Record",
+        "invalid_date": "invalid-date-format",
+        "negative_amount": "-500",
+        "invalid_email": "not-an-email"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Use page.getByLabel() to find fields. Fill date field with invalid format like page.getByLabel(/date/i).fill('not-a-date'). Fill number fields with negative values. Click submit using page.getByRole('button'). Check for validation messages using page.getByText() or page.getByRole('alert'). Assert error messages contain \"invalid\", \"format\", or field-specific error text."
+    },
+    {
+      "test_case_id": "TC-REVIEW-006",
+      "module": "Human Review",
+      "title": "Attempt to create duplicate human review record",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "A human review record with specific unique data already exists in the system",
+        "User has navigated to the Human Review create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Human Review create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill form with the same data as an existing human review record",
+          "input_data": "Duplicate unique identifier (e.g., same name, ID, or code as existing record)",
+          "expected_result": "Form fields are populated with duplicate data"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is rejected"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify duplicate error message is displayed",
+          "input_data": "",
+          "expected_result": "Error message indicates duplicate record and suggests viewing or editing the existing record"
+        }
+      ],
+      "expected_result": "System prevents creation of duplicate human review records and displays appropriate error message",
+      "test_data": {
+        "record_name": "Duplicate Record Name",
+        "unique_id": "duplicate-identifier"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "medium",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Query existing records first using page.getByRole('row') to get a record's unique identifier. Fill form with that identifier. Click submit. Check for error message using page.getByText() containing \"duplicate\", \"already exists\", or \"unique\". Verify error is displayed and submission is blocked."
+    },
+    {
+      "test_case_id": "TC-REVIEW-007",
+      "module": "Human Review",
+      "title": "Delete existing human review record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one human review record exists in the system",
+        "User has navigated to and opened an existing human review record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing human review record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Delete\" or \"Remove\" button",
+          "input_data": "",
+          "expected_result": "Deletion confirmation dialog is displayed (if applicable)"
+        },
+        {
+          "step_number": 3,
+          "action": "Confirm the deletion action",
+          "input_data": "",
+          "expected_result": "Deletion is processed and record is removed from the system"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the human review record is no longer visible in the list",
+          "input_data": "",
+          "expected_result": "Deleted record does not appear in the human review module list"
+        }
+      ],
+      "expected_result": "User successfully deletes a human review record and it is removed from the system",
+      "test_data": {
+        "record_id": "existing-record-id"
+      },
+      "tags": [
+        "crud",
+        "delete",
+        "positive",
+        "high",
+        "human-review"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find and click delete button using page.getByRole('button', { name: /delete|remove/i }). If confirmation dialog appears, click confirm using page.getByRole('button', { name: /confirm|yes|delete/i }). Wait for page.waitForLoadState('networkidle'). Verify deletion by checking the record is no longer in the list using page.getByText() or page.getByRole('row')."
+    }
+  ]
+}

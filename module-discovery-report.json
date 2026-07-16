@@ -1,0 +1,599 @@
+{
+  "timestamp": "2026-07-15T12:46:03.286Z",
+  "app_url": "https://d1y938wmsoln1w.cloudfront.net/",
+  "login_ui": {
+    "page_title": "Kagen-Add",
+    "headings": [
+      "Kagen-Add"
+    ],
+    "input_fields": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "id": "username",
+        "label": ""
+      },
+      {
+        "type": "password",
+        "placeholder": "",
+        "name": "",
+        "id": "password",
+        "label": ""
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Sign in",
+        "type": "button"
+      }
+    ],
+    "form_present": false
+  },
+  "modules": [
+    {
+      "name": "Authentication",
+      "abbreviation": "AUTH",
+      "url": "https://d1y938wmsoln1w.cloudfront.net/",
+      "description": "Login page and authentication",
+      "crud_operations": [],
+      "form_fields": [
+        {
+          "type": "text",
+          "placeholder": "",
+          "name": "",
+          "id": "username",
+          "label": ""
+        },
+        {
+          "type": "password",
+          "placeholder": "",
+          "name": "",
+          "id": "password",
+          "label": ""
+        }
+      ],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": false,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        {
+          "text": "Sign in",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "Mission Control",
+      "abbreviation": "MISSION",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Objectives",
+      "abbreviation": "OBJECTIVES",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Agent Teams",
+      "abbreviation": "AGENT",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Delivery Pipeline",
+      "abbreviation": "DELIVERY",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Human Review",
+      "abbreviation": "REVIEW",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Risk",
+      "abbreviation": "RISK",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Observability",
+      "abbreviation": "OBSERVABILITY",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Knowledge",
+      "abbreviation": "KNOWLEDGE",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Documentation Hub",
+      "abbreviation": "DOCS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Reports",
+      "abbreviation": "REPORTS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "GitHub Issues",
+      "abbreviation": "GITHUB_ISSUES",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "GitHub PRs",
+      "abbreviation": "GITHUB_PRS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Roadmap",
+      "abbreviation": "ROADMAP",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Worktrees",
+      "abbreviation": "WORKTREES",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Flows",
+      "abbreviation": "FLOWS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "module": "Mission Control",
+      "path": "screenshots/mission_control.png",
+      "timestamp": "2026-07-15T12:46:36.434Z"
+    },
+    {
+      "module": "Objectives",
+      "path": "screenshots/objectives.png",
+      "timestamp": "2026-07-15T12:46:37.017Z"
+    },
+    {
+      "module": "Agent Teams",
+      "path": "screenshots/agent_teams.png",
+      "timestamp": "2026-07-15T12:46:37.609Z"
+    },
+    {
+      "module": "Delivery Pipeline",
+      "path": "screenshots/delivery_pipeline.png",
+      "timestamp": "2026-07-15T12:46:38.186Z"
+    },
+    {
+      "module": "Human Review",
+      "path": "screenshots/human_review.png",
+      "timestamp": "2026-07-15T12:46:38.768Z"
+    },
+    {
+      "module": "Risk",
+      "path": "screenshots/risk.png",
+      "timestamp": "2026-07-15T12:46:39.349Z"
+    },
+    {
+      "module": "Observability",
+      "path": "screenshots/observability.png",
+      "timestamp": "2026-07-15T12:46:39.932Z"
+    },
+    {
+      "module": "Knowledge",
+      "path": "screenshots/knowledge.png",
+      "timestamp": "2026-07-15T12:46:40.515Z"
+    },
+    {
+      "module": "Documentation Hub",
+      "path": "screenshots/documentation_hub.png",
+      "timestamp": "2026-07-15T12:46:41.103Z"
+    },
+    {
+      "module": "Reports",
+      "path": "screenshots/reports.png",
+      "timestamp": "2026-07-15T12:46:41.682Z"
+    },
+    {
+      "module": "GitHub Issues",
+      "path": "screenshots/github_issues.png",
+      "timestamp": "2026-07-15T12:46:42.266Z"
+    },
+    {
+      "module": "GitHub PRs",
+      "path": "screenshots/github_prs.png",
+      "timestamp": "2026-07-15T12:46:42.853Z"
+    },
+    {
+      "module": "Roadmap",
+      "path": "screenshots/roadmap.png",
+      "timestamp": "2026-07-15T12:46:43.432Z"
+    },
+    {
+      "module": "Worktrees",
+      "path": "screenshots/worktrees.png",
+      "timestamp": "2026-07-15T12:46:44.014Z"
+    },
+    {
+      "module": "Flows",
+      "path": "screenshots/flows.png",
+      "timestamp": "2026-07-15T12:46:44.595Z"
+    }
+  ],
+  "exploration_notes": []
+}
