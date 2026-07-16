@@ -648,6 +648,290 @@
         "kanban"
       ],
       "automation_hint": "Use Playwright: navigate to Objectives module. Find search input using page.getByPlaceholder(/search/i). Enter non-matching search term using page.fill(). Submit search or wait for auto-filter. Verify empty state by checking page.getByText(/no.*found|no.*results|no.*objectives/i) or page.getByRole('region').locator('>> :scope:has-text(\"No\")').first(). Assert no task rows visible using page.getByRole('row').count() equals 0 or page.locator('[data-testid*=task]').count()."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-013",
+      "module": "Objectives",
+      "title": "Filter objectives tasks by specific Kanban lane status",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "Kanban board displays tasks across multiple lanes (Intake, Agent Run, Validation, Governance, Released)",
+        "At least 3 tasks exist in different lanes"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and view Kanban board",
+          "input_data": "",
+          "expected_result": "Kanban board is displayed with all five lanes and their respective tasks"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate and click the filter or lane selector control",
+          "input_data": "Lane filter dropdown or button (e.g., 'Filter by Status')",
+          "expected_result": "Filter menu or lane selector opens showing available lane options (Intake, Agent Run, Validation, Governance, Released)"
+        },
+        {
+          "step_number": 3,
+          "action": "Select one or more specific lanes to filter by",
+          "input_data": "Select 'Validation' and 'Governance' lanes",
+          "expected_result": "Selected lanes are highlighted/checked in the filter menu"
+        },
+        {
+          "step_number": 4,
+          "action": "Apply the filter or close the menu to see filtered results",
+          "input_data": "",
+          "expected_result": "Kanban board is updated to display only tasks from selected lanes; unselected lanes are hidden or appear empty"
+        }
+      ],
+      "expected_result": "User successfully filters objectives tasks by Kanban lane status, reducing board complexity to show only relevant workflow stages",
+      "test_data": {
+        "lanes_to_filter": ["Validation", "Governance"],
+        "expected_visible_lanes": 2,
+        "expected_hidden_lanes": 3
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "objectives",
+        "kanban",
+        "filter",
+        "workflow"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Find filter button/dropdown using page.getByRole('button', { name: /filter|status|lane/i }). Click to open filter menu. Find lane checkboxes using page.getByRole('checkbox', { name: /validation|governance/i }). Click to select lanes. Verify lanes are checked. Apply filter or close menu. Verify board updates using page.locator('[data-lane=validation]') or similar selectors. Assert hidden lanes have no visible tasks."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-014",
+      "module": "Objectives",
+      "title": "Assign objective task to a team member",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "At least one objective task exists and is currently unassigned or assigned to another user",
+        "Multiple team members are available in the system"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and locate a task card",
+          "input_data": "Valid task ID or name",
+          "expected_result": "Task card is visible in the Kanban board"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the task to open its detail view or right-click for context menu",
+          "input_data": "",
+          "expected_result": "Task detail panel or context menu is displayed with assignment options"
+        },
+        {
+          "step_number": 3,
+          "action": "Click on the assignee field or 'Assign To' button and select a team member",
+          "input_data": "Select team member from dropdown (e.g., 'John Doe', 'Sarah Smith')",
+          "expected_result": "Assignee dropdown is displayed with available team members; selected member is highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Confirm the assignment by clicking the selected member or clicking a save/confirm button",
+          "input_data": "",
+          "expected_result": "Task is assigned to the selected team member and detail panel/card is updated"
+        }
+      ],
+      "expected_result": "User successfully assigns an objective task to a team member and the assignment is persisted and visible on the task card",
+      "test_data": {
+        "task_id": "existing-task-id",
+        "assigned_to": "john.doe@company.com",
+        "team_member_name": "John Doe"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "objectives",
+        "assignment",
+        "team",
+        "collaboration"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Click on task card using page.getByRole('button').filter({hasText: /task-name/}). Wait for detail panel using page.waitForSelector() or page.getByRole('region'). Find assignee field using page.getByLabel(/assign|assignee/i) or page.locator('[data-testid=assignee]'). Click to open dropdown. Select team member using page.getByRole('option', {name: /member-name/i}). Verify assignment by checking task card shows assignee avatar/name using page.getByText(/member-name/i)."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-015",
+      "module": "Objectives",
+      "title": "View objective task activity history and comments timeline",
+      "type": "positive",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "At least one objective task exists with recorded activity (comments, status changes, assignments)"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and open an existing task",
+          "input_data": "Valid task ID with activity history",
+          "expected_result": "Task detail view is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate and click on the 'Activity', 'History', or 'Timeline' tab/section in the task detail view",
+          "input_data": "",
+          "expected_result": "Activity/history panel is revealed showing timeline of events"
+        },
+        {
+          "step_number": 3,
+          "action": "Review the activity timeline showing comments, status changes, and assignments",
+          "input_data": "",
+          "expected_result": "Timeline displays all recorded activities in chronological order with timestamps, user names, and action descriptions"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify comments section and expand any collapsed comment threads if applicable",
+          "input_data": "",
+          "expected_result": "Comments are displayed with author names, timestamps, and content; any threaded replies are visible"
+        }
+      ],
+      "expected_result": "User successfully views the complete activity history and comment timeline for an objective task, providing full visibility into task lifecycle and team collaboration",
+      "test_data": {
+        "task_id": "existing-task-with-activity",
+        "expected_activity_types": ["comment", "status_change", "assignment", "update"]
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "medium",
+        "objectives",
+        "activity",
+        "history",
+        "timeline",
+        "comments"
+      ],
+      "automation_hint": "Use Playwright: navigate to task detail view. Find activity/history tab using page.getByRole('tab', { name: /activity|history|timeline/i }) or page.locator('[data-testid=activity-tab]'). Click to reveal activity section. Verify timeline using page.getByRole('list') or page.locator('[data-testid=activity-item]'). Count activity items and check for timestamps using page.getByText(/\\d{1,2}[:\\/]\\d{1,2}/). Locate comments section using page.getByText(/comment/i) or page.locator('[data-testid=comments]'). Expand comment threads using page.getByRole('button', {name: /expand|reply/i})."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-016",
+      "module": "Objectives",
+      "title": "Attempt to delete objective task locked in Governance lane",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "At least one objective task exists in the Governance lane (indicating it is in approval/locked state)",
+        "Task deletion is restricted for tasks in certain lanes per business rules"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and locate a task in the Governance lane",
+          "input_data": "Valid task ID in Governance lane",
+          "expected_result": "Task card is visible in the Governance lane"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the task to open its detail view",
+          "input_data": "",
+          "expected_result": "Task detail panel is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Attempt to locate and click the Delete or Remove button",
+          "input_data": "",
+          "expected_result": "Delete button is either unavailable (disabled/grayed out) or clicking it shows a warning message"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the system prevents deletion with an explanatory error message",
+          "input_data": "",
+          "expected_result": "Error message is displayed explaining that tasks in Governance lane cannot be deleted or require approval first"
+        }
+      ],
+      "expected_result": "System enforces business rule preventing deletion of tasks in locked/approval state (Governance lane) and provides clear explanation to user",
+      "test_data": {
+        "task_lane": "Governance",
+        "task_status": "locked",
+        "expected_error_pattern": "cannot.*delete|locked|governance|approval"
+      },
+      "tags": [
+        "validation",
+        "negative",
+        "high",
+        "objectives",
+        "delete",
+        "workflow",
+        "constraint",
+        "business-rule"
+      ],
+      "automation_hint": "Use Playwright: navigate to task in Governance lane using page.locator('[data-lane=governance]').getByRole('button').first(). Click task to open detail. Look for delete button using page.getByRole('button', { name: /delete|remove/i }). Check if button is disabled using page.getByRole('button', {name: /delete/i}).isDisabled() or has aria-disabled. If enabled, click and check for error toast using page.getByRole('alert'). Verify error message contains restriction keywords using page.getByText(/cannot|locked|governance/i)."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-017",
+      "module": "Objectives",
+      "title": "Attempt to modify objective task without required permissions",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay' with limited permissions",
+        "User has navigated to the Objectives module",
+        "At least one objective task exists that is assigned to or owned by another user",
+        "Task modification requires specific permissions or ownership"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and locate a task owned/assigned to another user",
+          "input_data": "Valid task ID owned by different user",
+          "expected_result": "Task card is visible in the Kanban board"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the task to open its detail view",
+          "input_data": "",
+          "expected_result": "Task detail panel is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Attempt to edit the task by clicking an Edit button or trying to modify a field",
+          "input_data": "",
+          "expected_result": "Edit button is disabled, read-only mode is enforced, or attempting to edit triggers a permission error"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify permission denial message is displayed",
+          "input_data": "",
+          "expected_result": "System shows error message indicating insufficient permissions (e.g., 'Only task owner can edit', 'Permission denied', 'Insufficient privileges')"
+        }
+      ],
+      "expected_result": "System enforces permission checks and prevents unauthorized modification of objective tasks not owned by the current user",
+      "test_data": {
+        "task_owner": "other.user@company.com",
+        "current_user": "vijay",
+        "expected_error_pattern": "permission|unauthorized|owner|insufficient|not.*allowed"
+      },
+      "tags": [
+        "validation",
+        "negative",
+        "high",
+        "objectives",
+        "update",
+        "permissions",
+        "security",
+        "authorization"
+      ],
+      "automation_hint": "Use Playwright: navigate to task detail owned by different user. Find edit button or editable field using page.getByRole('button', {name: /edit/i}) or page.getByLabel(). Check if button is disabled using isDisabled() or look for disabled state class. Attempt click on editable field using page.getByLabel(/field-name/i).fill() and catch error. Verify permission error by checking page.getByRole('alert') or page.getByText() for permission keywords. Assert edit mode is not activated by checking no form inputs are in focus or 'read-only' state is present."
     }
   ]
 }
