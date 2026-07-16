@@ -348,6 +348,380 @@ function generateAbbreviation(moduleName) {
       });
     }
 
+    // Step 11: Deep-dive re-exploration for critical modules
+    console.log(`\nStep 11: Deep-dive exploration of key modules...`);
+    const DEEP_DIVE_TARGETS = ['Mission Control', 'Objectives', 'Agent Teams'];
+    discoveryReport.deep_dive_modules = [];
+
+    for (const targetName of DEEP_DIVE_TARGETS) {
+      try {
+        console.log(`  Exploring ${targetName}...`);
+
+        let primaryHeadingBefore = '';
+        try {
+          primaryHeadingBefore = await page.evaluate(() => {
+            const h1 = document.querySelector('h1');
+            return h1 ? h1.textContent.trim() : '';
+          });
+        } catch (e) {
+          // Ignore if can't get heading before
+        }
+
+        // Try to navigate to the target module via nav click
+        let navigated = false;
+
+        // Strategy 1: Try page.getByRole('link', {name: ...})
+        try {
+          const linkLocator = page.getByRole('link', { name: new RegExp(targetName, 'i') });
+          await linkLocator.click({ timeout: 5000 });
+          navigated = true;
+        } catch (e) {
+          // Strategy 2: Try page.getByRole('button', {name: ...})
+          try {
+            const buttonLocator = page.getByRole('button', { name: new RegExp(targetName, 'i') });
+            await buttonLocator.click({ timeout: 5000 });
+            navigated = true;
+          } catch (e2) {
+            // Strategy 3: Try page.getByText(...)
+            try {
+              const textLocator = page.getByText(new RegExp(targetName, 'i'));
+              await textLocator.click({ timeout: 5000 });
+              navigated = true;
+            } catch (e3) {
+              // Could not find nav entry
+              console.log(`    ⚠ Could not find nav entry for "${targetName}"`);
+            }
+          }
+        }
+
+        if (!navigated) {
+          console.log(`    ✗ Skipping ${targetName} - nav entry not found`);
+          continue;
+        }
+
+        // Wait for content to settle
+        try {
+          await page.waitForLoadState('networkidle', { timeout: 10000 });
+        } catch (e) {
+          await page.waitForTimeout(1000);
+        }
+
+        // Verify heading changed
+        let primaryHeadingAfter = '';
+        try {
+          primaryHeadingAfter = await page.evaluate(() => {
+            const h1 = document.querySelector('h1');
+            return h1 ? h1.textContent.trim() : '';
+          });
+        } catch (e) {
+          // Ignore
+        }
+
+        if (primaryHeadingAfter && primaryHeadingBefore && primaryHeadingAfter === primaryHeadingBefore) {
+          console.log(`    ⚠ Warning: Primary heading may not have changed for ${targetName}`);
+        }
+
+        // Capture comprehensive module data
+        const deepDiveData = await page.evaluate(() => {
+          const data = {
+            primary_heading: '',
+            subheadings: [],
+            tables: [],
+            cards: [],
+            list_items: [],
+            row_action_buttons: [],
+            search_affordance: false,
+            filter_affordance: false,
+            pagination_affordance: false,
+            empty_state_text: []
+          };
+
+          // Primary heading (h1)
+          const h1 = document.querySelector('h1');
+          if (h1) {
+            data.primary_heading = h1.textContent.trim();
+          }
+
+          // Subheadings (h2, h3, h4)
+          document.querySelectorAll('h2, h3, h4').forEach(el => {
+            const text = el.textContent.trim();
+            if (text && text.length > 0 && text.length < 200) {
+              data.subheadings.push({
+                level: el.tagName.toLowerCase(),
+                text: text
+              });
+            }
+          });
+
+          // Tables with column/field labels
+          document.querySelectorAll('table').forEach((table, tableIdx) => {
+            const tableData = {
+              index: tableIdx,
+              columns: [],
+              row_count: 0,
+              action_buttons_in_rows: new Set()
+            };
+
+            // Get column headers
+            const headers = table.querySelectorAll('thead th, thead td');
+            headers.forEach(header => {
+              const text = header.textContent.trim();
+              if (text) tableData.columns.push(text);
+            });
+
+            // Count rows and collect action buttons
+            const rows = table.querySelectorAll('tbody tr');
+            tableData.row_count = rows.length;
+
+            rows.forEach(row => {
+              row.querySelectorAll('button, a[href*="edit"], a[href*="delete"], a[href*="view"]').forEach(action => {
+                const text = action.textContent.trim().toLowerCase();
+                const ariaLabel = action.getAttribute('aria-label') || '';
+                const combined = (text + ' ' + ariaLabel).toLowerCase();
+
+                if (combined.match(/edit|delete|remove|view|details|action|trash|pencil|eye/)) {
+                  tableData.action_buttons_in_rows.add(combined.slice(0, 50));
+                }
+              });
+            });
+
+            // Convert set to array
+            tableData.action_buttons_in_rows = Array.from(tableData.action_buttons_in_rows);
+
+            if (tableData.columns.length > 0) {
+              data.tables.push(tableData);
+            }
+          });
+
+          // Cards/panels with field labels
+          document.querySelectorAll('[class*="card"], [class*="Card"], [class*="panel"], [role="region"]').forEach((card, cardIdx) => {
+            const labels = [];
+            const fields = [];
+
+            // Get labels
+            card.querySelectorAll('label').forEach(label => {
+              const text = label.textContent.trim();
+              if (text && text.length < 100) labels.push(text);
+            });
+
+            // Get form fields
+            card.querySelectorAll('input, select, textarea').forEach(field => {
+              if (field.offsetParent !== null) { // Is visible
+                const fieldLabel = card.querySelector(`label[for="${field.id}"]`)?.textContent.trim() || '';
+                fields.push({
+                  type: field.type || field.tagName.toLowerCase(),
+                  label: fieldLabel,
+                  name: field.name || '',
+                  required: field.required || field.hasAttribute('required')
+                });
+              }
+            });
+
+            if (labels.length > 0 || fields.length > 0) {
+              data.cards.push({
+                index: cardIdx,
+                labels: labels,
+                fields: fields
+              });
+            }
+          });
+
+          // List items with meaningful text
+          document.querySelectorAll('ul li, ol li').forEach(li => {
+            const text = li.textContent.trim();
+            if (text && text.length > 2 && text.length < 200) {
+              data.list_items.push(text);
+            }
+          });
+
+          // Search affordance
+          const searchInput = document.querySelector('input[type="search"], input[placeholder*="search" i]');
+          if (searchInput && searchInput.offsetParent !== null) {
+            data.search_affordance = true;
+          }
+
+          // Filter affordance
+          const filterElements = document.querySelectorAll('[class*="filter"], [aria-label*="filter" i], button:contains("Filter")');
+          if (filterElements.length > 0) {
+            for (const el of filterElements) {
+              if (el.offsetParent !== null) {
+                data.filter_affordance = true;
+                break;
+              }
+            }
+          }
+
+          // Pagination affordance
+          const paginationElements = document.querySelectorAll('.pagination, [aria-label*="page"], [aria-label*="pagination"]');
+          if (paginationElements.length > 0) {
+            for (const el of paginationElements) {
+              if (el.offsetParent !== null) {
+                data.pagination_affordance = true;
+                break;
+              }
+            }
+          }
+
+          // Empty state text
+          const emptyStateSelectors = ['[class*="empty"]', '[class*="no-data"]', '[class*="no-items"]', '[class*="no-results"]'];
+          for (const selector of emptyStateSelectors) {
+            document.querySelectorAll(selector).forEach(el => {
+              if (el.offsetParent !== null) {
+                const text = el.textContent.trim();
+                if (text && text.length > 0 && text.length < 300) {
+                  data.empty_state_text.push(text);
+                }
+              }
+            });
+          }
+
+          return data;
+        });
+
+        // Deep dive: Try to open Create/New form and capture fields
+        let createFormFields = [];
+        let validationErrors = [];
+
+        // Find and click create/new button
+        const createButtonPatterns = [
+          { role: 'button', name: /create|new|add/i },
+          { role: 'link', name: /create|new|add/i }
+        ];
+
+        for (const pattern of createButtonPatterns) {
+          try {
+            const button = page.getByRole(pattern.role, { name: pattern.name });
+            const count = await button.count();
+            if (count > 0) {
+              // Click the first matching button
+              await button.first().click({ timeout: 5000 });
+              await page.waitForTimeout(500);
+
+              // Capture form fields from the modal/panel
+              const formData = await page.evaluate(() => {
+                const fields = [];
+                const fieldSelectors = [
+                  'input:not([type="hidden"])',
+                  'select',
+                  'textarea'
+                ];
+
+                fieldSelectors.forEach(selector => {
+                  document.querySelectorAll(selector).forEach(field => {
+                    if (field.offsetParent !== null) { // Is visible
+                      // Try to find associated label
+                      let labelText = '';
+                      if (field.id) {
+                        const label = document.querySelector(`label[for="${field.id}"]`);
+                        if (label) labelText = label.textContent.trim();
+                      }
+
+                      if (!labelText) {
+                        labelText = field.getAttribute('aria-label') || field.getAttribute('placeholder') || '';
+                      }
+
+                      fields.push({
+                        name: field.name || '',
+                        type: field.type || field.tagName.toLowerCase(),
+                        label: labelText,
+                        required: field.required || field.hasAttribute('required'),
+                        placeholder: field.placeholder || ''
+                      });
+                    }
+                  });
+                });
+
+                return fields;
+              });
+
+              if (formData.length > 0) {
+                createFormFields = formData;
+
+                // Try to submit form blank to capture validation errors
+                try {
+                  const submitButton = page.getByRole('button', { name: /submit|save|create|add|confirm/i });
+                  const submitCount = await submitButton.count();
+                  if (submitCount > 0) {
+                    await submitButton.first().click({ timeout: 5000 });
+                    await page.waitForTimeout(500);
+
+                    // Capture validation error messages
+                    validationErrors = await page.evaluate(() => {
+                      const errors = [];
+                      const errorSelectors = [
+                        '[class*="error"]',
+                        '[role="alert"]',
+                        '[class*="invalid"]',
+                        '[class*="validation"]'
+                      ];
+
+                      errorSelectors.forEach(selector => {
+                        document.querySelectorAll(selector).forEach(el => {
+                          if (el.offsetParent !== null) {
+                            const text = el.textContent.trim();
+                            if (text && text.length > 0 && text.length < 300) {
+                              errors.push(text);
+                            }
+                          }
+                        });
+                      });
+
+                      return errors;
+                    });
+                  }
+                } catch (e) {
+                  // Ignore submit error, continue with what we have
+                }
+
+                // Close the modal/panel
+                try {
+                  await page.keyboard.press('Escape');
+                  await page.waitForTimeout(300);
+                } catch (e) {
+                  // Ignore close error
+                }
+
+                break; // Exit the button search loop if we found fields
+              }
+            }
+          } catch (e) {
+            // Try next button pattern
+          }
+        }
+
+        // Build deep-dive module entry
+        const deepDiveModule = {
+          name: targetName,
+          abbreviation: generateAbbreviation(targetName),
+          type: 'deep_dive',
+          timestamp: new Date().toISOString(),
+          primary_heading: deepDiveData.primary_heading,
+          subheadings: deepDiveData.subheadings,
+          tables: deepDiveData.tables,
+          cards: deepDiveData.cards,
+          list_items: deepDiveData.list_items.slice(0, 30),
+          search_affordance: deepDiveData.search_affordance,
+          filter_affordance: deepDiveData.filter_affordance,
+          pagination_affordance: deepDiveData.pagination_affordance,
+          empty_state_text: deepDiveData.empty_state_text,
+          create_form_fields: createFormFields,
+          validation_errors: validationErrors
+        };
+
+        discoveryReport.deep_dive_modules.push(deepDiveModule);
+        console.log(`    ✓ Deep-dive captured for ${targetName}`);
+
+      } catch (error) {
+        console.log(`    ✗ Deep-dive error for ${targetName}: ${error.message}`);
+        discoveryReport.exploration_notes.push({
+          module: targetName,
+          type: 'deep_dive_error',
+          error: error.message,
+          timestamp: new Date().toISOString()
+        });
+      }
+    }
+
     // Save discovery report
     console.log(`\n✓ Saving discovery report to ${REPORT_FILE}...`);
     fs.writeFileSync(REPORT_FILE, JSON.stringify(discoveryReport, null, 2));
