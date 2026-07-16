@@ -30,16 +30,7 @@
       "test_case_count": 17,
       "positive_count": 10,
       "negative_count": 7,
-      "crud_coverage": [
-        "create",
-        "read",
-        "update",
-        "delete",
-        "filter",
-        "search",
-        "sort",
-        "assign"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
         "high": 14,
@@ -55,11 +46,7 @@
       "test_case_count": 17,
       "positive_count": 10,
       "negative_count": 7,
-      "crud_coverage": [
-        "create",
-        "read",
-        "update"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
         "high": 12,
@@ -75,12 +62,7 @@
       "test_case_count": 12,
       "positive_count": 7,
       "negative_count": 5,
-      "crud_coverage": [
-        "create",
-        "read",
-        "update",
-        "delete"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
         "high": 10,
@@ -91,18 +73,15 @@
       "name": "Delivery Pipeline",
       "abbreviation": "DELIVERY",
       "slug": "delivery-pipeline",
-      "description": "Delivery Pipeline",
+      "description": "Mission Control",
       "file_path": "TC-DELIVERY-delivery-pipeline.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -110,18 +89,15 @@
       "name": "Human Review",
       "abbreviation": "REVIEW",
       "slug": "human-review",
-      "description": "Human Review",
+      "description": "Mission Control",
       "file_path": "TC-REVIEW-human-review.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -129,18 +105,15 @@
       "name": "Risk",
       "abbreviation": "RISK",
       "slug": "risk",
-      "description": "Risk management",
+      "description": "Mission Control",
       "file_path": "TC-RISK-risk.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -148,18 +121,15 @@
       "name": "Observability",
       "abbreviation": "OBSERVABILITY",
       "slug": "observability",
-      "description": "Observability",
+      "description": "Mission Control",
       "file_path": "TC-OBSERVABILITY-observability.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -167,18 +137,15 @@
       "name": "Knowledge",
       "abbreviation": "KNOWLEDGE",
       "slug": "knowledge",
-      "description": "Knowledge management",
+      "description": "Mission Control",
       "file_path": "TC-KNOWLEDGE-knowledge.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -186,18 +153,15 @@
       "name": "Documentation Hub",
       "abbreviation": "DOCS",
       "slug": "documentation-hub",
-      "description": "Documentation Hub",
+      "description": "Mission Control",
       "file_path": "TC-DOCS-documentation-hub.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -205,18 +169,15 @@
       "name": "Reports",
       "abbreviation": "REPORTS",
       "slug": "reports",
-      "description": "Reports",
+      "description": "Mission Control",
       "file_path": "TC-REPORTS-reports.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -229,13 +190,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -248,13 +206,10 @@
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -262,18 +217,15 @@
       "name": "Roadmap",
       "abbreviation": "ROADMAP",
       "slug": "roadmap",
-      "description": "Roadmap",
+      "description": "Mission Control",
       "file_path": "TC-ROADMAP-roadmap.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -281,18 +233,15 @@
       "name": "Worktrees",
       "abbreviation": "WORKTREES",
       "slug": "worktrees",
-      "description": "Worktrees",
+      "description": "Mission Control",
       "file_path": "TC-WORKTREES-worktrees.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     },
@@ -300,18 +249,15 @@
       "name": "Flows",
       "abbreviation": "FLOWS",
       "slug": "flows",
-      "description": "Flows",
+      "description": "Mission Control",
       "file_path": "TC-FLOWS-flows.json",
       "test_case_count": 7,
       "positive_count": 4,
       "negative_count": 3,
-      "crud_coverage": [
-        "create",
-        "read"
-      ],
+      "crud_coverage": [],
       "priority_distribution": {
         "critical": 1,
-        "high": 4,
+        "high": 5,
         "medium": 1
       }
     }
