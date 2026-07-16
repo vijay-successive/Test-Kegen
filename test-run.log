@@ -1,0 +1,21 @@
+
+Running 127 tests using 2 workers
+
+  ✘    1 [auth-specs] › tests/generated/authentication.spec.ts:12:5 › Authentication › TC-AUTH-001: Successful login with valid credentials @smoke @authentication @positive @critical (2.1s)
+✓ Authentication setup complete. Storage state saved to .auth/user.json
+  ✓    2 [setup] › tests/auth.setup.ts:7:6 › authenticate user (2.6s)
+  ✘    3 [auth-specs] › tests/generated/authentication.spec.ts:33:5 › Authentication › TC-AUTH-002: Session persistence after page refresh @authentication @positive @session @high (5.6s)
+  ✓    5 [auth-specs] › tests/generated/authentication.spec.ts:65:5 › Authentication › TC-AUTH-004: Login with wrong password @authentication @negative @critical @invalid-credentials (1.4s)
+  ✘    4 [auth-specs] › tests/generated/authentication.spec.ts:48:5 › Authentication › TC-AUTH-003: Logout flow @authentication @positive @logout @high (30.1s)
+  ✘    6 [auth-specs] › tests/generated/authentication.spec.ts:86:5 › Authentication › TC-AUTH-005: Login with empty username @authentication @negative @critical @validation @required-field (30.1s)
+  ✓    8 [auth-specs] › tests/generated/authentication.spec.ts:126:5 › Authentication › TC-AUTH-007: Login with non-existent username @authentication @negative @high @user-not-found (1.2s)
+  ✓    9 [auth-specs] › tests/generated/authentication.spec.ts:147:5 › Authentication › TC-AUTH-008: Login with SQL injection in username field @authentication @negative @high @security @sql-injection (1.2s)
+  ✘    7 [auth-specs] › tests/generated/authentication.spec.ts:106:5 › Authentication › TC-AUTH-006: Login with empty password @authentication @negative @critical @validation @required-field (30.1s)
+  ✘   10 [chromium] › tests/generated/agent-teams.spec.ts:32:5 › Agent Teams › TC-AGENT-002: View/Read existing agent teams record @smoke @crud @read @positive @high @agent-teams (30.1s)
+  ✘   11 [chromium] › tests/generated/agent-teams.spec.ts:12:5 › Agent Teams › TC-AGENT-001: Create new agent teams record with valid data @smoke @crud @create @positive @critical @agent-teams (30.1s)
+  ✘   12 [chromium] › tests/generated/agent-teams.spec.ts:47:5 › Agent Teams › TC-AGENT-003: Update/Edit existing agent teams record @crud @update @positive @high @agent-teams (30.1s)
+  ✘   13 [chromium] › tests/generated/agent-teams.spec.ts:69:5 › Agent Teams › TC-AGENT-004: Attempt to create agent teams with required fields blank @crud @create @negative @validation @high @agent-teams (30.1s)
+  ✘   14 [chromium] › tests/generated/agent-teams.spec.ts:86:5 › Agent Teams › TC-AGENT-005: Attempt to create agent teams with invalid data format @crud @create @negative @validation @high @agent-teams (30.1s)
+  ✘   15 [chromium] › tests/generated/agent-teams.spec.ts:104:5 › Agent Teams › TC-AGENT-006: Attempt to create duplicate agent teams record @crud @create @negative @validation @medium @agent-teams (30.1s)
+  ✘   17 [chromium] › tests/generated/authentication.spec.ts:12:5 › Authentication › TC-AUTH-001: Successful login with valid credentials @smoke @authentication @positive @critical (2.0s)
+  ✘   18 [chromium] › tests/generated/authentication.spec.ts:33:5 › Authentication › TC-AUTH-002: Session persistence after page refresh @authentication @positive @session @high (5.6s)
