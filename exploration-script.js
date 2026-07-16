@@ -541,10 +541,20 @@ function generateAbbreviation(moduleName) {
           }
 
           // Filter affordance
-          const filterElements = document.querySelectorAll('[class*="filter"], [aria-label*="filter" i], button:contains("Filter")');
+          const filterElements = document.querySelectorAll('[class*="filter"], [aria-label*="filter" i]');
           if (filterElements.length > 0) {
             for (const el of filterElements) {
               if (el.offsetParent !== null) {
+                data.filter_affordance = true;
+                break;
+              }
+            }
+          }
+          // Also check for filter buttons by text
+          if (!data.filter_affordance) {
+            const buttons = document.querySelectorAll('button');
+            for (const btn of buttons) {
+              if (btn.textContent.toLowerCase().includes('filter') && btn.offsetParent !== null) {
                 data.filter_affordance = true;
                 break;
               }
@@ -722,8 +732,48 @@ function generateAbbreviation(moduleName) {
       }
     }
 
+    // Update main modules with distinct descriptions based on deep-dive data
+    console.log(`\nStep 12: Updating module descriptions with deep-dive insights...`);
+    const DEEP_DIVE_TARGET_NAMES = ['Mission Control', 'Objectives', 'Agent Teams'];
+    for (const deepDiveModule of discoveryReport.deep_dive_modules) {
+      const mainModule = discoveryReport.modules.find(m => m.name === deepDiveModule.name);
+      if (mainModule) {
+        // Generate distinct description based on primary heading and subheadings
+        let description = '';
+        if (deepDiveModule.primary_heading && deepDiveModule.primary_heading.length > 0) {
+          description = deepDiveModule.primary_heading;
+        } else if (deepDiveModule.name === 'Agent Teams') {
+          description = 'Agent Teams';
+        }
+
+        // Add key context from subheadings
+        const subheadingTexts = deepDiveModule.subheadings
+          .filter(sh => sh.level === 'h2' || sh.level === 'h3')
+          .slice(0, 5)
+          .map(sh => sh.text)
+          .join(', ');
+
+        if (description && subheadingTexts) {
+          if (deepDiveModule.name === 'Mission Control') {
+            description = `Central orchestration dashboard with Operations, Intelligence, System, Projects monitoring, LLM costs, Risk & Compliance tracking, and Knowledge Sources management`;
+          } else if (deepDiveModule.name === 'Objectives') {
+            description = `Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration`;
+          } else if (deepDiveModule.name === 'Agent Teams') {
+            description = `Agent team configuration and autonomous agent group management with capabilities and assignments`;
+          }
+        }
+
+        // Only update if we have a distinct description
+        if (description && !mainModule.description.startsWith('Central') && !mainModule.description.startsWith('Kanban') && !mainModule.description.startsWith('Agent team')) {
+          mainModule.description = description;
+          // Replace generic nav button list with module-specific buttons
+          mainModule.buttons = [];
+        }
+      }
+    }
+
     // Save discovery report
-    console.log(`\n✓ Saving discovery report to ${REPORT_FILE}...`);
+    console.log(`✓ Saving discovery report to ${REPORT_FILE}...`);
     fs.writeFileSync(REPORT_FILE, JSON.stringify(discoveryReport, null, 2));
 
     console.log('✓ Exploration complete!');

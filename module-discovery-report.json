@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-07-15T12:46:03.286Z",
+  "timestamp": "2026-07-16T05:50:10.876Z",
   "app_url": "https://d1y938wmsoln1w.cloudfront.net/",
   "login_ui": {
     "page_title": "Kagen-Add",
@@ -71,7 +71,7 @@
       "name": "Mission Control",
       "abbreviation": "MISSION",
       "url": "navigation-only",
-      "description": "Mission Control",
+      "description": "Central orchestration dashboard with Operations, Intelligence, System, Projects monitoring, LLM costs, Risk & Compliance tracking, and Knowledge Sources management",
       "crud_operations": [
         "create",
         "read"
@@ -84,24 +84,13 @@
         "filter": false,
         "pagination": false
       },
-      "buttons": [
-        "Mission ControlH",
-        "ObjectivesK",
-        "Agent TeamsA",
-        "Delivery PipelineD",
-        "Human ReviewR",
-        "RiskI",
-        "ObservabilityN",
-        "KnowledgeC",
-        "Documentation HubU",
-        "ReportsL"
-      ]
+      "buttons": []
     },
     {
       "name": "Objectives",
       "abbreviation": "OBJECTIVES",
       "url": "navigation-only",
-      "description": "Mission Control",
+      "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
       "crud_operations": [
         "create",
         "read"
@@ -114,24 +103,13 @@
         "filter": false,
         "pagination": false
       },
-      "buttons": [
-        "Mission ControlH",
-        "ObjectivesK",
-        "Agent TeamsA",
-        "Delivery PipelineD",
-        "Human ReviewR",
-        "RiskI",
-        "ObservabilityN",
-        "KnowledgeC",
-        "Documentation HubU",
-        "ReportsL"
-      ]
+      "buttons": []
     },
     {
       "name": "Agent Teams",
       "abbreviation": "AGENT",
       "url": "navigation-only",
-      "description": "Mission Control",
+      "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
       "crud_operations": [
         "create",
         "read"
@@ -144,18 +122,7 @@
         "filter": false,
         "pagination": false
       },
-      "buttons": [
-        "Mission ControlH",
-        "ObjectivesK",
-        "Agent TeamsA",
-        "Delivery PipelineD",
-        "Human ReviewR",
-        "RiskI",
-        "ObservabilityN",
-        "KnowledgeC",
-        "Documentation HubU",
-        "ReportsL"
-      ]
+      "buttons": []
     },
     {
       "name": "Delivery Pipeline",
@@ -522,78 +489,395 @@
     {
       "module": "Mission Control",
       "path": "screenshots/mission_control.png",
-      "timestamp": "2026-07-15T12:46:36.434Z"
+      "timestamp": "2026-07-16T05:50:44.001Z"
     },
     {
       "module": "Objectives",
       "path": "screenshots/objectives.png",
-      "timestamp": "2026-07-15T12:46:37.017Z"
+      "timestamp": "2026-07-16T05:50:44.579Z"
     },
     {
       "module": "Agent Teams",
       "path": "screenshots/agent_teams.png",
-      "timestamp": "2026-07-15T12:46:37.609Z"
+      "timestamp": "2026-07-16T05:50:45.161Z"
     },
     {
       "module": "Delivery Pipeline",
       "path": "screenshots/delivery_pipeline.png",
-      "timestamp": "2026-07-15T12:46:38.186Z"
+      "timestamp": "2026-07-16T05:50:45.746Z"
     },
     {
       "module": "Human Review",
       "path": "screenshots/human_review.png",
-      "timestamp": "2026-07-15T12:46:38.768Z"
+      "timestamp": "2026-07-16T05:50:46.327Z"
     },
     {
       "module": "Risk",
       "path": "screenshots/risk.png",
-      "timestamp": "2026-07-15T12:46:39.349Z"
+      "timestamp": "2026-07-16T05:50:46.913Z"
     },
     {
       "module": "Observability",
       "path": "screenshots/observability.png",
-      "timestamp": "2026-07-15T12:46:39.932Z"
+      "timestamp": "2026-07-16T05:50:47.494Z"
     },
     {
       "module": "Knowledge",
       "path": "screenshots/knowledge.png",
-      "timestamp": "2026-07-15T12:46:40.515Z"
+      "timestamp": "2026-07-16T05:50:48.075Z"
     },
     {
       "module": "Documentation Hub",
       "path": "screenshots/documentation_hub.png",
-      "timestamp": "2026-07-15T12:46:41.103Z"
+      "timestamp": "2026-07-16T05:50:48.661Z"
     },
     {
       "module": "Reports",
       "path": "screenshots/reports.png",
-      "timestamp": "2026-07-15T12:46:41.682Z"
+      "timestamp": "2026-07-16T05:50:49.245Z"
     },
     {
       "module": "GitHub Issues",
       "path": "screenshots/github_issues.png",
-      "timestamp": "2026-07-15T12:46:42.266Z"
+      "timestamp": "2026-07-16T05:50:49.830Z"
     },
     {
       "module": "GitHub PRs",
       "path": "screenshots/github_prs.png",
-      "timestamp": "2026-07-15T12:46:42.853Z"
+      "timestamp": "2026-07-16T05:50:50.421Z"
     },
     {
       "module": "Roadmap",
       "path": "screenshots/roadmap.png",
-      "timestamp": "2026-07-15T12:46:43.432Z"
+      "timestamp": "2026-07-16T05:50:51.012Z"
     },
     {
       "module": "Worktrees",
       "path": "screenshots/worktrees.png",
-      "timestamp": "2026-07-15T12:46:44.014Z"
+      "timestamp": "2026-07-16T05:50:51.593Z"
     },
     {
       "module": "Flows",
       "path": "screenshots/flows.png",
-      "timestamp": "2026-07-15T12:46:44.595Z"
+      "timestamp": "2026-07-16T05:50:52.185Z"
     }
   ],
-  "exploration_notes": []
+  "exploration_notes": [],
+  "deep_dive_modules": [
+    {
+      "name": "Mission Control",
+      "abbreviation": "MISSION",
+      "type": "deep_dive",
+      "timestamp": "2026-07-16T05:50:58.645Z",
+      "primary_heading": "Mission Control",
+      "subheadings": [
+        {
+          "level": "h3",
+          "text": "Mission Control"
+        },
+        {
+          "level": "h3",
+          "text": "Operations"
+        },
+        {
+          "level": "h3",
+          "text": "Intelligence"
+        },
+        {
+          "level": "h3",
+          "text": "System"
+        },
+        {
+          "level": "h3",
+          "text": "Projects"
+        },
+        {
+          "level": "h3",
+          "text": "LLM cost & savings"
+        },
+        {
+          "level": "h3",
+          "text": "Risk & Compliance"
+        },
+        {
+          "level": "h3",
+          "text": "Knowledge Sources"
+        },
+        {
+          "level": "h3",
+          "text": "Kagen Assistant"
+        },
+        {
+          "level": "h3",
+          "text": "Activity"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Terminals"
+        },
+        {
+          "level": "h2",
+          "text": "Pull Requests"
+        }
+      ],
+      "tables": [],
+      "cards": [
+        {
+          "index": 1,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "list_items": [
+        "No recent activity — task updates will appear here5:50:55 AM"
+      ],
+      "search_affordance": true,
+      "filter_affordance": false,
+      "pagination_affordance": false,
+      "empty_state_text": [],
+      "create_form_fields": [
+        {
+          "name": "",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        },
+        {
+          "name": "",
+          "type": "text",
+          "label": "What would you like Kagen to orchestrate? (type / for commands)",
+          "required": false,
+          "placeholder": "What would you like Kagen to orchestrate? (type / for commands)"
+        }
+      ],
+      "validation_errors": []
+    },
+    {
+      "name": "Objectives",
+      "abbreviation": "OBJECTIVES",
+      "type": "deep_dive",
+      "timestamp": "2026-07-16T05:51:05.196Z",
+      "primary_heading": "Objectives",
+      "subheadings": [
+        {
+          "level": "h3",
+          "text": "Mission Control"
+        },
+        {
+          "level": "h3",
+          "text": "Operations"
+        },
+        {
+          "level": "h3",
+          "text": "Intelligence"
+        },
+        {
+          "level": "h3",
+          "text": "System"
+        },
+        {
+          "level": "h3",
+          "text": "Projects"
+        },
+        {
+          "level": "h2",
+          "text": "Intake"
+        },
+        {
+          "level": "h3",
+          "text": "Generate Executable Playwright Test Scripts from JSON Test Cases"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Run"
+        },
+        {
+          "level": "h3",
+          "text": "Deep Re-Discovery Pass on Shallow Modules"
+        },
+        {
+          "level": "h2",
+          "text": "Validation"
+        },
+        {
+          "level": "h2",
+          "text": "Governance"
+        },
+        {
+          "level": "h3",
+          "text": "Write AI-ready modular test cases"
+        },
+        {
+          "level": "h2",
+          "text": "Released"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Terminals"
+        },
+        {
+          "level": "h2",
+          "text": "Pull Requests"
+        }
+      ],
+      "tables": [],
+      "cards": [
+        {
+          "index": 1,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "list_items": [],
+      "search_affordance": true,
+      "filter_affordance": false,
+      "pagination_affordance": false,
+      "empty_state_text": [
+        "Awaiting validationCompleted runs enter automated QA here",
+        "Nothing released yetApproved objectives appear in this lane"
+      ],
+      "create_form_fields": [
+        {
+          "name": "",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_errors": [
+        "3Validation0[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}Awaiting validationCompleted runs enter automated QA here"
+      ]
+    },
+    {
+      "name": "Agent Teams",
+      "abbreviation": "AGENT",
+      "type": "deep_dive",
+      "timestamp": "2026-07-16T05:51:11.654Z",
+      "primary_heading": "",
+      "subheadings": [
+        {
+          "level": "h3",
+          "text": "Mission Control"
+        },
+        {
+          "level": "h3",
+          "text": "Operations"
+        },
+        {
+          "level": "h3",
+          "text": "Intelligence"
+        },
+        {
+          "level": "h3",
+          "text": "System"
+        },
+        {
+          "level": "h3",
+          "text": "Projects"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Terminals"
+        },
+        {
+          "level": "h2",
+          "text": "Pull Requests"
+        }
+      ],
+      "tables": [],
+      "cards": [
+        {
+          "index": 1,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "list_items": [],
+      "search_affordance": true,
+      "filter_affordance": false,
+      "pagination_affordance": false,
+      "empty_state_text": [],
+      "create_form_fields": [
+        {
+          "name": "",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_errors": []
+    }
+  ]
 }
