@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Documentation Hub",
-    "abbreviation": "DOCS",
     "description": "Documentation Hub",
     "url": "documentation-hub",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Documentation Hub",
+    "module_abbreviation": "DOCS"
   },
   "test_cases": [
     {

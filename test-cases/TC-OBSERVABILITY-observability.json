@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Observability",
-    "abbreviation": "OBSERVABILITY",
     "description": "Observability",
     "url": "observability",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Observability",
+    "module_abbreviation": "OBSERVABILITY"
   },
   "test_cases": [
     {

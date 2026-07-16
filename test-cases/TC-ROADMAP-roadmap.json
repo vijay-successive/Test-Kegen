@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Roadmap",
-    "abbreviation": "ROADMAP",
     "description": "Roadmap",
     "url": "roadmap",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Roadmap",
+    "module_abbreviation": "ROADMAP"
   },
   "test_cases": [
     {

@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Knowledge",
-    "abbreviation": "KNOWLEDGE",
     "description": "Knowledge management",
     "url": "knowledge",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Knowledge",
+    "module_abbreviation": "KNOWLEDGE"
   },
   "test_cases": [
     {

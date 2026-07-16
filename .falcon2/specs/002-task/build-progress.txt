@@ -232,3 +232,52 @@ Session 7 (Implementation - subtask-3-3):
 Status: subtask-3-3 COMPLETE. Agent Teams module now has real-flow test coverage for team management, search, and capability assignment workflows.
 
 === END SESSION 7 ===
+
+Session 8 (Implementation - subtask-3-4):
+- ✓ Updated test-cases/index.json with refreshed module data:
+  - Mission Control: 17 test cases (10 positive, 7 negative)
+  - Objectives: 17 test cases (10 positive, 7 negative)
+  - Agent Teams: 12 test cases (7 positive, 5 negative)
+  - All other modules: counts verified against TC files
+- ✓ Descriptions refreshed from module-discovery-report.json:
+  - Mission Control: "Central orchestration dashboard with Operations, Intelligence, System, Projects monitoring, LLM costs, Risk & Compliance tracking, and Knowledge Sources management"
+  - Objectives: "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration"
+  - Agent Teams: "Agent team configuration and autonomous agent group management with capabilities and assignments"
+- ✓ CRUD coverage verified from TC files' module_info sections
+- ✓ Priority distribution recalculated from all test cases in each module
+- ✓ Suite statistics recalculated:
+  - total_modules: 16
+  - total_test_cases: 138
+  - total_positive: 78
+  - total_negative: 60
+- ✓ Verification passed: counts_match: true | suite_total_ok: true
+- ✓ Created git commit: falcon2: subtask-3-4 - Update test-cases/index.json for the re-explored modules
+- ✓ Updated implementation_plan.json: subtask-3-4 status = "completed"
+
+Status: subtask-3-4 COMPLETE. test-cases/index.json is now synchronized with all updated TC files and module discovery report.
+
+=== END SESSION 8 ===
+
+Session 9 (Validation - subtask-4-1):
+- ✓ Identified schema mismatch: test case files used 'name' and 'abbreviation', but schema.json required 'module_name' and 'module_abbreviation' in module_info
+- ✓ Created fix-schema-fields.js to normalize all 16 TC-*.json files to use correct schema field names
+- ✓ Applied fixes: renamed 'name' → 'module_name' and 'abbreviation' → 'module_abbreviation' in all test case files
+- ✓ Created comprehensive validation script (validate-schema.js) with:
+  - JSON syntax validation
+  - Schema validation (feature-2 gate) using ajv
+  - ID format validation (^TC-[A-Z]+-[0-9]+$)
+  - Global test_case_id uniqueness check
+  - index.json file reference verification
+  - Semantic-selector automation_hint verification
+- ✓ Validation results (all passing):
+  - schema_failures: 0
+  - total_ids: 138
+  - duplicates: 0
+  - ID format violations: 0
+  - Missing index.json references: 0
+  - Cases without semantic-selector hints: 0
+- ✓ Updated implementation_plan.json: subtask-4-1 status = "completed"
+
+Status: subtask-4-1 COMPLETE. All test case files now conform to schema.json and pass comprehensive validation gate.
+
+=== END SESSION 9 ===

@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Flows",
-    "abbreviation": "FLOWS",
     "description": "Flows",
     "url": "flows",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Flows",
+    "module_abbreviation": "FLOWS"
   },
   "test_cases": [
     {

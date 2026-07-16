@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Delivery Pipeline",
-    "abbreviation": "DELIVERY",
     "description": "Delivery Pipeline",
     "url": "delivery-pipeline",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Delivery Pipeline",
+    "module_abbreviation": "DELIVERY"
   },
   "test_cases": [
     {

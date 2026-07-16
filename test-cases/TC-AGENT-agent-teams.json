@@ -1,7 +1,5 @@
 {
   "module_info": {
-    "name": "Agent Teams",
-    "abbreviation": "AGENT",
     "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
     "url": "agent-teams",
     "crud_coverage": [
@@ -9,7 +7,9 @@
       "read",
       "update",
       "delete"
-    ]
+    ],
+    "module_name": "Agent Teams",
+    "module_abbreviation": "AGENT"
   },
   "test_cases": [
     {
@@ -474,7 +474,11 @@
       "test_data": {
         "team_name": "Advanced Analytics Team",
         "team_description": "Team for advanced analytics and reporting",
-        "capabilities": ["Data Analysis", "Reporting", "Integration"]
+        "capabilities": [
+          "Data Analysis",
+          "Reporting",
+          "Integration"
+        ]
       },
       "tags": [
         "crud",
@@ -647,7 +651,10 @@
       "expected_result": "System prevents assignment of incompatible capabilities and displays detailed validation error about the mismatch",
       "test_data": {
         "team_name": "Basic Processing Team",
-        "assigned_agents": ["agent-basic-001", "agent-basic-002"],
+        "assigned_agents": [
+          "agent-basic-001",
+          "agent-basic-002"
+        ],
         "incompatible_capability": "GPU Computing"
       },
       "tags": [

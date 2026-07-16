@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Reports",
-    "abbreviation": "REPORTS",
     "description": "Reports",
     "url": "reports",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Reports",
+    "module_abbreviation": "REPORTS"
   },
   "test_cases": [
     {

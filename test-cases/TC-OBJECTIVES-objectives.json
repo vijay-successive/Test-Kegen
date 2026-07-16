@@ -1,14 +1,14 @@
 {
   "module_info": {
-    "name": "Objectives",
-    "abbreviation": "OBJECTIVES",
     "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
     "url": "objectives",
     "crud_coverage": [
       "create",
       "read",
       "update"
-    ]
+    ],
+    "module_name": "Objectives",
+    "module_abbreviation": "OBJECTIVES"
   },
   "test_cases": [
     {
@@ -525,7 +525,12 @@
       "expected_result": "User successfully accesses and reviews completed objectives in a dedicated view with historical metadata",
       "test_data": {
         "view_type": "completed-objectives",
-        "expected_columns": ["task_name", "completion_date", "completed_by", "status"]
+        "expected_columns": [
+          "task_name",
+          "completion_date",
+          "completed_by",
+          "status"
+        ]
       },
       "tags": [
         "crud",
@@ -690,7 +695,10 @@
       ],
       "expected_result": "User successfully filters objectives tasks by Kanban lane status, reducing board complexity to show only relevant workflow stages",
       "test_data": {
-        "lanes_to_filter": ["Validation", "Governance"],
+        "lanes_to_filter": [
+          "Validation",
+          "Governance"
+        ],
         "expected_visible_lanes": 2,
         "expected_hidden_lanes": 3
       },
@@ -804,7 +812,12 @@
       "expected_result": "User successfully views the complete activity history and comment timeline for an objective task, providing full visibility into task lifecycle and team collaboration",
       "test_data": {
         "task_id": "existing-task-with-activity",
-        "expected_activity_types": ["comment", "status_change", "assignment", "update"]
+        "expected_activity_types": [
+          "comment",
+          "status_change",
+          "assignment",
+          "update"
+        ]
       },
       "tags": [
         "crud",

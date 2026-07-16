@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Risk",
-    "abbreviation": "RISK",
     "description": "Risk management",
     "url": "risk",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Risk",
+    "module_abbreviation": "RISK"
   },
   "test_cases": [
     {

@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Worktrees",
-    "abbreviation": "WORKTREES",
     "description": "Worktrees",
     "url": "worktrees",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Worktrees",
+    "module_abbreviation": "WORKTREES"
   },
   "test_cases": [
     {

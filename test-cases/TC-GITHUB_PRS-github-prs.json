@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "GitHub PRs",
-    "abbreviation": "GHPRS",
     "description": "GitHub PRs",
     "url": "github-prs",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "GitHub PRs",
+    "module_abbreviation": "GHPRS"
   },
   "test_cases": [
     {

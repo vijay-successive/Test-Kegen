@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "Human Review",
-    "abbreviation": "REVIEW",
     "description": "Human Review",
     "url": "human-review",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "Human Review",
+    "module_abbreviation": "REVIEW"
   },
   "test_cases": [
     {

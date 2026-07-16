@@ -167,7 +167,7 @@
             "expected": "counts_match: true | suite_total_ok: true"
           },
           "notes": "Depends on subtask-3-1/3-2/3-3 being complete; index.json is a shared file so this runs after the TC edits.",
-          "status": "pending"
+          "status": "completed"
         }
       ]
     },
@@ -192,7 +192,7 @@
             "expected": "schema_failures: 0 | total_ids: <N> | duplicates: 0"
           },
           "notes": "If ajv cannot be installed offline, fall back to the custom field-presence validator used in feature-1 (see verification_steps).",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "subtask-4-2",

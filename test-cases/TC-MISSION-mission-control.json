@@ -1,7 +1,5 @@
 {
   "module_info": {
-    "name": "Mission Control",
-    "abbreviation": "MISSION",
     "description": "Mission Control module for managing mission records with full CRUD operations (create, read, update, delete), advanced filtering by status and text search, sorting by priority, owner/team member assignment with multiple assignees, date range validation, optional field support (dates, tags, notes, priority), data format validation, duplicate prevention, immutability rules for active records, and comprehensive positive and negative validation scenarios",
     "url": "mission-control",
     "crud_coverage": [
@@ -13,7 +11,9 @@
       "search",
       "sort",
       "assign"
-    ]
+    ],
+    "module_name": "Mission Control",
+    "module_abbreviation": "MISSION"
   },
   "test_cases": [
     {
@@ -838,7 +838,11 @@
       "expected_result": "User successfully assigns multiple team members to a mission control record and the assignments are persisted",
       "test_data": {
         "record_id": "existing-record-id",
-        "team_members": ["John Smith", "Sarah Johnson", "Mike Davis"]
+        "team_members": [
+          "John Smith",
+          "Sarah Johnson",
+          "Mike Davis"
+        ]
       },
       "tags": [
         "crud",

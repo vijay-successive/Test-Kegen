@@ -1,13 +1,13 @@
 {
   "module_info": {
-    "name": "GitHub Issues",
-    "abbreviation": "GHISSUES",
     "description": "GitHub Issues",
     "url": "github-issues",
     "crud_coverage": [
       "create",
       "read"
-    ]
+    ],
+    "module_name": "GitHub Issues",
+    "module_abbreviation": "GHISSUES"
   },
   "test_cases": [
     {
