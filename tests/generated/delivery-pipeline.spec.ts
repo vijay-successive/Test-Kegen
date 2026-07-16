@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Delivery Pipeline', () => {
 
-test('TC-DELIVERY-001: Create new delivery pipeline record with valid data', { tag: ['smoke crud create positive critical delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-001: Create new delivery pipeline record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to Delivery Pipeline module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-DELIVERY-001: Create new delivery pipeline record with valid data', { t
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-DELIVERY-002: View/Read existing delivery pipeline record', { tag: ['smoke crud read positive high delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-002: View/Read existing delivery pipeline record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to Delivery Pipeline module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-DELIVERY-002: View/Read existing delivery pipeline record', { tag: ['sm
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-DELIVERY-003: Update/Edit existing delivery pipeline record', { tag: ['crud update positive high delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-003: Update/Edit existing delivery pipeline record', { tag: ['@crud', '@update', '@positive', '@high', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing delivery pipeline record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-DELIVERY-003: Update/Edit existing delivery pipeline record', { tag: ['
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-DELIVERY-004: Attempt to create delivery pipeline with required fields blank', { tag: ['crud create negative validation high delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-004: Attempt to create delivery pipeline with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to Delivery Pipeline create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-DELIVERY-004: Attempt to create delivery pipeline with required fields 
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-DELIVERY-005: Attempt to create delivery pipeline with invalid data format', { tag: ['crud create negative validation high delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-005: Attempt to create delivery pipeline with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to Delivery Pipeline create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-DELIVERY-005: Attempt to create delivery pipeline with invalid data for
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-DELIVERY-006: Attempt to create duplicate delivery pipeline record', { tag: ['crud create negative validation medium delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-006: Attempt to create duplicate delivery pipeline record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to Delivery Pipeline create form
 
   // Step 2: Fill form with the same data as an existing delivery pipeline record
@@ -119,7 +119,7 @@ test('TC-DELIVERY-006: Attempt to create duplicate delivery pipeline record', { 
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-DELIVERY-007: Delete existing delivery pipeline record', { tag: ['crud delete positive high delivery-pipeline'] }, async ({ page }) => {
+test('TC-DELIVERY-007: Delete existing delivery pipeline record', { tag: ['@crud', '@delete', '@positive', '@high', '@delivery-pipeline'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing delivery pipeline record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

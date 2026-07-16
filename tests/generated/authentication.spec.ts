@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Authentication', () => {
 
-test('TC-AUTH-001: Successful login with valid credentials', { tag: ['smoke authentication positive critical'] }, async ({ page }) => {
+test('TC-AUTH-001: Successful login with valid credentials', { tag: ['@smoke', '@authentication', '@positive', '@critical'] }, async ({ page }) => {
   // Step 1: Navigate to the application URL
   await page.goto('https://d1y938wmsoln1w.cloudfront.net/');
   await page.waitForLoadState('networkidle');
@@ -30,7 +30,7 @@ test('TC-AUTH-001: Successful login with valid credentials', { tag: ['smoke auth
   await expect(page.getByRole('navigation')).toBeVisible();
 });
 
-test('TC-AUTH-002: Session persistence after page refresh', { tag: ['authentication positive session high'] }, async ({ page }) => {
+test('TC-AUTH-002: Session persistence after page refresh', { tag: ['@authentication', '@positive', '@session', '@high'] }, async ({ page }) => {
   // Step 1: Refresh the current page
   await page.reload();
   await page.waitForLoadState('networkidle');
@@ -45,7 +45,7 @@ test('TC-AUTH-002: Session persistence after page refresh', { tag: ['authenticat
   await expect(page.getByRole('navigation')).toBeVisible();
 });
 
-test('TC-AUTH-003: Logout flow', { tag: ['authentication positive logout high'] }, async ({ page }) => {
+test('TC-AUTH-003: Logout flow', { tag: ['@authentication', '@positive', '@logout', '@high'] }, async ({ page }) => {
   // Step 1: Locate and click the logout button or user menu
   await page.getByRole('button', { name: /logout|sign out|exit/i }).click();
   await page.waitForLoadState('networkidle');
@@ -62,7 +62,7 @@ test('TC-AUTH-003: Logout flow', { tag: ['authentication positive logout high'] 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-AUTH-004: Login with wrong password', { tag: ['authentication negative critical invalid-credentials'] }, async ({ page }) => {
+test('TC-AUTH-004: Login with wrong password', { tag: ['@authentication', '@negative', '@critical', '@invalid-credentials'] }, async ({ page }) => {
   // Step 1: Navigate to the application URL
   await page.goto('https://d1y938wmsoln1w.cloudfront.net/');
   await page.waitForLoadState('networkidle');
@@ -83,7 +83,7 @@ test('TC-AUTH-004: Login with wrong password', { tag: ['authentication negative 
   await expect(page.getByText(/invalid|incorrect|wrong/i)).toBeVisible();
 });
 
-test('TC-AUTH-005: Login with empty username', { tag: ['authentication negative critical validation required-field'] }, async ({ page }) => {
+test('TC-AUTH-005: Login with empty username', { tag: ['@authentication', '@negative', '@critical', '@validation', '@required-field'] }, async ({ page }) => {
   // Step 1: Navigate to the application URL
   await page.goto('https://d1y938wmsoln1w.cloudfront.net/');
   await page.waitForLoadState('networkidle');
@@ -103,7 +103,7 @@ test('TC-AUTH-005: Login with empty username', { tag: ['authentication negative 
   await expect(page.getByText(/required|username/i)).toBeVisible();
 });
 
-test('TC-AUTH-006: Login with empty password', { tag: ['authentication negative critical validation required-field'] }, async ({ page }) => {
+test('TC-AUTH-006: Login with empty password', { tag: ['@authentication', '@negative', '@critical', '@validation', '@required-field'] }, async ({ page }) => {
   // Step 1: Navigate to the application URL
   await page.goto('https://d1y938wmsoln1w.cloudfront.net/');
   await page.waitForLoadState('networkidle');
@@ -123,7 +123,7 @@ test('TC-AUTH-006: Login with empty password', { tag: ['authentication negative 
   await expect(page.getByText(/required|password/i)).toBeVisible();
 });
 
-test('TC-AUTH-007: Login with non-existent username', { tag: ['authentication negative high user-not-found'] }, async ({ page }) => {
+test('TC-AUTH-007: Login with non-existent username', { tag: ['@authentication', '@negative', '@high', '@user-not-found'] }, async ({ page }) => {
   // Step 1: Navigate to the application URL
   await page.goto('https://d1y938wmsoln1w.cloudfront.net/');
   await page.waitForLoadState('networkidle');
@@ -144,7 +144,7 @@ test('TC-AUTH-007: Login with non-existent username', { tag: ['authentication ne
   await expect(page.getByText(/not found|invalid|does not exist/i)).toBeVisible();
 });
 
-test('TC-AUTH-008: Login with SQL injection in username field', { tag: ['authentication negative high security sql-injection'] }, async ({ page }) => {
+test('TC-AUTH-008: Login with SQL injection in username field', { tag: ['@authentication', '@negative', '@high', '@security', '@sql-injection'] }, async ({ page }) => {
   // Step 1: Navigate to the application URL
   await page.goto('https://d1y938wmsoln1w.cloudfront.net/');
   await page.waitForLoadState('networkidle');

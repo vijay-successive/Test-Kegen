@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Mission Control', () => {
 
-test('TC-MISSION-001: Create new mission control record with valid data', { tag: ['smoke crud create positive critical mission-control'] }, async ({ page }) => {
+test('TC-MISSION-001: Create new mission control record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-MISSION-001: Create new mission control record with valid data', { tag:
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-MISSION-002: View/Read existing mission control record', { tag: ['smoke crud read positive high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-002: View/Read existing mission control record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-MISSION-002: View/Read existing mission control record', { tag: ['smoke
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-MISSION-003: Update/Edit existing mission control record', { tag: ['crud update positive high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-003: Update/Edit existing mission control record', { tag: ['@crud', '@update', '@positive', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing mission control record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-MISSION-003: Update/Edit existing mission control record', { tag: ['cru
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-MISSION-004: Attempt to create mission control with required fields blank', { tag: ['crud create negative validation high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-004: Attempt to create mission control with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-MISSION-004: Attempt to create mission control with required fields bla
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-MISSION-005: Attempt to create mission control with invalid data format', { tag: ['crud create negative validation high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-005: Attempt to create mission control with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-MISSION-005: Attempt to create mission control with invalid data format
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-MISSION-006: Attempt to create duplicate mission control record', { tag: ['crud create negative validation medium mission-control'] }, async ({ page }) => {
+test('TC-MISSION-006: Attempt to create duplicate mission control record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control create form
 
   // Step 2: Fill form with the same data as an existing mission control record
@@ -119,7 +119,7 @@ test('TC-MISSION-006: Attempt to create duplicate mission control record', { tag
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-MISSION-007: Delete existing mission control record', { tag: ['crud delete positive high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-007: Delete existing mission control record', { tag: ['@crud', '@delete', '@positive', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing mission control record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -139,7 +139,7 @@ test('TC-MISSION-007: Delete existing mission control record', { tag: ['crud del
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-MISSION-008: Search for mission tasks by name and verify filtered results display', { tag: ['crud read positive search high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-008: Search for mission tasks by name and verify filtered results display', { tag: ['@crud', '@read', '@positive', '@search', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module
 
   // Step 2: Click on the search field and type a task name
@@ -157,7 +157,7 @@ test('TC-MISSION-008: Search for mission tasks by name and verify filtered resul
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-MISSION-009: Create new mission task and verify it appears in PLANNING status column', { tag: ['smoke crud create positive critical mission-control'] }, async ({ page }) => {
+test('TC-MISSION-009: Create new mission task and verify it appears in PLANNING status column', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module and view the dashboard
 
   // Step 2: Click the '+New Task' button
@@ -179,7 +179,7 @@ test('TC-MISSION-009: Create new mission task and verify it appears in PLANNING 
   await expect(page.getByRole('navigation')).toBeVisible();
 });
 
-test('TC-MISSION-010: Filter tasks by status column and verify status count accuracy', { tag: ['crud read positive filter high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-010: Filter tasks by status column and verify status count accuracy', { tag: ['@crud', '@read', '@positive', '@filter', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module
 
   // Step 2: Observe the status columns showing task counts (PLANNING, IN PROGRESS, AI REVIEW, HUMAN REVIEW, DONE)
@@ -197,7 +197,7 @@ test('TC-MISSION-010: Filter tasks by status column and verify status count accu
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-MISSION-011: Attempt to create task with missing required name field and verify validation error', { tag: ['crud create negative validation high mission-control'] }, async ({ page }) => {
+test('TC-MISSION-011: Attempt to create task with missing required name field and verify validation error', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module
 
   // Step 2: Click '+New Task' button to open task creation form
@@ -217,7 +217,7 @@ test('TC-MISSION-011: Attempt to create task with missing required name field an
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-MISSION-012: Attempt search with special characters and verify graceful handling', { tag: ['crud read negative search security medium mission-control'] }, async ({ page }) => {
+test('TC-MISSION-012: Attempt search with special characters and verify graceful handling', { tag: ['@crud', '@read', '@negative', '@search', '@security', '@medium', '@mission-control'] }, async ({ page }) => {
   // Step 1: Navigate to Mission Control module
 
   // Step 2: Click on the search field and enter special characters or invalid search string

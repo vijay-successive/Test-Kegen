@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Knowledge', () => {
 
-test('TC-KNOWLEDGE-001: Create new knowledge record with valid data', { tag: ['smoke crud create positive critical knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-001: Create new knowledge record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to Knowledge module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-KNOWLEDGE-001: Create new knowledge record with valid data', { tag: ['s
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-KNOWLEDGE-002: View/Read existing knowledge record', { tag: ['smoke crud read positive high knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-002: View/Read existing knowledge record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to Knowledge module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-KNOWLEDGE-002: View/Read existing knowledge record', { tag: ['smoke cru
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-KNOWLEDGE-003: Update/Edit existing knowledge record', { tag: ['crud update positive high knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-003: Update/Edit existing knowledge record', { tag: ['@crud', '@update', '@positive', '@high', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing knowledge record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-KNOWLEDGE-003: Update/Edit existing knowledge record', { tag: ['crud up
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-KNOWLEDGE-004: Attempt to create knowledge with required fields blank', { tag: ['crud create negative validation high knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-004: Attempt to create knowledge with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to Knowledge create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-KNOWLEDGE-004: Attempt to create knowledge with required fields blank',
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-KNOWLEDGE-005: Attempt to create knowledge with invalid data format', { tag: ['crud create negative validation high knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-005: Attempt to create knowledge with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to Knowledge create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-KNOWLEDGE-005: Attempt to create knowledge with invalid data format', {
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-KNOWLEDGE-006: Attempt to create duplicate knowledge record', { tag: ['crud create negative validation medium knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-006: Attempt to create duplicate knowledge record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to Knowledge create form
 
   // Step 2: Fill form with the same data as an existing knowledge record
@@ -119,7 +119,7 @@ test('TC-KNOWLEDGE-006: Attempt to create duplicate knowledge record', { tag: ['
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-KNOWLEDGE-007: Delete existing knowledge record', { tag: ['crud delete positive high knowledge'] }, async ({ page }) => {
+test('TC-KNOWLEDGE-007: Delete existing knowledge record', { tag: ['@crud', '@delete', '@positive', '@high', '@knowledge'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing knowledge record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

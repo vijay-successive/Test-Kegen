@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Worktrees', () => {
 
-test('TC-WORKTREES-001: Create new worktrees record with valid data', { tag: ['smoke crud create positive critical worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-001: Create new worktrees record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to Worktrees module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-WORKTREES-001: Create new worktrees record with valid data', { tag: ['s
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-WORKTREES-002: View/Read existing worktrees record', { tag: ['smoke crud read positive high worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-002: View/Read existing worktrees record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to Worktrees module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-WORKTREES-002: View/Read existing worktrees record', { tag: ['smoke cru
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-WORKTREES-003: Update/Edit existing worktrees record', { tag: ['crud update positive high worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-003: Update/Edit existing worktrees record', { tag: ['@crud', '@update', '@positive', '@high', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing worktrees record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-WORKTREES-003: Update/Edit existing worktrees record', { tag: ['crud up
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-WORKTREES-004: Attempt to create worktrees with required fields blank', { tag: ['crud create negative validation high worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-004: Attempt to create worktrees with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to Worktrees create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-WORKTREES-004: Attempt to create worktrees with required fields blank',
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-WORKTREES-005: Attempt to create worktrees with invalid data format', { tag: ['crud create negative validation high worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-005: Attempt to create worktrees with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to Worktrees create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-WORKTREES-005: Attempt to create worktrees with invalid data format', {
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-WORKTREES-006: Attempt to create duplicate worktrees record', { tag: ['crud create negative validation medium worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-006: Attempt to create duplicate worktrees record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to Worktrees create form
 
   // Step 2: Fill form with the same data as an existing worktrees record
@@ -119,7 +119,7 @@ test('TC-WORKTREES-006: Attempt to create duplicate worktrees record', { tag: ['
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-WORKTREES-007: Delete existing worktrees record', { tag: ['crud delete positive high worktrees'] }, async ({ page }) => {
+test('TC-WORKTREES-007: Delete existing worktrees record', { tag: ['@crud', '@delete', '@positive', '@high', '@worktrees'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing worktrees record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

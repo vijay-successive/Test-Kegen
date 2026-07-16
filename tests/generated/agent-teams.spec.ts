@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Agent Teams', () => {
 
-test('TC-AGENT-001: Create new agent teams record with valid data', { tag: ['smoke crud create positive critical agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-001: Create new agent teams record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to Agent Teams module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-AGENT-001: Create new agent teams record with valid data', { tag: ['smo
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-AGENT-002: View/Read existing agent teams record', { tag: ['smoke crud read positive high agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-002: View/Read existing agent teams record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to Agent Teams module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-AGENT-002: View/Read existing agent teams record', { tag: ['smoke crud 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-AGENT-003: Update/Edit existing agent teams record', { tag: ['crud update positive high agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-003: Update/Edit existing agent teams record', { tag: ['@crud', '@update', '@positive', '@high', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing agent teams record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-AGENT-003: Update/Edit existing agent teams record', { tag: ['crud upda
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-AGENT-004: Attempt to create agent teams with required fields blank', { tag: ['crud create negative validation high agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-004: Attempt to create agent teams with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to Agent Teams create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-AGENT-004: Attempt to create agent teams with required fields blank', {
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-AGENT-005: Attempt to create agent teams with invalid data format', { tag: ['crud create negative validation high agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-005: Attempt to create agent teams with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to Agent Teams create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-AGENT-005: Attempt to create agent teams with invalid data format', { t
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-AGENT-006: Attempt to create duplicate agent teams record', { tag: ['crud create negative validation medium agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-006: Attempt to create duplicate agent teams record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to Agent Teams create form
 
   // Step 2: Fill form with the same data as an existing agent teams record
@@ -119,7 +119,7 @@ test('TC-AGENT-006: Attempt to create duplicate agent teams record', { tag: ['cr
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-AGENT-007: Delete existing agent teams record', { tag: ['crud delete positive high agent-teams'] }, async ({ page }) => {
+test('TC-AGENT-007: Delete existing agent teams record', { tag: ['@crud', '@delete', '@positive', '@high', '@agent-teams'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing agent teams record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

@@ -35,7 +35,9 @@ function renderTestCase(testCase) {
   // Build the test declaration line
   let testDecl = `test('${testId}: ${title}'`;
   if (tags) {
-    testDecl += `, { tag: ['${tags.replace(/@/g, '')}'] }`;
+    // Convert tags to proper Playwright format: array of @-prefixed tags
+    const tagArray = tags.split(' ').map(tag => `'${tag}'`).join(', ');
+    testDecl += `, { tag: [${tagArray}] }`;
   }
   testDecl += `, async ({ page }) => {`;
 

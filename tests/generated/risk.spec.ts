@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Risk', () => {
 
-test('TC-RISK-001: Create new risk record with valid data', { tag: ['smoke crud create positive critical risk'] }, async ({ page }) => {
+test('TC-RISK-001: Create new risk record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to Risk module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-RISK-001: Create new risk record with valid data', { tag: ['smoke crud 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-RISK-002: View/Read existing risk record', { tag: ['smoke crud read positive high risk'] }, async ({ page }) => {
+test('TC-RISK-002: View/Read existing risk record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to Risk module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-RISK-002: View/Read existing risk record', { tag: ['smoke crud read pos
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-RISK-003: Update/Edit existing risk record', { tag: ['crud update positive high risk'] }, async ({ page }) => {
+test('TC-RISK-003: Update/Edit existing risk record', { tag: ['@crud', '@update', '@positive', '@high', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing risk record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-RISK-003: Update/Edit existing risk record', { tag: ['crud update posit
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-RISK-004: Attempt to create risk with required fields blank', { tag: ['crud create negative validation high risk'] }, async ({ page }) => {
+test('TC-RISK-004: Attempt to create risk with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to Risk create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-RISK-004: Attempt to create risk with required fields blank', { tag: ['
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-RISK-005: Attempt to create risk with invalid data format', { tag: ['crud create negative validation high risk'] }, async ({ page }) => {
+test('TC-RISK-005: Attempt to create risk with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to Risk create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-RISK-005: Attempt to create risk with invalid data format', { tag: ['cr
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-RISK-006: Attempt to create duplicate risk record', { tag: ['crud create negative validation medium risk'] }, async ({ page }) => {
+test('TC-RISK-006: Attempt to create duplicate risk record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to Risk create form
 
   // Step 2: Fill form with the same data as an existing risk record
@@ -119,7 +119,7 @@ test('TC-RISK-006: Attempt to create duplicate risk record', { tag: ['crud creat
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-RISK-007: Delete existing risk record', { tag: ['crud delete positive high risk'] }, async ({ page }) => {
+test('TC-RISK-007: Delete existing risk record', { tag: ['@crud', '@delete', '@positive', '@high', '@risk'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing risk record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

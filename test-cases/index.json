@@ -27,17 +27,17 @@
       "slug": "mission-control",
       "description": "Mission Control",
       "file_path": "TC-MISSION-mission-control.json",
-      "test_case_count": 7,
-      "positive_count": 4,
-      "negative_count": 3,
+      "test_case_count": 12,
+      "positive_count": 7,
+      "negative_count": 5,
       "crud_coverage": [
         "create",
         "read"
       ],
       "priority_distribution": {
-        "critical": 1,
-        "high": 4,
-        "medium": 1
+        "critical": 2,
+        "high": 8,
+        "medium": 2
       }
     },
     {
@@ -309,8 +309,8 @@
   ],
   "suite_statistics": {
     "total_modules": 16,
-    "total_test_cases": 113,
-    "total_positive": 63,
-    "total_negative": 50
+    "total_test_cases": 118,
+    "total_positive": 66,
+    "total_negative": 52
   }
 }

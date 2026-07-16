@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Roadmap', () => {
 
-test('TC-ROADMAP-001: Create new roadmap record with valid data', { tag: ['smoke crud create positive critical roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-001: Create new roadmap record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to Roadmap module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-ROADMAP-001: Create new roadmap record with valid data', { tag: ['smoke
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-ROADMAP-002: View/Read existing roadmap record', { tag: ['smoke crud read positive high roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-002: View/Read existing roadmap record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to Roadmap module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-ROADMAP-002: View/Read existing roadmap record', { tag: ['smoke crud re
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-ROADMAP-003: Update/Edit existing roadmap record', { tag: ['crud update positive high roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-003: Update/Edit existing roadmap record', { tag: ['@crud', '@update', '@positive', '@high', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing roadmap record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-ROADMAP-003: Update/Edit existing roadmap record', { tag: ['crud update
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-ROADMAP-004: Attempt to create roadmap with required fields blank', { tag: ['crud create negative validation high roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-004: Attempt to create roadmap with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to Roadmap create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-ROADMAP-004: Attempt to create roadmap with required fields blank', { t
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-ROADMAP-005: Attempt to create roadmap with invalid data format', { tag: ['crud create negative validation high roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-005: Attempt to create roadmap with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to Roadmap create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-ROADMAP-005: Attempt to create roadmap with invalid data format', { tag
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-ROADMAP-006: Attempt to create duplicate roadmap record', { tag: ['crud create negative validation medium roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-006: Attempt to create duplicate roadmap record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to Roadmap create form
 
   // Step 2: Fill form with the same data as an existing roadmap record
@@ -119,7 +119,7 @@ test('TC-ROADMAP-006: Attempt to create duplicate roadmap record', { tag: ['crud
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-ROADMAP-007: Delete existing roadmap record', { tag: ['crud delete positive high roadmap'] }, async ({ page }) => {
+test('TC-ROADMAP-007: Delete existing roadmap record', { tag: ['@crud', '@delete', '@positive', '@high', '@roadmap'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing roadmap record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

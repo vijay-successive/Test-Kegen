@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Human Review', () => {
 
-test('TC-REVIEW-001: Create new human review record with valid data', { tag: ['smoke crud create positive critical human-review'] }, async ({ page }) => {
+test('TC-REVIEW-001: Create new human review record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to Human Review module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-REVIEW-001: Create new human review record with valid data', { tag: ['s
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-REVIEW-002: View/Read existing human review record', { tag: ['smoke crud read positive high human-review'] }, async ({ page }) => {
+test('TC-REVIEW-002: View/Read existing human review record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to Human Review module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-REVIEW-002: View/Read existing human review record', { tag: ['smoke cru
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-REVIEW-003: Update/Edit existing human review record', { tag: ['crud update positive high human-review'] }, async ({ page }) => {
+test('TC-REVIEW-003: Update/Edit existing human review record', { tag: ['@crud', '@update', '@positive', '@high', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing human review record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-REVIEW-003: Update/Edit existing human review record', { tag: ['crud up
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-REVIEW-004: Attempt to create human review with required fields blank', { tag: ['crud create negative validation high human-review'] }, async ({ page }) => {
+test('TC-REVIEW-004: Attempt to create human review with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to Human Review create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-REVIEW-004: Attempt to create human review with required fields blank',
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-REVIEW-005: Attempt to create human review with invalid data format', { tag: ['crud create negative validation high human-review'] }, async ({ page }) => {
+test('TC-REVIEW-005: Attempt to create human review with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to Human Review create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-REVIEW-005: Attempt to create human review with invalid data format', {
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-REVIEW-006: Attempt to create duplicate human review record', { tag: ['crud create negative validation medium human-review'] }, async ({ page }) => {
+test('TC-REVIEW-006: Attempt to create duplicate human review record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to Human Review create form
 
   // Step 2: Fill form with the same data as an existing human review record
@@ -119,7 +119,7 @@ test('TC-REVIEW-006: Attempt to create duplicate human review record', { tag: ['
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-REVIEW-007: Delete existing human review record', { tag: ['crud delete positive high human-review'] }, async ({ page }) => {
+test('TC-REVIEW-007: Delete existing human review record', { tag: ['@crud', '@delete', '@positive', '@high', '@human-review'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing human review record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

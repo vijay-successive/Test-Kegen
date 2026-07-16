@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Flows', () => {
 
-test('TC-FLOWS-001: Create new flows record with valid data', { tag: ['smoke crud create positive critical flows'] }, async ({ page }) => {
+test('TC-FLOWS-001: Create new flows record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to Flows module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-FLOWS-001: Create new flows record with valid data', { tag: ['smoke cru
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-FLOWS-002: View/Read existing flows record', { tag: ['smoke crud read positive high flows'] }, async ({ page }) => {
+test('TC-FLOWS-002: View/Read existing flows record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to Flows module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-FLOWS-002: View/Read existing flows record', { tag: ['smoke crud read p
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-FLOWS-003: Update/Edit existing flows record', { tag: ['crud update positive high flows'] }, async ({ page }) => {
+test('TC-FLOWS-003: Update/Edit existing flows record', { tag: ['@crud', '@update', '@positive', '@high', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing flows record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-FLOWS-003: Update/Edit existing flows record', { tag: ['crud update pos
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-FLOWS-004: Attempt to create flows with required fields blank', { tag: ['crud create negative validation high flows'] }, async ({ page }) => {
+test('TC-FLOWS-004: Attempt to create flows with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to Flows create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-FLOWS-004: Attempt to create flows with required fields blank', { tag: 
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-FLOWS-005: Attempt to create flows with invalid data format', { tag: ['crud create negative validation high flows'] }, async ({ page }) => {
+test('TC-FLOWS-005: Attempt to create flows with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to Flows create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-FLOWS-005: Attempt to create flows with invalid data format', { tag: ['
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-FLOWS-006: Attempt to create duplicate flows record', { tag: ['crud create negative validation medium flows'] }, async ({ page }) => {
+test('TC-FLOWS-006: Attempt to create duplicate flows record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to Flows create form
 
   // Step 2: Fill form with the same data as an existing flows record
@@ -119,7 +119,7 @@ test('TC-FLOWS-006: Attempt to create duplicate flows record', { tag: ['crud cre
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-FLOWS-007: Delete existing flows record', { tag: ['crud delete positive high flows'] }, async ({ page }) => {
+test('TC-FLOWS-007: Delete existing flows record', { tag: ['@crud', '@delete', '@positive', '@high', '@flows'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing flows record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

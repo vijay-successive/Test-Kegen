@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Objectives', () => {
 
-test('TC-OBJECTIVES-001: Create new objectives record with valid data', { tag: ['smoke crud create positive critical objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-001: Create new objectives record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to Objectives module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-OBJECTIVES-001: Create new objectives record with valid data', { tag: [
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-OBJECTIVES-002: View/Read existing objectives record', { tag: ['smoke crud read positive high objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-002: View/Read existing objectives record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to Objectives module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-OBJECTIVES-002: View/Read existing objectives record', { tag: ['smoke c
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-OBJECTIVES-003: Update/Edit existing objectives record', { tag: ['crud update positive high objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-003: Update/Edit existing objectives record', { tag: ['@crud', '@update', '@positive', '@high', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing objectives record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-OBJECTIVES-003: Update/Edit existing objectives record', { tag: ['crud 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-OBJECTIVES-004: Attempt to create objectives with required fields blank', { tag: ['crud create negative validation high objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-004: Attempt to create objectives with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to Objectives create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-OBJECTIVES-004: Attempt to create objectives with required fields blank
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-OBJECTIVES-005: Attempt to create objectives with invalid data format', { tag: ['crud create negative validation high objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-005: Attempt to create objectives with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to Objectives create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-OBJECTIVES-005: Attempt to create objectives with invalid data format',
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-OBJECTIVES-006: Attempt to create duplicate objectives record', { tag: ['crud create negative validation medium objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-006: Attempt to create duplicate objectives record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to Objectives create form
 
   // Step 2: Fill form with the same data as an existing objectives record
@@ -119,7 +119,7 @@ test('TC-OBJECTIVES-006: Attempt to create duplicate objectives record', { tag: 
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-OBJECTIVES-007: Delete existing objectives record', { tag: ['crud delete positive high objectives'] }, async ({ page }) => {
+test('TC-OBJECTIVES-007: Delete existing objectives record', { tag: ['@crud', '@delete', '@positive', '@high', '@objectives'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing objectives record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

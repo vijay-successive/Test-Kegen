@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Reports', () => {
 
-test('TC-REPORTS-001: Create new reports record with valid data', { tag: ['smoke crud create positive critical reports'] }, async ({ page }) => {
+test('TC-REPORTS-001: Create new reports record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to Reports module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-REPORTS-001: Create new reports record with valid data', { tag: ['smoke
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-REPORTS-002: View/Read existing reports record', { tag: ['smoke crud read positive high reports'] }, async ({ page }) => {
+test('TC-REPORTS-002: View/Read existing reports record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to Reports module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-REPORTS-002: View/Read existing reports record', { tag: ['smoke crud re
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-REPORTS-003: Update/Edit existing reports record', { tag: ['crud update positive high reports'] }, async ({ page }) => {
+test('TC-REPORTS-003: Update/Edit existing reports record', { tag: ['@crud', '@update', '@positive', '@high', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing reports record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-REPORTS-003: Update/Edit existing reports record', { tag: ['crud update
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-REPORTS-004: Attempt to create reports with required fields blank', { tag: ['crud create negative validation high reports'] }, async ({ page }) => {
+test('TC-REPORTS-004: Attempt to create reports with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to Reports create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-REPORTS-004: Attempt to create reports with required fields blank', { t
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-REPORTS-005: Attempt to create reports with invalid data format', { tag: ['crud create negative validation high reports'] }, async ({ page }) => {
+test('TC-REPORTS-005: Attempt to create reports with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to Reports create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-REPORTS-005: Attempt to create reports with invalid data format', { tag
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-REPORTS-006: Attempt to create duplicate reports record', { tag: ['crud create negative validation medium reports'] }, async ({ page }) => {
+test('TC-REPORTS-006: Attempt to create duplicate reports record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to Reports create form
 
   // Step 2: Fill form with the same data as an existing reports record
@@ -119,7 +119,7 @@ test('TC-REPORTS-006: Attempt to create duplicate reports record', { tag: ['crud
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-REPORTS-007: Delete existing reports record', { tag: ['crud delete positive high reports'] }, async ({ page }) => {
+test('TC-REPORTS-007: Delete existing reports record', { tag: ['@crud', '@delete', '@positive', '@high', '@reports'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing reports record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

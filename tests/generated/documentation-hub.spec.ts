@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Documentation Hub', () => {
 
-test('TC-DOCS-001: Create new documentation hub record with valid data', { tag: ['smoke crud create positive critical documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-001: Create new documentation hub record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to Documentation Hub module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-DOCS-001: Create new documentation hub record with valid data', { tag: 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-DOCS-002: View/Read existing documentation hub record', { tag: ['smoke crud read positive high documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-002: View/Read existing documentation hub record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to Documentation Hub module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-DOCS-002: View/Read existing documentation hub record', { tag: ['smoke 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-DOCS-003: Update/Edit existing documentation hub record', { tag: ['crud update positive high documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-003: Update/Edit existing documentation hub record', { tag: ['@crud', '@update', '@positive', '@high', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing documentation hub record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-DOCS-003: Update/Edit existing documentation hub record', { tag: ['crud
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-DOCS-004: Attempt to create documentation hub with required fields blank', { tag: ['crud create negative validation high documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-004: Attempt to create documentation hub with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to Documentation Hub create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-DOCS-004: Attempt to create documentation hub with required fields blan
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-DOCS-005: Attempt to create documentation hub with invalid data format', { tag: ['crud create negative validation high documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-005: Attempt to create documentation hub with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to Documentation Hub create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-DOCS-005: Attempt to create documentation hub with invalid data format'
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-DOCS-006: Attempt to create duplicate documentation hub record', { tag: ['crud create negative validation medium documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-006: Attempt to create duplicate documentation hub record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to Documentation Hub create form
 
   // Step 2: Fill form with the same data as an existing documentation hub record
@@ -119,7 +119,7 @@ test('TC-DOCS-006: Attempt to create duplicate documentation hub record', { tag:
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-DOCS-007: Delete existing documentation hub record', { tag: ['crud delete positive high documentation-hub'] }, async ({ page }) => {
+test('TC-DOCS-007: Delete existing documentation hub record', { tag: ['@crud', '@delete', '@positive', '@high', '@documentation-hub'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing documentation hub record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

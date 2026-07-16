@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Observability', () => {
 
-test('TC-OBSERVABILITY-001: Create new observability record with valid data', { tag: ['smoke crud create positive critical observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-001: Create new observability record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to Observability module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-OBSERVABILITY-001: Create new observability record with valid data', { 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-OBSERVABILITY-002: View/Read existing observability record', { tag: ['smoke crud read positive high observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-002: View/Read existing observability record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to Observability module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-OBSERVABILITY-002: View/Read existing observability record', { tag: ['s
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-OBSERVABILITY-003: Update/Edit existing observability record', { tag: ['crud update positive high observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-003: Update/Edit existing observability record', { tag: ['@crud', '@update', '@positive', '@high', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing observability record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-OBSERVABILITY-003: Update/Edit existing observability record', { tag: [
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-OBSERVABILITY-004: Attempt to create observability with required fields blank', { tag: ['crud create negative validation high observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-004: Attempt to create observability with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to Observability create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-OBSERVABILITY-004: Attempt to create observability with required fields
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-OBSERVABILITY-005: Attempt to create observability with invalid data format', { tag: ['crud create negative validation high observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-005: Attempt to create observability with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to Observability create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-OBSERVABILITY-005: Attempt to create observability with invalid data fo
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-OBSERVABILITY-006: Attempt to create duplicate observability record', { tag: ['crud create negative validation medium observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-006: Attempt to create duplicate observability record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to Observability create form
 
   // Step 2: Fill form with the same data as an existing observability record
@@ -119,7 +119,7 @@ test('TC-OBSERVABILITY-006: Attempt to create duplicate observability record', {
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-OBSERVABILITY-007: Delete existing observability record', { tag: ['crud delete positive high observability'] }, async ({ page }) => {
+test('TC-OBSERVABILITY-007: Delete existing observability record', { tag: ['@crud', '@delete', '@positive', '@high', '@observability'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing observability record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

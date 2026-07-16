@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('GitHub Issues', () => {
 
-test('TC-GHISSUES-001: Create new github issues record with valid data', { tag: ['smoke crud create positive critical github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-001: Create new github issues record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub Issues module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-GHISSUES-001: Create new github issues record with valid data', { tag: 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-GHISSUES-002: View/Read existing github issues record', { tag: ['smoke crud read positive high github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-002: View/Read existing github issues record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub Issues module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-GHISSUES-002: View/Read existing github issues record', { tag: ['smoke 
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-GHISSUES-003: Update/Edit existing github issues record', { tag: ['crud update positive high github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-003: Update/Edit existing github issues record', { tag: ['@crud', '@update', '@positive', '@high', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing github issues record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-GHISSUES-003: Update/Edit existing github issues record', { tag: ['crud
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-GHISSUES-004: Attempt to create github issues with required fields blank', { tag: ['crud create negative validation high github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-004: Attempt to create github issues with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub Issues create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-GHISSUES-004: Attempt to create github issues with required fields blan
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-GHISSUES-005: Attempt to create github issues with invalid data format', { tag: ['crud create negative validation high github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-005: Attempt to create github issues with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub Issues create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-GHISSUES-005: Attempt to create github issues with invalid data format'
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-GHISSUES-006: Attempt to create duplicate github issues record', { tag: ['crud create negative validation medium github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-006: Attempt to create duplicate github issues record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub Issues create form
 
   // Step 2: Fill form with the same data as an existing github issues record
@@ -119,7 +119,7 @@ test('TC-GHISSUES-006: Attempt to create duplicate github issues record', { tag:
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-GHISSUES-007: Delete existing github issues record', { tag: ['crud delete positive high github-issues'] }, async ({ page }) => {
+test('TC-GHISSUES-007: Delete existing github issues record', { tag: ['@crud', '@delete', '@positive', '@high', '@github-issues'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing github issues record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');

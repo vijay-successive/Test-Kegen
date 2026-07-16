@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('GitHub PRs', () => {
 
-test('TC-GHPRS-001: Create new github prs record with valid data', { tag: ['smoke crud create positive critical github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-001: Create new github prs record with valid data', { tag: ['@smoke', '@crud', '@create', '@positive', '@critical', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub PRs module
 
   // Step 2: Click on "Create" or "New" button
@@ -29,7 +29,7 @@ test('TC-GHPRS-001: Create new github prs record with valid data', { tag: ['smok
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-GHPRS-002: View/Read existing github prs record', { tag: ['smoke crud read positive high github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-002: View/Read existing github prs record', { tag: ['@smoke', '@crud', '@read', '@positive', '@high', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub PRs module
 
   // Step 2: Click on a record in the list to open its details
@@ -44,7 +44,7 @@ test('TC-GHPRS-002: View/Read existing github prs record', { tag: ['smoke crud r
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-GHPRS-003: Update/Edit existing github prs record', { tag: ['crud update positive high github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-003: Update/Edit existing github prs record', { tag: ['@crud', '@update', '@positive', '@high', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing github prs record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
@@ -66,7 +66,7 @@ test('TC-GHPRS-003: Update/Edit existing github prs record', { tag: ['crud updat
   await expect(page).not.toHaveURL(/error|login/i);
 });
 
-test('TC-GHPRS-004: Attempt to create github prs with required fields blank', { tag: ['crud create negative validation high github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-004: Attempt to create github prs with required fields blank', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub PRs create form
 
   // Step 2: Leave all required fields blank
@@ -83,7 +83,7 @@ test('TC-GHPRS-004: Attempt to create github prs with required fields blank', { 
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-GHPRS-005: Attempt to create github prs with invalid data format', { tag: ['crud create negative validation high github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-005: Attempt to create github prs with invalid data format', { tag: ['@crud', '@create', '@negative', '@validation', '@high', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub PRs create form
 
   // Step 2: Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)
@@ -101,7 +101,7 @@ test('TC-GHPRS-005: Attempt to create github prs with invalid data format', { ta
   await expect(page.getByRole('alert')).toBeVisible();
 });
 
-test('TC-GHPRS-006: Attempt to create duplicate github prs record', { tag: ['crud create negative validation medium github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-006: Attempt to create duplicate github prs record', { tag: ['@crud', '@create', '@negative', '@validation', '@medium', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to GitHub PRs create form
 
   // Step 2: Fill form with the same data as an existing github prs record
@@ -119,7 +119,7 @@ test('TC-GHPRS-006: Attempt to create duplicate github prs record', { tag: ['cru
   await expect(page.getByRole('row')).toBeVisible();
 });
 
-test('TC-GHPRS-007: Delete existing github prs record', { tag: ['crud delete positive high github-prs'] }, async ({ page }) => {
+test('TC-GHPRS-007: Delete existing github prs record', { tag: ['@crud', '@delete', '@positive', '@high', '@github-prs'] }, async ({ page }) => {
   // Step 1: Navigate to and open an existing github prs record
   await page.goto('Valid record ID');
   await page.waitForLoadState('networkidle');
