@@ -2,11 +2,12 @@
   "module_info": {
     "name": "Objectives",
     "abbreviation": "OBJECTIVES",
-    "description": "Objectives management",
+    "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
     "url": "objectives",
     "crud_coverage": [
       "create",
-      "read"
+      "read",
+      "update"
     ]
   },
   "test_cases": [
@@ -371,6 +372,282 @@
         "objectives"
       ],
       "automation_hint": "Use Playwright: navigate to record details. Find and click delete button using page.getByRole('button', { name: /delete|remove/i }). If confirmation dialog appears, click confirm using page.getByRole('button', { name: /confirm|yes|delete/i }). Wait for page.waitForLoadState('networkidle'). Verify deletion by checking the record is no longer in the list using page.getByText() or page.getByRole('row')."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-008",
+      "module": "Objectives",
+      "title": "Search for objectives task in Kanban board",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "Multiple objectives tasks exist in the system across different lanes"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and view Kanban board",
+          "input_data": "",
+          "expected_result": "Kanban board with Intake, Agent Run, Validation, Governance, and Released lanes is displayed with multiple tasks"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the search field and enter a search term",
+          "input_data": "Valid task name or keyword (e.g., 'Deploy', 'API')",
+          "expected_result": "Search field is active and text is entered"
+        },
+        {
+          "step_number": 3,
+          "action": "Submit the search or observe real-time filter",
+          "input_data": "",
+          "expected_result": "Kanban board is filtered to show only matching tasks across all lanes"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify search results display only relevant tasks",
+          "input_data": "",
+          "expected_result": "All displayed tasks contain the search term in their name or description"
+        }
+      ],
+      "expected_result": "User successfully searches for and filters objectives tasks across Kanban lanes using the search functionality",
+      "test_data": {
+        "search_query": "Deploy",
+        "expected_matching_count": ">=1"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "objectives",
+        "search",
+        "kanban"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Wait for Kanban board using page.waitForSelector() or page.getByRole('region'). Find search input using page.getByPlaceholder(/search/i) or page.getByLabel(/search/i). Fill search field using page.fill() and expect real-time or triggered filtering. Verify filtered tasks using page.getByRole('button') or page.locator('[data-testid*=task]'). Assert task count reduces or specific tasks appear after search."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-009",
+      "module": "Objectives",
+      "title": "Drag-and-drop objective task between Kanban lanes",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "Kanban board is displayed with at least one task in any lane",
+        "A valid lane transition is possible for the task"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and view Kanban board",
+          "input_data": "",
+          "expected_result": "Kanban board displays all lanes with tasks in various stages (Intake, Agent Run, Validation, Governance, Released)"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate and select a task card to drag",
+          "input_data": "Task name or ID from current lane",
+          "expected_result": "Task card is selectable/hoverable indicating it can be dragged"
+        },
+        {
+          "step_number": 3,
+          "action": "Drag the task to an adjacent valid lane (e.g., from Intake to Agent Run)",
+          "input_data": "Source lane and target lane information",
+          "expected_result": "Task card visually moves to the target lane during drag operation"
+        },
+        {
+          "step_number": 4,
+          "action": "Drop the task in the target lane and verify the transition",
+          "input_data": "",
+          "expected_result": "Task is successfully moved to the target lane and workflow state is updated"
+        }
+      ],
+      "expected_result": "User successfully moves an objective task between Kanban lanes via drag-and-drop, triggering valid workflow state transitions",
+      "test_data": {
+        "source_lane": "Intake",
+        "target_lane": "Agent Run",
+        "task_identifier": "existing-task-id"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "objectives",
+        "drag-drop",
+        "kanban",
+        "workflow"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Locate task card using page.locator('[draggable=true]') or page.getByRole('button').filter({hasText: /task-name/}). Use page.dragAndDrop(source, target) or perform drag with mouse movements. Target drop zone using page.locator('[data-lane=agent-run]') or specific lane selector. Wait for page.waitForLoadState('networkidle') after drop. Verify task position changed using page.getByText() or data attributes. Check workflow status updated."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-010",
+      "module": "Objectives",
+      "title": "View completed objectives from secondary view",
+      "type": "positive",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "At least one objective task has been marked as completed or moved to Released lane"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and view main Kanban board",
+          "input_data": "",
+          "expected_result": "Kanban board is displayed with multiple lanes including Released lane"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the \"View Completed\" button or link",
+          "input_data": "",
+          "expected_result": "Navigation occurs to a secondary view or modal showing completed objectives"
+        },
+        {
+          "step_number": 3,
+          "action": "Review the completed objectives list with metadata",
+          "input_data": "",
+          "expected_result": "Completed objectives are displayed with completion dates, timestamps, and associated metadata"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify ability to navigate back to main Kanban view",
+          "input_data": "",
+          "expected_result": "User can return to the main Objectives Kanban board via back button or navigation option"
+        }
+      ],
+      "expected_result": "User successfully accesses and reviews completed objectives in a dedicated view with historical metadata",
+      "test_data": {
+        "view_type": "completed-objectives",
+        "expected_columns": ["task_name", "completion_date", "completed_by", "status"]
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "medium",
+        "objectives",
+        "completed",
+        "secondary-view"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Find and click 'View Completed' button using page.getByRole('button', { name: /view.*completed|completed/i }) or page.getByText(/view completed/i). Wait for page.waitForLoadState('networkidle'). Verify completed view displays using page.getByRole('table') or page.getByRole('list'). Check for completed task rows/items using page.getByRole('row'). Verify back navigation using page.getByRole('button', { name: /back|close/i })."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-011",
+      "module": "Objectives",
+      "title": "Attempt invalid lane transition for objective task",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "Kanban board is displayed with tasks in various stages",
+        "User attempts to move a task to an invalid/non-adjacent lane"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and view Kanban board",
+          "input_data": "",
+          "expected_result": "Kanban board displays all lanes (Intake, Agent Run, Validation, Governance, Released)"
+        },
+        {
+          "step_number": 2,
+          "action": "Select a task that has restricted lane transitions",
+          "input_data": "Task that cannot skip lanes (e.g., from Intake directly to Governance)",
+          "expected_result": "Task is selected for drag operation"
+        },
+        {
+          "step_number": 3,
+          "action": "Attempt to drag task to an invalid target lane (non-adjacent or invalid state transition)",
+          "input_data": "Invalid target lane based on workflow rules",
+          "expected_result": "Drag operation is initiated but target lane appears visually blocked or task snaps back"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify validation error or rejection message is displayed",
+          "input_data": "",
+          "expected_result": "System displays error message indicating invalid lane transition (e.g., 'Cannot move directly to Governance lane' or 'Invalid workflow transition')"
+        }
+      ],
+      "expected_result": "System prevents invalid lane transitions and provides clear feedback that the transition is not allowed",
+      "test_data": {
+        "source_lane": "Intake",
+        "invalid_target_lane": "Governance",
+        "task_identifier": "existing-task-id"
+      },
+      "tags": [
+        "validation",
+        "negative",
+        "high",
+        "objectives",
+        "drag-drop",
+        "kanban",
+        "workflow",
+        "constraint"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Locate task in Intake lane using page.locator('[draggable=true]'). Attempt drag to Governance lane using page.dragAndDrop() or manual drag sequence. Check for visual feedback like disabled state, grayed-out drop zone, or error toast. Verify error message using page.getByRole('alert') or page.getByText(/invalid|cannot|restricted/i). Assert task remains in original lane after failed transition."
+    },
+    {
+      "test_case_id": "TC-OBJECTIVES-012",
+      "module": "Objectives",
+      "title": "Search objectives with no matching results",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Objectives module",
+        "Objectives tasks exist in the system"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Objectives module and view Kanban board with tasks",
+          "input_data": "",
+          "expected_result": "Kanban board displays multiple tasks across lanes"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the search field and enter a search term that does not match any task",
+          "input_data": "Non-existent search term (e.g., 'NonExistentTaskXYZ123')",
+          "expected_result": "Search field accepts the input text"
+        },
+        {
+          "step_number": 3,
+          "action": "Submit the search or trigger the filter",
+          "input_data": "",
+          "expected_result": "Search is executed and no matching tasks are found"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify empty state message and all lanes appear empty",
+          "input_data": "",
+          "expected_result": "Empty state message is displayed (e.g., 'No objectives found matching your search') and all lanes are empty"
+        }
+      ],
+      "expected_result": "System gracefully handles search with no results by displaying empty state message and clearing all lanes",
+      "test_data": {
+        "search_query": "NonExistentTaskXYZ123",
+        "expected_result_count": 0
+      },
+      "tags": [
+        "validation",
+        "negative",
+        "medium",
+        "objectives",
+        "search",
+        "empty-state",
+        "kanban"
+      ],
+      "automation_hint": "Use Playwright: navigate to Objectives module. Find search input using page.getByPlaceholder(/search/i). Enter non-matching search term using page.fill(). Submit search or wait for auto-filter. Verify empty state by checking page.getByText(/no.*found|no.*results|no.*objectives/i) or page.getByRole('region').locator('>> :scope:has-text(\"No\")').first(). Assert no task rows visible using page.getByRole('row').count() equals 0 or page.locator('[data-testid*=task]').count()."
     }
   ]
 }
