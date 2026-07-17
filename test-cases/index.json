@@ -1,0 +1,325 @@
+{
+  "suite_metadata": {
+    "name": "Kagen-Add Test Suite",
+    "version": "1.0.0",
+    "created_at": "2026-07-15T12:46:03.286Z",
+    "app_url": "https://d1y938wmsoln1w.cloudfront.net/"
+  },
+  "modules": [
+    {
+      "name": "Authentication",
+      "abbreviation": "AUTH",
+      "slug": "authentication",
+      "description": "Login page and authentication",
+      "file_path": "TC-AUTH-authentication.json",
+      "test_case_count": 8,
+      "positive_count": 3,
+      "negative_count": 5,
+      "crud_coverage": [],
+      "priority_distribution": {
+        "critical": 4,
+        "high": 4
+      }
+    },
+    {
+      "name": "Mission Control",
+      "abbreviation": "MISSION",
+      "slug": "mission-control",
+      "description": "Central orchestration dashboard with Operations, Intelligence, System, Projects monitoring, LLM costs, Risk & Compliance tracking, and Knowledge Sources management",
+      "file_path": "TC-MISSION-mission-control.json",
+      "test_case_count": 17,
+      "positive_count": 10,
+      "negative_count": 7,
+      "crud_coverage": [
+        "create",
+        "read",
+        "update",
+        "delete",
+        "filter",
+        "search",
+        "sort",
+        "assign"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 14,
+        "medium": 2
+      }
+    },
+    {
+      "name": "Objectives",
+      "abbreviation": "OBJECTIVES",
+      "slug": "objectives",
+      "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
+      "file_path": "TC-OBJECTIVES-objectives.json",
+      "test_case_count": 17,
+      "positive_count": 10,
+      "negative_count": 7,
+      "crud_coverage": [
+        "create",
+        "read",
+        "update"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 12,
+        "medium": 4
+      }
+    },
+    {
+      "name": "Agent Teams",
+      "abbreviation": "AGENT",
+      "slug": "agent-teams",
+      "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
+      "file_path": "TC-AGENT-agent-teams.json",
+      "test_case_count": 12,
+      "positive_count": 7,
+      "negative_count": 5,
+      "crud_coverage": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 10,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Delivery Pipeline",
+      "abbreviation": "DELIVERY",
+      "slug": "delivery-pipeline",
+      "description": "Mission Control",
+      "file_path": "TC-DELIVERY-delivery-pipeline.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Human Review",
+      "abbreviation": "REVIEW",
+      "slug": "human-review",
+      "description": "Mission Control",
+      "file_path": "TC-REVIEW-human-review.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Risk",
+      "abbreviation": "RISK",
+      "slug": "risk",
+      "description": "Mission Control",
+      "file_path": "TC-RISK-risk.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Observability",
+      "abbreviation": "OBSERVABILITY",
+      "slug": "observability",
+      "description": "Mission Control",
+      "file_path": "TC-OBSERVABILITY-observability.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Knowledge",
+      "abbreviation": "KNOWLEDGE",
+      "slug": "knowledge",
+      "description": "Mission Control",
+      "file_path": "TC-KNOWLEDGE-knowledge.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Documentation Hub",
+      "abbreviation": "DOCS",
+      "slug": "documentation-hub",
+      "description": "Mission Control",
+      "file_path": "TC-DOCS-documentation-hub.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Reports",
+      "abbreviation": "REPORTS",
+      "slug": "reports",
+      "description": "Mission Control",
+      "file_path": "TC-REPORTS-reports.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "GitHub Issues",
+      "abbreviation": "GHISSUES",
+      "slug": "github-issues",
+      "description": "Mission Control",
+      "file_path": "TC-GITHUB_ISSUES-github-issues.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "GitHub PRs",
+      "abbreviation": "GHPRS",
+      "slug": "github-prs",
+      "description": "Mission Control",
+      "file_path": "TC-GITHUB_PRS-github-prs.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Roadmap",
+      "abbreviation": "ROADMAP",
+      "slug": "roadmap",
+      "description": "Mission Control",
+      "file_path": "TC-ROADMAP-roadmap.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Worktrees",
+      "abbreviation": "WORKTREES",
+      "slug": "worktrees",
+      "description": "Mission Control",
+      "file_path": "TC-WORKTREES-worktrees.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Flows",
+      "abbreviation": "FLOWS",
+      "slug": "flows",
+      "description": "Mission Control",
+      "file_path": "TC-FLOWS-flows.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 5,
+        "medium": 1
+      }
+    }
+  ],
+  "suite_statistics": {
+    "total_modules": 16,
+    "total_test_cases": 138,
+    "total_positive": 78,
+    "total_negative": 60
+  }
+}

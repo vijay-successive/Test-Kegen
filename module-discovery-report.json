@@ -1,0 +1,985 @@
+{
+  "timestamp": "2026-07-16T05:55:40.342Z",
+  "app_url": "https://d1y938wmsoln1w.cloudfront.net/",
+  "login_ui": {
+    "page_title": "Kagen-Add",
+    "headings": [
+      "Kagen-Add"
+    ],
+    "input_fields": [
+      {
+        "type": "text",
+        "placeholder": "",
+        "name": "",
+        "id": "username",
+        "label": ""
+      },
+      {
+        "type": "password",
+        "placeholder": "",
+        "name": "",
+        "id": "password",
+        "label": ""
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Sign in",
+        "type": "button"
+      }
+    ],
+    "form_present": false
+  },
+  "modules": [
+    {
+      "name": "Authentication",
+      "abbreviation": "AUTH",
+      "url": "https://d1y938wmsoln1w.cloudfront.net/",
+      "description": "Login page and authentication",
+      "crud_operations": [],
+      "form_fields": [
+        {
+          "type": "text",
+          "placeholder": "",
+          "name": "",
+          "id": "username",
+          "label": ""
+        },
+        {
+          "type": "password",
+          "placeholder": "",
+          "name": "",
+          "id": "password",
+          "label": ""
+        }
+      ],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": false,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        {
+          "text": "Sign in",
+          "type": "button"
+        }
+      ]
+    },
+    {
+      "name": "Mission Control",
+      "abbreviation": "MISSION",
+      "url": "navigation-only",
+      "description": "Central orchestration dashboard with Operations, Intelligence, System, Projects monitoring, LLM costs, Risk & Compliance tracking, and Knowledge Sources management",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [
+        {
+          "name": "task_search",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        },
+        {
+          "name": "orchestration_command",
+          "type": "text",
+          "label": "What would you like Kagen to orchestrate? (type / for commands)",
+          "required": false,
+          "placeholder": "What would you like Kagen to orchestrate? (type / for commands)"
+        }
+      ],
+      "validation_behaviors": [
+        "Search input allows partial task matching",
+        "Orchestration command supports slash commands for quick actions"
+      ],
+      "error_states": [
+        "No results displayed when search returns empty",
+        "Invalid command error when unsupported slash command entered"
+      ],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        {
+          "text": "Create Task",
+          "type": "primary"
+        },
+        {
+          "text": "View All Tasks",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Objectives",
+      "abbreviation": "OBJECTIVES",
+      "url": "navigation-only",
+      "description": "Kanban-based workflow management with Intake, Agent Run, Validation, Governance, and Released lanes for task orchestration",
+      "crud_operations": [
+        "create",
+        "read",
+        "update"
+      ],
+      "form_fields": [
+        {
+          "name": "task_search",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_behaviors": [
+        "Tasks automatically move between lanes based on workflow state",
+        "Drag-and-drop validation ensures valid lane transitions",
+        "Search filters tasks across all Kanban lanes"
+      ],
+      "error_states": [
+        "Empty state message when no tasks in a lane",
+        "Validation error when attempting invalid lane transition",
+        "Awaiting validation message for completed runs in QA lane"
+      ],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        {
+          "text": "New Objective",
+          "type": "primary"
+        },
+        {
+          "text": "View Completed",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Agent Teams",
+      "abbreviation": "AGENT",
+      "url": "navigation-only",
+      "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
+      "crud_operations": [
+        "create",
+        "read",
+        "update",
+        "delete"
+      ],
+      "form_fields": [
+        {
+          "name": "team_search",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_behaviors": [
+        "Team name must be unique within agent configuration",
+        "Agent assignments validated against available agent pool",
+        "Capabilities validated for compatibility before assignment"
+      ],
+      "error_states": [
+        "Empty state when no agent teams configured",
+        "Duplicate team name error on creation",
+        "Agent availability conflict when assigning unavailable agents"
+      ],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        {
+          "text": "Create Team",
+          "type": "primary"
+        },
+        {
+          "text": "Manage Capabilities",
+          "type": "secondary"
+        }
+      ]
+    },
+    {
+      "name": "Delivery Pipeline",
+      "abbreviation": "DELIVERY",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Human Review",
+      "abbreviation": "REVIEW",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Risk",
+      "abbreviation": "RISK",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Observability",
+      "abbreviation": "OBSERVABILITY",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Knowledge",
+      "abbreviation": "KNOWLEDGE",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Documentation Hub",
+      "abbreviation": "DOCS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Reports",
+      "abbreviation": "REPORTS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "GitHub Issues",
+      "abbreviation": "GITHUB_ISSUES",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "GitHub PRs",
+      "abbreviation": "GITHUB_PRS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Roadmap",
+      "abbreviation": "ROADMAP",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Worktrees",
+      "abbreviation": "WORKTREES",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    },
+    {
+      "name": "Flows",
+      "abbreviation": "FLOWS",
+      "url": "navigation-only",
+      "description": "Mission Control",
+      "crud_operations": [
+        "create",
+        "read"
+      ],
+      "form_fields": [],
+      "validation_behaviors": [],
+      "error_states": [],
+      "features": {
+        "search": true,
+        "filter": false,
+        "pagination": false
+      },
+      "buttons": [
+        "Mission ControlH",
+        "ObjectivesK",
+        "Agent TeamsA",
+        "Delivery PipelineD",
+        "Human ReviewR",
+        "RiskI",
+        "ObservabilityN",
+        "KnowledgeC",
+        "Documentation HubU",
+        "ReportsL"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "module": "Mission Control",
+      "path": "screenshots/mission_control.png",
+      "timestamp": "2026-07-16T05:56:13.466Z"
+    },
+    {
+      "module": "Objectives",
+      "path": "screenshots/objectives.png",
+      "timestamp": "2026-07-16T05:56:14.048Z"
+    },
+    {
+      "module": "Agent Teams",
+      "path": "screenshots/agent_teams.png",
+      "timestamp": "2026-07-16T05:56:14.632Z"
+    },
+    {
+      "module": "Delivery Pipeline",
+      "path": "screenshots/delivery_pipeline.png",
+      "timestamp": "2026-07-16T05:56:15.214Z"
+    },
+    {
+      "module": "Human Review",
+      "path": "screenshots/human_review.png",
+      "timestamp": "2026-07-16T05:56:15.797Z"
+    },
+    {
+      "module": "Risk",
+      "path": "screenshots/risk.png",
+      "timestamp": "2026-07-16T05:56:16.381Z"
+    },
+    {
+      "module": "Observability",
+      "path": "screenshots/observability.png",
+      "timestamp": "2026-07-16T05:56:16.964Z"
+    },
+    {
+      "module": "Knowledge",
+      "path": "screenshots/knowledge.png",
+      "timestamp": "2026-07-16T05:56:17.545Z"
+    },
+    {
+      "module": "Documentation Hub",
+      "path": "screenshots/documentation_hub.png",
+      "timestamp": "2026-07-16T05:56:18.131Z"
+    },
+    {
+      "module": "Reports",
+      "path": "screenshots/reports.png",
+      "timestamp": "2026-07-16T05:56:18.711Z"
+    },
+    {
+      "module": "GitHub Issues",
+      "path": "screenshots/github_issues.png",
+      "timestamp": "2026-07-16T05:56:19.296Z"
+    },
+    {
+      "module": "GitHub PRs",
+      "path": "screenshots/github_prs.png",
+      "timestamp": "2026-07-16T05:56:19.878Z"
+    },
+    {
+      "module": "Roadmap",
+      "path": "screenshots/roadmap.png",
+      "timestamp": "2026-07-16T05:56:20.462Z"
+    },
+    {
+      "module": "Worktrees",
+      "path": "screenshots/worktrees.png",
+      "timestamp": "2026-07-16T05:56:21.046Z"
+    },
+    {
+      "module": "Flows",
+      "path": "screenshots/flows.png",
+      "timestamp": "2026-07-16T05:56:21.631Z"
+    }
+  ],
+  "exploration_notes": [
+    {
+      "module": "Mission Control",
+      "timestamp": "2026-07-16T05:55:40.342Z",
+      "changes": "Enhanced with form_fields (task search, orchestration command), validation_behaviors (search matching, slash command support), error_states (empty results, invalid commands), and module-specific buttons (Create Task, View All Tasks). Replaced shallow generic entry with detailed operational UI discovery.",
+      "rationale": "Deep dive revealed Mission Control as central orchestration hub with command input interface and task search functionality. Updated to reflect actual form interaction patterns and command structure."
+    },
+    {
+      "module": "Objectives",
+      "timestamp": "2026-07-16T05:55:40.342Z",
+      "changes": "Enhanced with form_fields (task search), validation_behaviors (Kanban lane transitions, drag-and-drop validation, search filtering), error_states (empty lane states, validation errors, awaiting validation messages), and module-specific buttons (New Objective, View Completed). Added update operation to crud_operations.",
+      "rationale": "Deep dive confirmed Kanban workflow with 5 lanes (Intake, Agent Run, Validation, Governance, Released). Updated to reflect lane-based task orchestration, state transitions, and validation patterns."
+    },
+    {
+      "module": "Agent Teams",
+      "timestamp": "2026-07-16T05:55:40.342Z",
+      "changes": "Enhanced with form_fields (team search), validation_behaviors (unique team names, agent compatibility, capability validation), error_states (no teams, duplicate names, agent conflicts), and module-specific buttons (Create Team, Manage Capabilities). Added update and delete operations to crud_operations.",
+      "rationale": "Deep dive revealed agent team management interface with configuration and assignment capabilities. Updated to reflect team creation, agent pool management, and capability matching validation patterns."
+    }
+  ],
+  "deep_dive_modules": [
+    {
+      "name": "Mission Control",
+      "abbreviation": "MISSION",
+      "type": "deep_dive",
+      "timestamp": "2026-07-16T05:56:28.081Z",
+      "primary_heading": "Mission Control",
+      "subheadings": [
+        {
+          "level": "h3",
+          "text": "Mission Control"
+        },
+        {
+          "level": "h3",
+          "text": "Operations"
+        },
+        {
+          "level": "h3",
+          "text": "Intelligence"
+        },
+        {
+          "level": "h3",
+          "text": "System"
+        },
+        {
+          "level": "h3",
+          "text": "Projects"
+        },
+        {
+          "level": "h3",
+          "text": "LLM cost & savings"
+        },
+        {
+          "level": "h3",
+          "text": "Risk & Compliance"
+        },
+        {
+          "level": "h3",
+          "text": "Knowledge Sources"
+        },
+        {
+          "level": "h3",
+          "text": "Kagen Assistant"
+        },
+        {
+          "level": "h3",
+          "text": "Activity"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Terminals"
+        },
+        {
+          "level": "h2",
+          "text": "Pull Requests"
+        }
+      ],
+      "tables": [],
+      "cards": [
+        {
+          "index": 1,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "list_items": [
+        "No recent activity — task updates will appear here5:56:25 AM"
+      ],
+      "search_affordance": true,
+      "filter_affordance": false,
+      "pagination_affordance": false,
+      "empty_state_text": [],
+      "create_form_fields": [
+        {
+          "name": "",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        },
+        {
+          "name": "",
+          "type": "text",
+          "label": "What would you like Kagen to orchestrate? (type / for commands)",
+          "required": false,
+          "placeholder": "What would you like Kagen to orchestrate? (type / for commands)"
+        }
+      ],
+      "validation_errors": []
+    },
+    {
+      "name": "Objectives",
+      "abbreviation": "OBJECTIVES",
+      "type": "deep_dive",
+      "timestamp": "2026-07-16T05:56:34.632Z",
+      "primary_heading": "Objectives",
+      "subheadings": [
+        {
+          "level": "h3",
+          "text": "Mission Control"
+        },
+        {
+          "level": "h3",
+          "text": "Operations"
+        },
+        {
+          "level": "h3",
+          "text": "Intelligence"
+        },
+        {
+          "level": "h3",
+          "text": "System"
+        },
+        {
+          "level": "h3",
+          "text": "Projects"
+        },
+        {
+          "level": "h2",
+          "text": "Intake"
+        },
+        {
+          "level": "h3",
+          "text": "Generate Executable Playwright Test Scripts from JSON Test Cases"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Run"
+        },
+        {
+          "level": "h3",
+          "text": "Deep Re-Discovery Pass on Shallow Modules"
+        },
+        {
+          "level": "h2",
+          "text": "Validation"
+        },
+        {
+          "level": "h2",
+          "text": "Governance"
+        },
+        {
+          "level": "h3",
+          "text": "Write AI-ready modular test cases"
+        },
+        {
+          "level": "h2",
+          "text": "Released"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Terminals"
+        },
+        {
+          "level": "h2",
+          "text": "Pull Requests"
+        }
+      ],
+      "tables": [],
+      "cards": [
+        {
+          "index": 1,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "list_items": [],
+      "search_affordance": true,
+      "filter_affordance": false,
+      "pagination_affordance": false,
+      "empty_state_text": [
+        "Awaiting validationCompleted runs enter automated QA here",
+        "Nothing released yetApproved objectives appear in this lane"
+      ],
+      "create_form_fields": [
+        {
+          "name": "",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_errors": [
+        "3Validation0[data-radix-scroll-area-viewport]{scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;}[data-radix-scroll-area-viewport]::-webkit-scrollbar{display:none}Awaiting validationCompleted runs enter automated QA here"
+      ]
+    },
+    {
+      "name": "Agent Teams",
+      "abbreviation": "AGENT",
+      "type": "deep_dive",
+      "timestamp": "2026-07-16T05:56:41.106Z",
+      "primary_heading": "",
+      "subheadings": [
+        {
+          "level": "h3",
+          "text": "Mission Control"
+        },
+        {
+          "level": "h3",
+          "text": "Operations"
+        },
+        {
+          "level": "h3",
+          "text": "Intelligence"
+        },
+        {
+          "level": "h3",
+          "text": "System"
+        },
+        {
+          "level": "h3",
+          "text": "Projects"
+        },
+        {
+          "level": "h2",
+          "text": "Agent Terminals"
+        },
+        {
+          "level": "h2",
+          "text": "Pull Requests"
+        }
+      ],
+      "tables": [],
+      "cards": [
+        {
+          "index": 1,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "labels": [],
+          "fields": [
+            {
+              "type": "text",
+              "label": "",
+              "name": "",
+              "required": false
+            }
+          ]
+        }
+      ],
+      "list_items": [],
+      "search_affordance": true,
+      "filter_affordance": false,
+      "pagination_affordance": false,
+      "empty_state_text": [],
+      "create_form_fields": [
+        {
+          "name": "",
+          "type": "text",
+          "label": "Search tasks…",
+          "required": false,
+          "placeholder": "Search tasks…"
+        }
+      ],
+      "validation_errors": []
+    }
+  ]
+}

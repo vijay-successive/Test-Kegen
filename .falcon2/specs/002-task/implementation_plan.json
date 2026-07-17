@@ -1,0 +1,329 @@
+{
+  "feature": "Deep Re-Discovery Pass on Shallow Modules (Mission Control, Objectives, Agent Teams)",
+  "workflow_type": "feature",
+  "workflow_rationale": "This enhances existing QA artifacts (feature-1/feature-2 output) rather than fixing a runtime bug, so it follows a dependency-ordered feature pipeline: import baseline -> deepen browser discovery (mandatory investigation sub-phase, since real per-module structure is unknown until we actually navigate the SPA) -> rewrite the discovery report with distinct data -> author real-flow test cases -> validate through the feature-2 schema gate. The first real work is investigative (live Playwright exploration), but the deliverables are updated artifacts, which is a feature-shaped outcome.",
+  "estimated_hours": 14,
+  "phases": [
+    {
+      "id": "phase-0-setup",
+      "name": "Import Baseline Artifacts",
+      "type": "setup",
+      "description": "The falcon2/002-task branch was created from an unrelated Initial commit and lacks the feature-1/feature-2 artifacts. Import them from the local 'main' branch into the working tree so the re-discovery pass has something to build on. A normal merge fails ('refusing to merge unrelated histories'), so use path-scoped checkout.",
+      "depends_on": [],
+      "parallel_safe": false,
+      "subtasks": [
+        {
+          "id": "subtask-0-1",
+          "description": "Import baseline QA artifacts (exploration-script.js, package.json, module-discovery-report.json, test-cases/, screenshots/) from the local 'main' branch into the working tree, then install node dependencies and the Playwright chromium binary.",
+          "service": "qa-tooling",
+          "files_to_modify": [],
+          "files_to_create": [
+            "exploration-script.js",
+            "package.json",
+            "module-discovery-report.json",
+            "test-cases/",
+            "screenshots/"
+          ],
+          "patterns_from": [],
+          "verification": {
+            "type": "command",
+            "command": "git checkout main -- exploration-script.js package.json module-discovery-report.json test-cases screenshots && npm install && npx playwright install chromium && node -e \"const i=require('./test-cases/index.json'); console.log('modules:', i.modules.length, '| total_cases:', i.suite_statistics.total_test_cases)\"",
+            "expected": "modules: 16 | total_cases: 113"
+          },
+          "notes": "If `git checkout main -- ...` reports missing paths, confirm the local 'main' branch exists (git branch -a). Do NOT commit node_modules or screenshots churn beyond what the task requires.",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "phase-1-discovery",
+      "name": "Deep Browser Re-Discovery",
+      "type": "investigation",
+      "description": "Root cause: the Kagen-Add SPA has client-side-only navigation (module entries carry url:'navigation-only'), so the original Step 5-10 loop never actually navigated between Mission Control / Objectives / Agent Teams and re-scraped the same screen. Enhance the exploration to CLICK nav entries for real navigation and capture distinct per-module structure, then execute it against the live app. Output: real, module-specific structural data (distinct descriptions, form fields, CRUD affordances, edge/empty/validation states).",
+      "depends_on": ["phase-0-setup"],
+      "parallel_safe": false,
+      "subtasks": [
+        {
+          "id": "subtask-1-1",
+          "description": "Add a deep-dive re-exploration routine to exploration-script.js that, for a configurable target list (default: Mission Control, Objectives, Agent Teams), CLICKS the nav entry via page.getByRole('link'|'button',{name})/page.getByText(), waits for content to settle (waitForLoadState('networkidle') + assert the primary heading changed), then captures per-module: primary heading + subheadings, tables/cards/list items with column/field labels, row-level action buttons (edit/delete/view), the Create/New form fields (open the create modal/panel and read input/select/textarea name+label+required), search/filter/pagination affordances, empty-state text, and validation error text after submitting the create form blank. Write results into a distinct-by-module structure (do not fall back to the shared nav-button list). Keep the existing broad exploration intact.",
+          "service": "qa-tooling",
+          "files_to_modify": ["exploration-script.js"],
+          "files_to_create": [],
+          "patterns_from": ["exploration-script.js"],
+          "verification": {
+            "type": "command",
+            "command": "node --check exploration-script.js && echo 'SYNTAX_OK'",
+            "expected": "SYNTAX_OK"
+          },
+          "notes": "Reuse existing helpers (generateAbbreviation, page.evaluate scraping). Guard every interaction with try/catch and short timeouts so one module failing does not abort the run. Nav labels in the report include a trailing hotkey letter (e.g. 'Mission ControlH') — match on the leading text with a regex.",
+          "status": "completed"
+        },
+        {
+          "id": "subtask-1-2",
+          "description": "Run the enhanced exploration against the live app (https://d1y938wmsoln1w.cloudfront.net/, login vijay/vijay@123) to deeply re-explore Mission Control, Objectives, and Agent Teams, and scan every other module for generic/duplicated descriptions or identical nav-button lists (flag any additional shallow module for the same treatment). Produce updated raw discovery data plus fresh per-module screenshots.",
+          "service": "qa-tooling",
+          "files_to_modify": ["module-discovery-report.json", "screenshots/"],
+          "files_to_create": [],
+          "patterns_from": ["module-discovery-report.json"],
+          "expected_output": "Captured, module-specific structural data for Mission Control, Objectives, Agent Teams (distinct descriptions, real form fields, CRUD affordances, empty/validation states) plus a list of any other modules flagged as still-shallow. Recorded via the exploration run output / an intermediate section of module-discovery-report.json.",
+          "verification": {
+            "type": "command",
+            "command": "node exploration-script.js && node -e \"const r=require('./module-discovery-report.json'); const t=['Mission Control','Objectives','Agent Teams']; const descs=t.map(n=>{const m=r.modules.find(x=>x.name===n); return m?m.description:'MISSING'}); console.log(JSON.stringify(descs)); console.log('distinct:', new Set(descs).size===3)\"",
+            "expected": "distinct: true"
+          },
+          "notes": "Requires network access to the live app and a working chromium. If the live app is temporarily unreachable, retry; do not fabricate structural data — capture only what the live UI actually shows.",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "phase-2-report",
+      "name": "Rewrite Discovery Report Entries",
+      "type": "implementation",
+      "description": "Update module-discovery-report.json so the re-explored modules carry distinct, module-specific structural descriptions and populated crud_operations / form_fields / validation_behaviors / error_states / features / buttons that reflect the real captured UI — replacing the copy-pasted 'Mission Control' description and shared nav-button lists.",
+      "depends_on": ["phase-1-discovery"],
+      "parallel_safe": false,
+      "subtasks": [
+        {
+          "id": "subtask-2-1",
+          "description": "For Mission Control, Objectives, Agent Teams (and any other module flagged shallow in subtask-1-2), replace the generic entry in module-discovery-report.json with a distinct description that summarizes that module's actual purpose and primary UI, plus real crud_operations, form_fields (name/type/required), validation_behaviors, error_states, feature flags (search/filter/pagination), and module-specific buttons (not the nav list). Add an exploration_notes entry documenting what changed and why.",
+          "service": "qa-tooling",
+          "files_to_modify": ["module-discovery-report.json"],
+          "files_to_create": [],
+          "patterns_from": ["module-discovery-report.json"],
+          "verification": {
+            "type": "command",
+            "command": "node -e \"const r=require('./module-discovery-report.json'); const t=['Mission Control','Objectives','Agent Teams']; const ms=t.map(n=>r.modules.find(x=>x.name===n)); const descs=ms.map(m=>m.description); const distinct=new Set(descs).size===3; const notNav=ms.every(m=>!(JSON.stringify(m.buttons||[]).includes('ObjectivesK')&&JSON.stringify(m.buttons||[]).includes('Agent TeamsA'))); console.log('distinct_descriptions:', distinct, '| no_nav_list_buttons:', notNav)\"",
+            "expected": "distinct_descriptions: true | no_nav_list_buttons: true"
+          },
+          "notes": "Descriptions must be genuinely distinct and specific — no copy-pasted nav lists. Only assert structure that was actually observed in phase-1.",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "phase-3-testcases",
+      "name": "Author Real-Flow Test Cases",
+      "type": "implementation",
+      "description": "For each re-explored module, add at least 3 new positive and 2 new negative test cases that reflect real CRUD/interaction flows discovered in phase-1 (not the generic templated steps), then update test-cases/index.json counts and suite_statistics. All new test_case_id values must be unique and continue the existing numbering.",
+      "depends_on": ["phase-2-report"],
+      "parallel_safe": false,
+      "subtasks": [
+        {
+          "id": "subtask-3-1",
+          "description": "Add >=3 new positive and >=2 new negative test cases to test-cases/TC-MISSION-mission-control.json reflecting real Mission Control flows captured in phase-1 (actual form fields, actual buttons, real validation messages, real empty/edge states). Update module_info.description/crud_coverage to match the report. New IDs continue from the current max TC-MISSION-NNN. Every case is schema-valid with a semantic-selector automation_hint.",
+          "service": "qa-tooling",
+          "files_to_modify": ["test-cases/TC-MISSION-mission-control.json"],
+          "files_to_create": [],
+          "patterns_from": ["test-cases/TC-MISSION-mission-control.json", "test-cases/schema.json"],
+          "verification": {
+            "type": "command",
+            "command": "node -e \"const d=require('./test-cases/TC-MISSION-mission-control.json'); const p=d.test_cases.filter(t=>t.type==='positive').length; const n=d.test_cases.filter(t=>t.type==='negative').length; console.log('positive:',p,'| negative:',n)\"",
+            "expected": "positive: >=7 | negative: >=5 (>=3 and >=2 added to prior 4/3)"
+          },
+          "notes": "Base file had 4 positive / 3 negative; end state must add at least 3 positive and 2 negative real-flow cases. Do not delete existing cases.",
+          "status": "completed"
+        },
+        {
+          "id": "subtask-3-2",
+          "description": "Add >=3 new positive and >=2 new negative real-flow test cases to test-cases/TC-OBJECTIVES-objectives.json based on the actual Objectives module UI captured in phase-1. Update module_info to match the report. New unique IDs continuing TC-OBJECTIVES-NNN. Schema-valid with semantic-selector automation_hints.",
+          "service": "qa-tooling",
+          "files_to_modify": ["test-cases/TC-OBJECTIVES-objectives.json"],
+          "files_to_create": [],
+          "patterns_from": ["test-cases/TC-OBJECTIVES-objectives.json", "test-cases/schema.json"],
+          "verification": {
+            "type": "command",
+            "command": "node -e \"const d=require('./test-cases/TC-OBJECTIVES-objectives.json'); const p=d.test_cases.filter(t=>t.type==='positive').length; const n=d.test_cases.filter(t=>t.type==='negative').length; console.log('positive:',p,'| negative:',n)\"",
+            "expected": "positive: >=7 | negative: >=5"
+          },
+          "notes": "Do not delete existing cases; only add real-flow cases derived from observed UI.",
+          "status": "completed"
+        },
+        {
+          "id": "subtask-3-3",
+          "description": "Add >=3 new positive and >=2 new negative real-flow test cases to test-cases/TC-AGENT-agent-teams.json based on the actual Agent Teams module UI captured in phase-1. Update module_info to match the report. New unique IDs continuing TC-AGENT-NNN. Schema-valid with semantic-selector automation_hints.",
+          "service": "qa-tooling",
+          "files_to_modify": ["test-cases/TC-AGENT-agent-teams.json"],
+          "files_to_create": [],
+          "patterns_from": ["test-cases/TC-AGENT-agent-teams.json", "test-cases/schema.json"],
+          "verification": {
+            "type": "command",
+            "command": "node -e \"const d=require('./test-cases/TC-AGENT-agent-teams.json'); const p=d.test_cases.filter(t=>t.type==='positive').length; const n=d.test_cases.filter(t=>t.type==='negative').length; console.log('positive:',p,'| negative:',n)\"",
+            "expected": "positive: >=7 | negative: >=5"
+          },
+          "notes": "Do not delete existing cases; only add real-flow cases derived from observed UI.",
+          "status": "completed"
+        },
+        {
+          "id": "subtask-3-4",
+          "description": "Update test-cases/index.json for the re-explored modules: refresh description, crud_coverage, test_case_count, positive_count, negative_count, priority_distribution to match the updated TC files, and recompute suite_statistics (total_test_cases, total_positive, total_negative). Descriptions must match the distinct ones now in module-discovery-report.json.",
+          "service": "qa-tooling",
+          "files_to_modify": ["test-cases/index.json"],
+          "files_to_create": [],
+          "patterns_from": ["test-cases/index.json"],
+          "verification": {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs'); const idx=require('./test-cases/index.json'); let ok=true; idx.modules.forEach(m=>{const d=JSON.parse(fs.readFileSync('./test-cases/'+m.file_path)); const pos=d.test_cases.filter(t=>t.type==='positive').length; const neg=d.test_cases.filter(t=>t.type==='negative').length; if(pos!==m.positive_count||neg!==m.negative_count||d.test_cases.length!==m.test_case_count)ok=false;}); const tot=idx.modules.reduce((s,m)=>s+m.test_case_count,0); console.log('counts_match:',ok,'| suite_total_ok:',tot===idx.suite_statistics.total_test_cases)\"",
+            "expected": "counts_match: true | suite_total_ok: true"
+          },
+          "notes": "Depends on subtask-3-1/3-2/3-3 being complete; index.json is a shared file so this runs after the TC edits.",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "id": "phase-4-validation",
+      "name": "Validation Gate & Acceptance",
+      "type": "integration",
+      "description": "Run the feature-2 schema validation gate and the suite-wide integrity checks over all test-case files, then verify all acceptance criteria: distinct module descriptions, minimum added coverage per re-explored module, and schema conformance.",
+      "depends_on": ["phase-3-testcases"],
+      "parallel_safe": false,
+      "subtasks": [
+        {
+          "id": "subtask-4-1",
+          "description": "Validate every test-cases/TC-*.json against test-cases/schema.json (the feature-2 gate) and re-run the suite integrity checks: valid JSON, global test_case_id uniqueness, ID format, every module file present in index.json, and automation_hint semantic-selector quality.",
+          "service": "qa-tooling",
+          "files_to_modify": [],
+          "files_to_create": [],
+          "patterns_from": [".falcon2/specs/001-task/implementation_plan.json"],
+          "verification": {
+            "type": "command",
+            "command": "npm install --no-save ajv >/dev/null 2>&1; node -e \"const fs=require('fs'),Ajv=require('ajv'); const ajv=new Ajv({allErrors:true,strict:false}); const schema=JSON.parse(fs.readFileSync('./test-cases/schema.json')); const val=ajv.compile(schema); const files=fs.readdirSync('./test-cases').filter(f=>f.startsWith('TC-')&&f.endsWith('.json')); let bad=[],ids=[]; files.forEach(f=>{const d=JSON.parse(fs.readFileSync('./test-cases/'+f)); if(!val(d))bad.push(f+': '+ajv.errorsText(val.errors)); d.test_cases.forEach(tc=>ids.push(tc.test_case_id));}); const dups=ids.filter((id,i)=>ids.indexOf(id)!==i); console.log('schema_failures:',bad.length,'| total_ids:',ids.length,'| duplicates:',dups.length); if(bad.length)console.log(bad.join('\\n'));\"",
+            "expected": "schema_failures: 0 | total_ids: <N> | duplicates: 0"
+          },
+          "notes": "If ajv cannot be installed offline, fall back to the custom field-presence validator used in feature-1 (see verification_steps).",
+          "status": "completed"
+        },
+        {
+          "id": "subtask-4-2",
+          "description": "End-to-end acceptance verification against the spec's acceptance criteria: (1) module-discovery-report.json has distinct, module-specific descriptions for the re-explored modules with no copy-pasted nav lists; (2) each re-explored module gained >=3 positive and >=2 negative new test cases vs the feature-1 baseline (4 positive / 3 negative); (3) all updated files pass the schema gate.",
+          "all_services": true,
+          "files_to_modify": [],
+          "files_to_create": [],
+          "patterns_from": [],
+          "verification": {
+            "type": "e2e",
+            "steps": [
+              "Confirm module-discovery-report.json descriptions for Mission Control, Objectives, Agent Teams are all distinct and none equal 'Mission Control' or contain the nav-button list",
+              "Confirm TC-MISSION has >=7 positive & >=5 negative, TC-OBJECTIVES has >=7 positive & >=5 negative, TC-AGENT has >=7 positive & >=5 negative",
+              "Confirm test-cases/index.json counts + suite_statistics match the TC files",
+              "Confirm subtask-4-1 schema validation reports schema_failures: 0 and duplicates: 0"
+            ]
+          },
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_phases": 5,
+    "total_subtasks": 9,
+    "services_involved": ["qa-tooling"],
+    "parallelism": {
+      "max_parallel_phases": 1,
+      "parallel_groups": [],
+      "recommended_workers": 1,
+      "speedup_estimate": "1x (strictly sequential: each phase consumes the previous phase's output, and phase-3 subtasks share test-cases/index.json)"
+    },
+    "startup_command": "source falcon2/.venv/bin/activate && python falcon2/run.py --spec 002 --parallel 1"
+  },
+  "verification_strategy": {
+    "risk_level": "medium",
+    "skip_validation": false,
+    "test_creation_phase": "post_implementation",
+    "test_types_required": ["unit", "integration"],
+    "security_scanning_required": false,
+    "staging_deployment_required": false,
+    "acceptance_criteria": [
+      "module-discovery-report.json contains distinct, module-specific structural descriptions for Mission Control, Objectives, and Agent Teams (no copy-pasted nav lists)",
+      "Each re-explored module gains >=3 new positive and >=2 new negative test cases reflecting real CRUD/interaction flows",
+      "All updated test-case files pass the feature-2 schema validation gate (test-cases/schema.json)",
+      "All test_case_id values remain globally unique and match ^TC-[A-Z]+-[0-9]+$",
+      "test-cases/index.json counts and suite_statistics stay consistent with the TC files",
+      "All new automation_hint fields use semantic Playwright selectors (getByRole/getByLabel/getByPlaceholder)"
+    ],
+    "verification_steps": [
+      {
+        "name": "JSON Syntax Validity",
+        "command": "node -e \"const fs=require('fs'); const files=fs.readdirSync('./test-cases').filter(f=>f.endsWith('.json')); files.forEach(f=>JSON.parse(fs.readFileSync('./test-cases/'+f))); console.log('All', files.length, 'files valid JSON')\"",
+        "expected_outcome": "All files parse without errors",
+        "type": "test",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "name": "Schema Validation Gate (feature-2)",
+        "command": "npm install --no-save ajv >/dev/null 2>&1; node -e \"const fs=require('fs'),Ajv=require('ajv'); const ajv=new Ajv({allErrors:true,strict:false}); const val=ajv.compile(JSON.parse(fs.readFileSync('./test-cases/schema.json'))); let bad=[]; fs.readdirSync('./test-cases').filter(f=>f.startsWith('TC-')&&f.endsWith('.json')).forEach(f=>{if(!val(JSON.parse(fs.readFileSync('./test-cases/'+f))))bad.push(f+': '+ajv.errorsText(val.errors))}); console.log('schema_failures:',bad.length); if(bad.length)console.log(bad.join('\\n'))\"",
+        "expected_outcome": "schema_failures: 0",
+        "type": "test",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "name": "Unique ID Check",
+        "command": "node -e \"const fs=require('fs'); const ids=[]; fs.readdirSync('./test-cases').filter(f=>f.startsWith('TC-')&&f.endsWith('.json')).forEach(f=>JSON.parse(fs.readFileSync('./test-cases/'+f)).test_cases.forEach(tc=>ids.push(tc.test_case_id))); const dups=ids.filter((id,i)=>ids.indexOf(id)!==i); console.log('Total:', ids.length, '| Duplicates:', dups.length)\"",
+        "expected_outcome": "Duplicates: 0",
+        "type": "test",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "name": "Distinct Descriptions Check",
+        "command": "node -e \"const r=require('./module-discovery-report.json'); const t=['Mission Control','Objectives','Agent Teams']; const d=t.map(n=>r.modules.find(x=>x.name===n).description); console.log('distinct:', new Set(d).size===3)\"",
+        "expected_outcome": "distinct: true",
+        "type": "test",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "name": "Minimum Added Coverage Check",
+        "command": "node -e \"const fs=require('fs'); const need={'TC-MISSION-mission-control.json':[7,5],'TC-OBJECTIVES-objectives.json':[7,5],'TC-AGENT-agent-teams.json':[7,5]}; let fail=[]; Object.entries(need).forEach(([f,[p,n]])=>{const d=JSON.parse(fs.readFileSync('./test-cases/'+f)); const pos=d.test_cases.filter(t=>t.type==='positive').length; const neg=d.test_cases.filter(t=>t.type==='negative').length; if(pos<p||neg<n)fail.push(f+':'+pos+'/'+neg)}); console.log('modules_below_target:', fail.length, fail.join(' '))\"",
+        "expected_outcome": "modules_below_target: 0",
+        "type": "test",
+        "required": true,
+        "blocking": true
+      },
+      {
+        "name": "Automation Hints Quality Check",
+        "command": "node -e \"const fs=require('fs'); const sel=['getByRole','getByLabel','getByPlaceholder']; let missing=0; fs.readdirSync('./test-cases').filter(f=>f.startsWith('TC-')&&f.endsWith('.json')).forEach(f=>JSON.parse(fs.readFileSync('./test-cases/'+f)).test_cases.forEach(tc=>{if(!tc.automation_hint||!sel.some(s=>tc.automation_hint.includes(s)))missing++})); console.log('Cases missing semantic selector hints:', missing)\"",
+        "expected_outcome": "Cases missing semantic selector hints: 0",
+        "type": "test",
+        "required": true,
+        "blocking": true
+      }
+    ],
+    "reasoning": "Medium risk: no production code changes, but the task's whole value is depth/accuracy of QA artifacts. Validation focuses on structural integrity (JSON + schema gate + ID uniqueness) and on the acceptance criteria that give this task meaning (distinct descriptions, added real-flow coverage). No security scanning or staging is relevant to static QA artifacts."
+  },
+  "qa_acceptance": {
+    "unit_tests": {
+      "required": true,
+      "commands": [
+        "node -e \"const fs=require('fs'); fs.readdirSync('./test-cases').filter(f=>f.endsWith('.json')).forEach(f=>JSON.parse(fs.readFileSync('./test-cases/'+f))); console.log('All JSON valid')\"",
+        "node -e \"const fs=require('fs'); const ids=[]; fs.readdirSync('./test-cases').filter(f=>f.startsWith('TC-')&&f.endsWith('.json')).forEach(f=>JSON.parse(fs.readFileSync('./test-cases/'+f)).test_cases.forEach(tc=>ids.push(tc.test_case_id))); const dups=ids.filter((id,i)=>ids.indexOf(id)!==i); if(dups.length)throw new Error('Duplicate IDs: '+dups.join(', ')); console.log('All IDs unique:', ids.length)\""
+      ],
+      "minimum_coverage": null
+    },
+    "integration_tests": {
+      "required": true,
+      "commands": [
+        "npm install --no-save ajv >/dev/null 2>&1; node -e \"const fs=require('fs'),Ajv=require('ajv'); const ajv=new Ajv({allErrors:true,strict:false}); const val=ajv.compile(JSON.parse(fs.readFileSync('./test-cases/schema.json'))); let bad=[]; fs.readdirSync('./test-cases').filter(f=>f.startsWith('TC-')&&f.endsWith('.json')).forEach(f=>{if(!val(JSON.parse(fs.readFileSync('./test-cases/'+f))))bad.push(f)}); if(bad.length)throw new Error('Schema failures: '+bad.join(', ')); console.log('All files pass schema gate')\"",
+        "node -e \"const fs=require('fs'); const need={'TC-MISSION-mission-control.json':[7,5],'TC-OBJECTIVES-objectives.json':[7,5],'TC-AGENT-agent-teams.json':[7,5]}; Object.entries(need).forEach(([f,[p,n]])=>{const d=JSON.parse(fs.readFileSync('./test-cases/'+f)); const pos=d.test_cases.filter(t=>t.type==='positive').length; const neg=d.test_cases.filter(t=>t.type==='negative').length; if(pos<p||neg<n)throw new Error(f+' below target: '+pos+'/'+neg)}); console.log('All re-explored modules meet added-coverage target')\""
+      ],
+      "services_to_test": ["qa-tooling"]
+    },
+    "e2e_tests": {
+      "required": false,
+      "commands": [],
+      "flows": []
+    },
+    "browser_verification": {
+      "required": false,
+      "pages": []
+    },
+    "database_verification": {
+      "required": false,
+      "checks": []
+    }
+  },
+  "qa_signoff": null
+}

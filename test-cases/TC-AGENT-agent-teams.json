@@ -1,0 +1,672 @@
+{
+  "module_info": {
+    "description": "Agent team configuration and autonomous agent group management with capabilities and assignments",
+    "url": "agent-teams",
+    "crud_coverage": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ],
+    "module_name": "Agent Teams",
+    "module_abbreviation": "AGENT"
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-AGENT-001",
+      "module": "Agent Teams",
+      "title": "Create new agent teams record with valid data",
+      "type": "positive",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Agent Teams module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams module",
+          "input_data": "",
+          "expected_result": "Agent Teams page is displayed with all expected elements"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on \"Create\" or \"New\" button",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in all required fields with valid data",
+          "input_data": "Valid data for module fields",
+          "expected_result": "All fields are populated with entered data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "New agent teams record is created and displayed in the list"
+        }
+      ],
+      "expected_result": "User successfully creates a new agent teams record and is returned to the list view",
+      "test_data": {
+        "record_name": "Test Agent Teams Record",
+        "description": "Sample agent teams for testing",
+        "status": "active"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "create",
+        "positive",
+        "critical",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to agent teams module using page.click() on the nav item. Wait for page.waitForLoadState('networkidle'). Find and click the create button using page.getByRole('button', { name: /create|new/i }). Fill form fields using page.getByLabel() or page.getByPlaceholder(). Click submit using page.getByRole('button', { name: /submit|save|create/i }). Verify success by checking for the new record in the list using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-AGENT-002",
+      "module": "Agent Teams",
+      "title": "View/Read existing agent teams record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one agent teams record exists in the system",
+        "User has navigated to the Agent Teams module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams module",
+          "input_data": "",
+          "expected_result": "Agent Teams list is displayed with existing records"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on a record in the list to open its details",
+          "input_data": "Valid record ID or name",
+          "expected_result": "Record details are displayed with all fields visible"
+        },
+        {
+          "step_number": 3,
+          "action": "Verify all fields are populated with correct data",
+          "input_data": "",
+          "expected_result": "All fields display the correct data for the selected record"
+        }
+      ],
+      "expected_result": "User successfully views the details of an existing agent teams record",
+      "test_data": {
+        "record_id": "existing-record-id"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to agent teams module. Wait for list to load using page.waitForSelector() or page.getByRole('table'). Click on a record row using page.getByRole('row').first().click() or page.getByText(/record name/i).click(). Wait for detail view using page.waitForLoadState('networkidle'). Verify fields are visible using page.getByLabel() or page.getByText()."
+    },
+    {
+      "test_case_id": "TC-AGENT-003",
+      "module": "Agent Teams",
+      "title": "Update/Edit existing agent teams record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one agent teams record exists in the system",
+        "User has navigated to and opened an existing record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing agent teams record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Edit\" or \"Update\" button",
+          "input_data": "",
+          "expected_result": "Edit form is displayed with all fields editable and current values shown"
+        },
+        {
+          "step_number": 3,
+          "action": "Modify one or more fields with valid new data",
+          "input_data": "Updated field values",
+          "expected_result": "Fields reflect the new input data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Save\" or \"Update\" button",
+          "input_data": "",
+          "expected_result": "Record is updated and user is returned to the list or detail view with updated data displayed"
+        }
+      ],
+      "expected_result": "User successfully updates an existing agent teams record with new data",
+      "test_data": {
+        "record_id": "existing-record-id",
+        "updated_name": "Updated Agent Teams",
+        "updated_description": "Updated description for testing"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find and click edit button using page.getByRole('button', { name: /edit|update/i }). Get form fields using page.getByLabel() and fill with new data. Click save using page.getByRole('button', { name: /save|submit/i }). Wait for page.waitForLoadState('networkidle'). Verify update by checking the displayed values match the input using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-AGENT-004",
+      "module": "Agent Teams",
+      "title": "Attempt to create agent teams with required fields blank",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Agent Teams create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all fields empty"
+        },
+        {
+          "step_number": 2,
+          "action": "Leave all required fields blank",
+          "input_data": "",
+          "expected_result": "Required fields remain empty"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is blocked and validation error message is displayed"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify error messages for required fields",
+          "input_data": "",
+          "expected_result": "Validation error messages clearly indicate which fields are required"
+        }
+      ],
+      "expected_result": "System prevents creation of agent teams record when required fields are blank and displays appropriate validation errors",
+      "test_data": {
+        "record_name": "",
+        "description": ""
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Do not fill any fields. Click submit using page.getByRole('button', { name: /submit|create/i }). Check for validation messages using page.getByText() or page.getByRole('alert'). Look for error text like \"required\", \"cannot be empty\", \"please fill in\". Assert validation errors are visible."
+    },
+    {
+      "test_case_id": "TC-AGENT-005",
+      "module": "Agent Teams",
+      "title": "Attempt to create agent teams with invalid data format",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Agent Teams create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)",
+          "input_data": "Invalid: date=\"not-a-date\", amount=\"-100\", email=\"invalid-email\"",
+          "expected_result": "Invalid data is entered in the fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is rejected with validation error messages"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify specific error messages for invalid fields",
+          "input_data": "",
+          "expected_result": "Error messages clearly indicate which fields have invalid data and why"
+        }
+      ],
+      "expected_result": "System rejects agent teams creation with invalid data format and displays field-specific error messages",
+      "test_data": {
+        "record_name": "Test Record",
+        "invalid_date": "invalid-date-format",
+        "negative_amount": "-500",
+        "invalid_email": "not-an-email"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Use page.getByLabel() to find fields. Fill date field with invalid format like page.getByLabel(/date/i).fill('not-a-date'). Fill number fields with negative values. Click submit using page.getByRole('button'). Check for validation messages using page.getByText() or page.getByRole('alert'). Assert error messages contain \"invalid\", \"format\", or field-specific error text."
+    },
+    {
+      "test_case_id": "TC-AGENT-006",
+      "module": "Agent Teams",
+      "title": "Attempt to create duplicate agent teams record",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "A agent teams record with specific unique data already exists in the system",
+        "User has navigated to the Agent Teams create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill form with the same data as an existing agent teams record",
+          "input_data": "Duplicate unique identifier (e.g., same name, ID, or code as existing record)",
+          "expected_result": "Form fields are populated with duplicate data"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is rejected"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify duplicate error message is displayed",
+          "input_data": "",
+          "expected_result": "Error message indicates duplicate record and suggests viewing or editing the existing record"
+        }
+      ],
+      "expected_result": "System prevents creation of duplicate agent teams records and displays appropriate error message",
+      "test_data": {
+        "record_name": "Duplicate Record Name",
+        "unique_id": "duplicate-identifier"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "medium",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Query existing records first using page.getByRole('row') to get a record's unique identifier. Fill form with that identifier. Click submit. Check for error message using page.getByText() containing \"duplicate\", \"already exists\", or \"unique\". Verify error is displayed and submission is blocked."
+    },
+    {
+      "test_case_id": "TC-AGENT-007",
+      "module": "Agent Teams",
+      "title": "Delete existing agent teams record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one agent teams record exists in the system",
+        "User has navigated to and opened an existing agent teams record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing agent teams record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Delete\" or \"Remove\" button",
+          "input_data": "",
+          "expected_result": "Deletion confirmation dialog is displayed (if applicable)"
+        },
+        {
+          "step_number": 3,
+          "action": "Confirm the deletion action",
+          "input_data": "",
+          "expected_result": "Deletion is processed and record is removed from the system"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the agent teams record is no longer visible in the list",
+          "input_data": "",
+          "expected_result": "Deleted record does not appear in the agent teams module list"
+        }
+      ],
+      "expected_result": "User successfully deletes a agent teams record and it is removed from the system",
+      "test_data": {
+        "record_id": "existing-record-id"
+      },
+      "tags": [
+        "crud",
+        "delete",
+        "positive",
+        "high",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find and click delete button using page.getByRole('button', { name: /delete|remove/i }). If confirmation dialog appears, click confirm using page.getByRole('button', { name: /confirm|yes|delete/i }). Wait for page.waitForLoadState('networkidle'). Verify deletion by checking the record is no longer in the list using page.getByText() or page.getByRole('row')."
+    },
+    {
+      "test_case_id": "TC-AGENT-008",
+      "module": "Agent Teams",
+      "title": "Search for agent teams by team name",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "Multiple agent teams records exist in the system",
+        "User has navigated to the Agent Teams module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams module",
+          "input_data": "",
+          "expected_result": "Agent Teams list page is displayed with all records"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate the search field labeled \"Search tasks\" or team search input",
+          "input_data": "",
+          "expected_result": "Search input field is visible and focused"
+        },
+        {
+          "step_number": 3,
+          "action": "Enter a partial or complete team name in the search field",
+          "input_data": "Partial team name (e.g., 'Data' if team is 'Data Processing Team')",
+          "expected_result": "Search input receives the text and search filters are applied"
+        },
+        {
+          "step_number": 4,
+          "action": "Observe the filtered results in the agent teams list",
+          "input_data": "",
+          "expected_result": "Only agent teams matching the search term are displayed in the list"
+        }
+      ],
+      "expected_result": "User successfully searches and filters agent teams by name, reducing the list to matching records",
+      "test_data": {
+        "search_term": "Data Processing"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "search",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to agent teams module. Find search input using page.getByPlaceholder(/search/i) or page.getByLabel(/search/i). Fill search with page.fill() and partial team name. Wait for list to update using page.waitForLoadState('networkidle'). Verify filtered results using page.getByRole('row') or page.getByText() to check that only matching teams are shown."
+    },
+    {
+      "test_case_id": "TC-AGENT-009",
+      "module": "Agent Teams",
+      "title": "Create agent team with capability assignment",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Agent Teams create form",
+        "Available capabilities are configured in the system"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with team configuration fields"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill in the team name with valid unique data",
+          "input_data": "Unique team name (e.g., 'Advanced Analytics Team')",
+          "expected_result": "Team name field is populated"
+        },
+        {
+          "step_number": 3,
+          "action": "Locate and interact with capability assignment section",
+          "input_data": "",
+          "expected_result": "Capability selection interface is displayed (dropdown, checkboxes, or tags)"
+        },
+        {
+          "step_number": 4,
+          "action": "Select one or more compatible capabilities for the team",
+          "input_data": "Select capabilities like 'Data Analysis', 'Reporting', 'Integration'",
+          "expected_result": "Selected capabilities are marked or added to the team configuration"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Team is created with assigned capabilities and confirmation is displayed"
+        }
+      ],
+      "expected_result": "User successfully creates a new agent team with assigned capabilities and the team appears in the list with its capabilities",
+      "test_data": {
+        "team_name": "Advanced Analytics Team",
+        "team_description": "Team for advanced analytics and reporting",
+        "capabilities": [
+          "Data Analysis",
+          "Reporting",
+          "Integration"
+        ]
+      },
+      "tags": [
+        "crud",
+        "create",
+        "positive",
+        "high",
+        "capabilities",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Fill team name using page.getByLabel(/name/i).fill(). Locate capability section using page.getByLabel(/capabilit/i) or page.getByText(/capabilit/i). Select capabilities using page.getByRole('checkbox', { name: /capabilit/i }).check() or page.getByRole('option').click(). Click submit using page.getByRole('button', { name: /submit|create/i }). Verify team with capabilities is in list using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-AGENT-010",
+      "module": "Agent Teams",
+      "title": "Manage agent team capabilities after creation",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one agent teams record with assigned capabilities exists",
+        "User has navigated to and opened an existing agent teams record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to an existing agent teams record details page",
+          "input_data": "Valid existing team record",
+          "expected_result": "Team details are displayed showing current team information and capabilities"
+        },
+        {
+          "step_number": 2,
+          "action": "Locate and click the \"Manage Capabilities\" button",
+          "input_data": "",
+          "expected_result": "Capability management interface is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Add a new capability to the team",
+          "input_data": "Select an additional capability not currently assigned",
+          "expected_result": "New capability is added to the team's capability list"
+        },
+        {
+          "step_number": 4,
+          "action": "Remove an existing capability from the team (if applicable)",
+          "input_data": "Uncheck or deselect a capability previously assigned",
+          "expected_result": "Capability is removed from the team"
+        },
+        {
+          "step_number": 5,
+          "action": "Save the capability changes",
+          "input_data": "",
+          "expected_result": "Changes are saved and team capabilities are updated in the system"
+        }
+      ],
+      "expected_result": "User successfully manages team capabilities, adding and removing capabilities as needed",
+      "test_data": {
+        "team_id": "existing-team-id",
+        "capability_to_add": "Machine Learning",
+        "capability_to_remove": "Basic Reporting"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "capabilities",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to team details. Find Manage Capabilities button using page.getByRole('button', { name: /manage.*capabilit/i }). Click to open capability interface. Add capability using page.getByRole('checkbox', { name: /machine learning/i }).check(). Remove capability using page.getByRole('checkbox', { name: /reporting/i }).uncheck(). Click save using page.getByRole('button', { name: /save|apply/i }). Wait for page.waitForLoadState('networkidle'). Verify updated capabilities in team view."
+    },
+    {
+      "test_case_id": "TC-AGENT-011",
+      "module": "Agent Teams",
+      "title": "Attempt to assign unavailable agent to team",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to Agent Teams create or edit form",
+        "Some agents in the pool are unavailable or already assigned"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams create or edit form",
+          "input_data": "",
+          "expected_result": "Create/edit form is displayed with agent assignment section"
+        },
+        {
+          "step_number": 2,
+          "action": "Attempt to select an unavailable agent from the agent pool",
+          "input_data": "Try to assign an agent marked as unavailable or already assigned",
+          "expected_result": "System may allow selection or show agent as unavailable/disabled"
+        },
+        {
+          "step_number": 3,
+          "action": "Try to submit the form with the unavailable agent assigned",
+          "input_data": "",
+          "expected_result": "Form submission is rejected or validation error is triggered"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the error message about agent availability",
+          "input_data": "",
+          "expected_result": "Error message clearly indicates the agent is unavailable or already assigned"
+        }
+      ],
+      "expected_result": "System prevents assignment of unavailable agents and displays appropriate validation error",
+      "test_data": {
+        "unavailable_agent_id": "agent-unavailable-001",
+        "team_name": "Test Team"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "agent-assignment",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to create/edit form. Find agent selection using page.getByLabel(/agent/i) or page.getByText(/assign.*agent/i). Attempt to select unavailable agent using page.getByRole('option', { name: /unavailable|already assigned/i }). Click submit using page.getByRole('button', { name: /submit|create|save/i }). Check for validation error using page.getByRole('alert') or page.getByText() containing \"unavailable\", \"already assigned\", or \"conflict\"."
+    },
+    {
+      "test_case_id": "TC-AGENT-012",
+      "module": "Agent Teams",
+      "title": "Attempt to assign incompatible capability to agent team",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to Agent Teams create or manage capabilities form",
+        "Team has assigned agents with limited capability compatibility"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Agent Teams create or manage capabilities form",
+          "input_data": "",
+          "expected_result": "Create/manage form is displayed with capability assignment options"
+        },
+        {
+          "step_number": 2,
+          "action": "Review assigned agents and their supported capabilities",
+          "input_data": "",
+          "expected_result": "Current agent assignments and their capability limits are visible"
+        },
+        {
+          "step_number": 3,
+          "action": "Attempt to assign a capability that is incompatible with one or more assigned agents",
+          "input_data": "Select a capability not supported by assigned agents (e.g., assigning 'GPU Computing' when all agents lack GPU support)",
+          "expected_result": "Capability selection may be limited or validation error is triggered upon submission"
+        },
+        {
+          "step_number": 4,
+          "action": "Submit the form with incompatible capability assignment",
+          "input_data": "",
+          "expected_result": "Form submission is rejected with compatibility validation error"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify error message about capability compatibility",
+          "input_data": "",
+          "expected_result": "Error clearly indicates which capability is incompatible and with which agents"
+        }
+      ],
+      "expected_result": "System prevents assignment of incompatible capabilities and displays detailed validation error about the mismatch",
+      "test_data": {
+        "team_name": "Basic Processing Team",
+        "assigned_agents": [
+          "agent-basic-001",
+          "agent-basic-002"
+        ],
+        "incompatible_capability": "GPU Computing"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "negative",
+        "validation",
+        "high",
+        "capabilities",
+        "agent-teams"
+      ],
+      "automation_hint": "Use Playwright: navigate to create/manage form. Identify assigned agents using page.getByText() or page.getByRole('table'). Find capability selection using page.getByLabel(/capabilit/i). Select incompatible capability using page.getByRole('checkbox', { name: /gpu|advanced/i }).check(). Click submit/save using page.getByRole('button', { name: /submit|save|create/i }). Check for validation error using page.getByRole('alert') or page.getByText() containing \"incompatible\", \"not supported\", or \"compatibility\"."
+    }
+  ]
+}

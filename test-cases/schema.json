@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Test Case Suite Schema",
+  "description": "JSON Schema (draft-07) for validating AI-consumable test case objects in the Kagen-Add QA test suite",
+  "type": "object",
+  "properties": {
+    "module_info": {
+      "type": "object",
+      "description": "Metadata about the module and its test cases",
+      "properties": {
+        "module_name": {
+          "type": "string",
+          "description": "Name of the application module"
+        },
+        "module_abbreviation": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,}$",
+          "description": "Uppercase abbreviation for the module (e.g., AUTH, DASH)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of the module's purpose"
+        }
+      },
+      "required": ["module_name", "module_abbreviation"]
+    },
+    "test_cases": {
+      "type": "array",
+      "description": "Array of test case objects for this module",
+      "items": {
+        "type": "object",
+        "description": "Individual test case object",
+        "properties": {
+          "test_case_id": {
+            "type": "string",
+            "pattern": "^TC-[A-Z]+-[0-9]+$",
+            "description": "Unique test case identifier in format TC-[MODULE_ABBREV]-[NNN]"
+          },
+          "module": {
+            "type": "string",
+            "description": "Module or feature name this test case covers"
+          },
+          "title": {
+            "type": "string",
+            "description": "Short, descriptive title of the test case"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["positive", "negative", "boundary", "edge_case"],
+            "description": "Classification of the test case type"
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"],
+            "description": "Priority level of the test case"
+          },
+          "preconditions": {
+            "type": "array",
+            "description": "Array of conditions that must be true before the test starts",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "test_steps": {
+            "type": "array",
+            "description": "Array of sequential test steps to execute",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step_number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Sequential step number"
+                },
+                "action": {
+                  "type": "string",
+                  "description": "The action to perform in this step"
+                },
+                "input_data": {
+                  "type": "string",
+                  "description": "Input data or values used for this step (empty string if no input needed)"
+                },
+                "expected_result": {
+                  "type": "string",
+                  "description": "The expected outcome of performing the action"
+                }
+              },
+              "required": ["step_number", "action", "input_data", "expected_result"],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "expected_result": {
+            "type": "string",
+            "description": "Overall expected outcome when all test steps are completed"
+          },
+          "test_data": {
+            "type": "object",
+            "description": "Input values and test data used during the test",
+            "additionalProperties": true
+          },
+          "tags": {
+            "type": "array",
+            "description": "Array of labels for filtering and categorization",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "automation_hint": {
+            "type": "string",
+            "description": "Notes for AI/automation about selectors, flow, special handling, or Playwright guidance"
+          }
+        },
+        "required": [
+          "test_case_id",
+          "module",
+          "title",
+          "type",
+          "priority",
+          "preconditions",
+          "test_steps",
+          "expected_result",
+          "test_data",
+          "tags",
+          "automation_hint"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["test_cases"],
+  "additionalProperties": false
+}
