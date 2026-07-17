@@ -1,0 +1,365 @@
+{
+  "module_info": {
+    "module_name": "Authentication",
+    "module_abbreviation": "AUTH",
+    "description": "User login, session management, and logout functionality",
+    "file_path": "test-cases/TC-AUTH-authentication.json",
+    "total_test_cases": 8,
+    "positive_cases": 3,
+    "negative_cases": 5
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-AUTH-001",
+      "module": "Authentication",
+      "title": "Successful login with valid credentials",
+      "type": "positive",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User account exists with username 'vijay' and password 'vijay@123'",
+        "User is not currently logged in"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to the application URL",
+          "input_data": "https://d1y938wmsoln1w.cloudfront.net/",
+          "expected_result": "Login page is displayed with username and password fields visible"
+        },
+        {
+          "step_number": 2,
+          "action": "Enter username in the username field",
+          "input_data": "vijay",
+          "expected_result": "The text 'vijay' appears in the username field"
+        },
+        {
+          "step_number": 3,
+          "action": "Enter password in the password field",
+          "input_data": "vijay@123",
+          "expected_result": "Password is entered and displayed as masked characters (dots/asterisks)"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the Login/Submit button",
+          "input_data": "",
+          "expected_result": "User is authenticated and redirected to the main dashboard/home screen"
+        }
+      ],
+      "expected_result": "User is successfully logged in and the application dashboard is displayed with a visible navigation menu",
+      "test_data": {
+        "username": "vijay",
+        "password": "vijay@123"
+      },
+      "tags": ["smoke", "authentication", "positive", "critical"],
+      "automation_hint": "Use Playwright: page.getByLabel('Username') or page.getByPlaceholder(/username/i) to fill the username field. Use page.getByLabel('Password') or page.getByPlaceholder(/password/i) for the password. Use page.getByRole('button', { name: /login|sign in/i }) to click the submit button. After clicking, call page.waitForLoadState('networkidle') and verify dashboard by checking page.getByRole('navigation') is visible."
+    },
+    {
+      "test_case_id": "TC-AUTH-002",
+      "module": "Authentication",
+      "title": "Session persistence after page refresh",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "User is logged in with valid credentials (vijay/vijay@123)",
+        "User is currently viewing an authenticated page (dashboard or module)"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Refresh the current page",
+          "input_data": "F5 or Ctrl+R or Command+R",
+          "expected_result": "Page begins to reload"
+        },
+        {
+          "step_number": 2,
+          "action": "Wait for page to fully load",
+          "input_data": "",
+          "expected_result": "Page reloads and displays authenticated dashboard/module without requiring re-login"
+        },
+        {
+          "step_number": 3,
+          "action": "Verify user session is still active",
+          "input_data": "",
+          "expected_result": "Navigation menu is visible, username/profile indicator shows logged-in user"
+        }
+      ],
+      "expected_result": "Session persists after page refresh; user remains authenticated without re-entering credentials",
+      "test_data": {
+        "username": "vijay",
+        "password": "vijay@123"
+      },
+      "tags": ["authentication", "positive", "session", "high"],
+      "automation_hint": "Use Playwright: After logging in with TC-AUTH-001 steps, call page.reload() to refresh. Wait for page.waitForLoadState('networkidle'). Verify user is still logged in by checking that page.getByRole('navigation') is visible and page.url() does not redirect to login page."
+    },
+    {
+      "test_case_id": "TC-AUTH-003",
+      "module": "Authentication",
+      "title": "Logout flow",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "User is logged in with valid credentials (vijay/vijay@123)",
+        "User is viewing an authenticated page with navigation menu visible"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Locate and click the logout button or user menu",
+          "input_data": "",
+          "expected_result": "Logout option is visible in the menu or a logout button is found"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the logout option",
+          "input_data": "",
+          "expected_result": "User session is terminated"
+        },
+        {
+          "step_number": 3,
+          "action": "Verify user is logged out",
+          "input_data": "",
+          "expected_result": "User is redirected to the login page and login form is displayed"
+        }
+      ],
+      "expected_result": "User is successfully logged out, session is cleared, and login page is displayed",
+      "test_data": {
+        "username": "vijay",
+        "password": "vijay@123"
+      },
+      "tags": ["authentication", "positive", "logout", "high"],
+      "automation_hint": "Use Playwright: After logging in, look for logout button using page.getByRole('button', { name: /logout|sign out|exit/i }) or in a user menu accessed via page.getByRole('button', { name: /user|profile|account/i }). Click logout and verify redirect with page.waitForLoadState('networkidle'). Confirm page.url() contains login page path and login form is visible with page.getByLabel('Username')."
+    },
+    {
+      "test_case_id": "TC-AUTH-004",
+      "module": "Authentication",
+      "title": "Login with wrong password",
+      "type": "negative",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User account exists with username 'vijay' and correct password 'vijay@123'",
+        "User is not currently logged in"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to the application URL",
+          "input_data": "https://d1y938wmsoln1w.cloudfront.net/",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Enter username in the username field",
+          "input_data": "vijay",
+          "expected_result": "Username 'vijay' is entered"
+        },
+        {
+          "step_number": 3,
+          "action": "Enter incorrect password in the password field",
+          "input_data": "wrongpassword123",
+          "expected_result": "Password is masked in the field"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the Login/Submit button",
+          "input_data": "",
+          "expected_result": "Login attempt fails and error message is displayed"
+        }
+      ],
+      "expected_result": "Login is rejected; user remains on login page with error message indicating invalid credentials",
+      "test_data": {
+        "username": "vijay",
+        "password": "wrongpassword123",
+        "invalid_reason": "incorrect password"
+      },
+      "tags": ["authentication", "negative", "critical", "invalid-credentials"],
+      "automation_hint": "Use Playwright: Navigate to login page with page.goto(). Fill username with page.getByLabel('Username').fill('vijay'). Fill password with page.getByLabel('Password').fill('wrongpassword123'). Click login with page.getByRole('button', { name: /login|sign in/i }).click(). Wait for page.waitForLoadState('networkidle'). Verify error message appears using page.getByText(/invalid|incorrect|wrong/i) or page.locator('[role=\"alert\"]')."
+    },
+    {
+      "test_case_id": "TC-AUTH-005",
+      "module": "Authentication",
+      "title": "Login with empty username",
+      "type": "negative",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is not currently logged in",
+        "Browser supports HTML5 form validation or application implements client-side validation"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to the application URL",
+          "input_data": "https://d1y938wmsoln1w.cloudfront.net/",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Leave username field empty",
+          "input_data": "",
+          "expected_result": "Username field remains empty"
+        },
+        {
+          "step_number": 3,
+          "action": "Enter a password in the password field",
+          "input_data": "vijay@123",
+          "expected_result": "Password is entered and masked"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the Login/Submit button or attempt submission",
+          "input_data": "",
+          "expected_result": "Form validation prevents submission or login is rejected with error"
+        }
+      ],
+      "expected_result": "Login is rejected; validation error is displayed indicating username is required or missing",
+      "test_data": {
+        "username": "",
+        "password": "vijay@123",
+        "invalid_reason": "empty username field"
+      },
+      "tags": ["authentication", "negative", "critical", "validation", "required-field"],
+      "automation_hint": "Use Playwright: Navigate to login page. Leave username field empty (do not fill). Fill password with page.getByLabel('Password').fill('vijay@123'). Click login with page.getByRole('button', { name: /login|sign in/i }).click(). Verify validation error using page.getByText(/required|username/i) or browser native validation via page.evaluate(() => document.querySelector('input[type=\"text\"]').validity.valid)."
+    },
+    {
+      "test_case_id": "TC-AUTH-006",
+      "module": "Authentication",
+      "title": "Login with empty password",
+      "type": "negative",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is not currently logged in",
+        "Browser supports HTML5 form validation or application implements client-side validation"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to the application URL",
+          "input_data": "https://d1y938wmsoln1w.cloudfront.net/",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Enter username in the username field",
+          "input_data": "vijay",
+          "expected_result": "Username is entered"
+        },
+        {
+          "step_number": 3,
+          "action": "Leave password field empty",
+          "input_data": "",
+          "expected_result": "Password field remains empty"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the Login/Submit button or attempt submission",
+          "input_data": "",
+          "expected_result": "Form validation prevents submission or login is rejected with error"
+        }
+      ],
+      "expected_result": "Login is rejected; validation error is displayed indicating password is required or missing",
+      "test_data": {
+        "username": "vijay",
+        "password": "",
+        "invalid_reason": "empty password field"
+      },
+      "tags": ["authentication", "negative", "critical", "validation", "required-field"],
+      "automation_hint": "Use Playwright: Navigate to login page. Fill username with page.getByLabel('Username').fill('vijay'). Leave password field empty (do not fill). Click login with page.getByRole('button', { name: /login|sign in/i }).click(). Verify validation error using page.getByText(/required|password/i) or browser native validation via page.evaluate(() => document.querySelector('input[type=\"password\"]').validity.valid)."
+    },
+    {
+      "test_case_id": "TC-AUTH-007",
+      "module": "Authentication",
+      "title": "Login with non-existent username",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "Username 'nonexistent_user' does not exist in the system",
+        "User is not currently logged in"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to the application URL",
+          "input_data": "https://d1y938wmsoln1w.cloudfront.net/",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Enter non-existent username",
+          "input_data": "nonexistent_user",
+          "expected_result": "Username is entered in the field"
+        },
+        {
+          "step_number": 3,
+          "action": "Enter a password in the password field",
+          "input_data": "somepassword123",
+          "expected_result": "Password is masked in the field"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the Login/Submit button",
+          "input_data": "",
+          "expected_result": "Login attempt fails and error message is displayed"
+        }
+      ],
+      "expected_result": "Login is rejected; user remains on login page with error indicating user account not found or invalid credentials",
+      "test_data": {
+        "username": "nonexistent_user",
+        "password": "somepassword123",
+        "invalid_reason": "non-existent username"
+      },
+      "tags": ["authentication", "negative", "high", "user-not-found"],
+      "automation_hint": "Use Playwright: Navigate to login page. Fill username with page.getByLabel('Username').fill('nonexistent_user'). Fill password with page.getByLabel('Password').fill('somepassword123'). Click login with page.getByRole('button', { name: /login|sign in/i }).click(). Wait for page.waitForLoadState('networkidle'). Verify error message using page.getByText(/not found|invalid|does not exist/i) or page.locator('[role=\"alert\"]')."
+    },
+    {
+      "test_case_id": "TC-AUTH-008",
+      "module": "Authentication",
+      "title": "Login with SQL injection in username field",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "Application has input validation to prevent SQL injection attacks",
+        "User is not currently logged in"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to the application URL",
+          "input_data": "https://d1y938wmsoln1w.cloudfront.net/",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Enter SQL injection payload in the username field",
+          "input_data": "' OR '1'='1",
+          "expected_result": "Injection payload is entered in the field"
+        },
+        {
+          "step_number": 3,
+          "action": "Enter a password in the password field",
+          "input_data": "anypassword",
+          "expected_result": "Password is masked in the field"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the Login/Submit button",
+          "input_data": "",
+          "expected_result": "Login attempt is processed and rejected safely without executing injected SQL"
+        }
+      ],
+      "expected_result": "Login is rejected; application displays error message and does not allow unauthorized access; SQL injection payload is treated as literal string and not executed",
+      "test_data": {
+        "username": "' OR '1'='1",
+        "password": "anypassword",
+        "invalid_reason": "SQL injection attempt",
+        "attack_type": "SQL injection"
+      },
+      "tags": ["authentication", "negative", "high", "security", "sql-injection"],
+      "automation_hint": "Use Playwright: Navigate to login page. Fill username with page.getByLabel('Username').fill(\"' OR '1'='1\"). Fill password with page.getByLabel('Password').fill('anypassword'). Click login with page.getByRole('button', { name: /login|sign in/i }).click(). Wait for page.waitForLoadState('networkidle'). Verify that user is NOT authenticated (page.url() should not change to authenticated dashboard). Verify error message appears or login fails gracefully without database errors."
+    }
+  ]
+}

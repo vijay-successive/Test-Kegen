@@ -1,0 +1,316 @@
+{
+  "suite_metadata": {
+    "name": "Kagen-Add Test Suite",
+    "version": "1.0.0",
+    "created_at": "2026-07-15T12:46:03.286Z",
+    "app_url": "https://d1y938wmsoln1w.cloudfront.net/"
+  },
+  "modules": [
+    {
+      "name": "Authentication",
+      "abbreviation": "AUTH",
+      "slug": "authentication",
+      "description": "Login page and authentication",
+      "file_path": "TC-AUTH-authentication.json",
+      "test_case_count": 8,
+      "positive_count": 3,
+      "negative_count": 5,
+      "crud_coverage": [],
+      "priority_distribution": {
+        "critical": 4,
+        "high": 4
+      }
+    },
+    {
+      "name": "Mission Control",
+      "abbreviation": "MISSION",
+      "slug": "mission-control",
+      "description": "Mission Control",
+      "file_path": "TC-MISSION-mission-control.json",
+      "test_case_count": 12,
+      "positive_count": 7,
+      "negative_count": 5,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 2,
+        "high": 8,
+        "medium": 2
+      }
+    },
+    {
+      "name": "Objectives",
+      "abbreviation": "OBJECTIVES",
+      "slug": "objectives",
+      "description": "Objectives management",
+      "file_path": "TC-OBJECTIVES-objectives.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Agent Teams",
+      "abbreviation": "AGENT",
+      "slug": "agent-teams",
+      "description": "Agent Teams management",
+      "file_path": "TC-AGENT-agent-teams.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Delivery Pipeline",
+      "abbreviation": "DELIVERY",
+      "slug": "delivery-pipeline",
+      "description": "Delivery Pipeline",
+      "file_path": "TC-DELIVERY-delivery-pipeline.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Human Review",
+      "abbreviation": "REVIEW",
+      "slug": "human-review",
+      "description": "Human Review",
+      "file_path": "TC-REVIEW-human-review.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Risk",
+      "abbreviation": "RISK",
+      "slug": "risk",
+      "description": "Risk management",
+      "file_path": "TC-RISK-risk.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Observability",
+      "abbreviation": "OBSERVABILITY",
+      "slug": "observability",
+      "description": "Observability",
+      "file_path": "TC-OBSERVABILITY-observability.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Knowledge",
+      "abbreviation": "KNOWLEDGE",
+      "slug": "knowledge",
+      "description": "Knowledge management",
+      "file_path": "TC-KNOWLEDGE-knowledge.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Documentation Hub",
+      "abbreviation": "DOCS",
+      "slug": "documentation-hub",
+      "description": "Documentation Hub",
+      "file_path": "TC-DOCS-documentation-hub.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Reports",
+      "abbreviation": "REPORTS",
+      "slug": "reports",
+      "description": "Reports",
+      "file_path": "TC-REPORTS-reports.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "GitHub Issues",
+      "abbreviation": "GHISSUES",
+      "slug": "github-issues",
+      "description": "GitHub Issues",
+      "file_path": "TC-GITHUB_ISSUES-github-issues.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "GitHub PRs",
+      "abbreviation": "GHPRS",
+      "slug": "github-prs",
+      "description": "GitHub PRs",
+      "file_path": "TC-GITHUB_PRS-github-prs.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Roadmap",
+      "abbreviation": "ROADMAP",
+      "slug": "roadmap",
+      "description": "Roadmap",
+      "file_path": "TC-ROADMAP-roadmap.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Worktrees",
+      "abbreviation": "WORKTREES",
+      "slug": "worktrees",
+      "description": "Worktrees",
+      "file_path": "TC-WORKTREES-worktrees.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    },
+    {
+      "name": "Flows",
+      "abbreviation": "FLOWS",
+      "slug": "flows",
+      "description": "Flows",
+      "file_path": "TC-FLOWS-flows.json",
+      "test_case_count": 7,
+      "positive_count": 4,
+      "negative_count": 3,
+      "crud_coverage": [
+        "create",
+        "read"
+      ],
+      "priority_distribution": {
+        "critical": 1,
+        "high": 4,
+        "medium": 1
+      }
+    }
+  ],
+  "suite_statistics": {
+    "total_modules": 16,
+    "total_test_cases": 118,
+    "total_positive": 66,
+    "total_negative": 52
+  }
+}

@@ -1,0 +1,656 @@
+{
+  "module_info": {
+    "name": "Mission Control",
+    "abbreviation": "MISSION",
+    "description": "Mission Control module for managing delivery operations with task creation, status tracking, team assignment, search functionality, and operational metrics dashboard",
+    "url": "mission-control",
+    "crud_coverage": [
+      "create",
+      "read",
+      "update",
+      "delete"
+    ]
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC-MISSION-001",
+      "module": "Mission Control",
+      "title": "Create new mission control record with valid data",
+      "type": "positive",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module",
+          "input_data": "",
+          "expected_result": "Mission Control page is displayed with all expected elements"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on \"Create\" or \"New\" button",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all required fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in all required fields with valid data",
+          "input_data": "Valid data for module fields",
+          "expected_result": "All fields are populated with entered data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "New mission control record is created and displayed in the list"
+        }
+      ],
+      "expected_result": "User successfully creates a new mission control record and is returned to the list view",
+      "test_data": {
+        "record_name": "Test Mission Control Record",
+        "description": "Sample mission control for testing",
+        "status": "active"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "create",
+        "positive",
+        "critical",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control module using page.click() on the nav item. Wait for page.waitForLoadState('networkidle'). Find and click the create button using page.getByRole('button', { name: /create|new/i }). Fill form fields using page.getByLabel() or page.getByPlaceholder(). Click submit using page.getByRole('button', { name: /submit|save|create/i }). Verify success by checking for the new record in the list using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-MISSION-002",
+      "module": "Mission Control",
+      "title": "View/Read existing mission control record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one mission control record exists in the system",
+        "User has navigated to the Mission Control module"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module",
+          "input_data": "",
+          "expected_result": "Mission Control list is displayed with existing records"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on a record in the list to open its details",
+          "input_data": "Valid record ID or name",
+          "expected_result": "Record details are displayed with all fields visible"
+        },
+        {
+          "step_number": 3,
+          "action": "Verify all fields are populated with correct data",
+          "input_data": "",
+          "expected_result": "All fields display the correct data for the selected record"
+        }
+      ],
+      "expected_result": "User successfully views the details of an existing mission control record",
+      "test_data": {
+        "record_id": "existing-record-id"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "read",
+        "positive",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control module. Wait for list to load using page.waitForSelector() or page.getByRole('table'). Click on a record row using page.getByRole('row').first().click() or page.getByText(/record name/i).click(). Wait for detail view using page.waitForLoadState('networkidle'). Verify fields are visible using page.getByLabel() or page.getByText()."
+    },
+    {
+      "test_case_id": "TC-MISSION-003",
+      "module": "Mission Control",
+      "title": "Update/Edit existing mission control record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one mission control record exists in the system",
+        "User has navigated to and opened an existing record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing mission control record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Edit\" or \"Update\" button",
+          "input_data": "",
+          "expected_result": "Edit form is displayed with all fields editable and current values shown"
+        },
+        {
+          "step_number": 3,
+          "action": "Modify one or more fields with valid new data",
+          "input_data": "Updated field values",
+          "expected_result": "Fields reflect the new input data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the \"Save\" or \"Update\" button",
+          "input_data": "",
+          "expected_result": "Record is updated and user is returned to the list or detail view with updated data displayed"
+        }
+      ],
+      "expected_result": "User successfully updates an existing mission control record with new data",
+      "test_data": {
+        "record_id": "existing-record-id",
+        "updated_name": "Updated Mission Control",
+        "updated_description": "Updated description for testing"
+      },
+      "tags": [
+        "crud",
+        "update",
+        "positive",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find and click edit button using page.getByRole('button', { name: /edit|update/i }). Get form fields using page.getByLabel() and fill with new data. Click save using page.getByRole('button', { name: /save|submit/i }). Wait for page.waitForLoadState('networkidle'). Verify update by checking the displayed values match the input using page.getByText()."
+    },
+    {
+      "test_case_id": "TC-MISSION-004",
+      "module": "Mission Control",
+      "title": "Attempt to create mission control with required fields blank",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed with all fields empty"
+        },
+        {
+          "step_number": 2,
+          "action": "Leave all required fields blank",
+          "input_data": "",
+          "expected_result": "Required fields remain empty"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is blocked and validation error message is displayed"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify error messages for required fields",
+          "input_data": "",
+          "expected_result": "Validation error messages clearly indicate which fields are required"
+        }
+      ],
+      "expected_result": "System prevents creation of mission control record when required fields are blank and displays appropriate validation errors",
+      "test_data": {
+        "record_name": "",
+        "description": ""
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Do not fill any fields. Click submit using page.getByRole('button', { name: /submit|create/i }). Check for validation messages using page.getByText() or page.getByRole('alert'). Look for error text like \"required\", \"cannot be empty\", \"please fill in\". Assert validation errors are visible."
+    },
+    {
+      "test_case_id": "TC-MISSION-005",
+      "module": "Mission Control",
+      "title": "Attempt to create mission control with invalid data format",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill form fields with invalid data (wrong date format, negative numbers where positive expected, invalid email, etc.)",
+          "input_data": "Invalid: date=\"not-a-date\", amount=\"-100\", email=\"invalid-email\"",
+          "expected_result": "Invalid data is entered in the fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is rejected with validation error messages"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify specific error messages for invalid fields",
+          "input_data": "",
+          "expected_result": "Error messages clearly indicate which fields have invalid data and why"
+        }
+      ],
+      "expected_result": "System rejects mission control creation with invalid data format and displays field-specific error messages",
+      "test_data": {
+        "record_name": "Test Record",
+        "invalid_date": "invalid-date-format",
+        "negative_amount": "-500",
+        "invalid_email": "not-an-email"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Use page.getByLabel() to find fields. Fill date field with invalid format like page.getByLabel(/date/i).fill('not-a-date'). Fill number fields with negative values. Click submit using page.getByRole('button'). Check for validation messages using page.getByText() or page.getByRole('alert'). Assert error messages contain \"invalid\", \"format\", or field-specific error text."
+    },
+    {
+      "test_case_id": "TC-MISSION-006",
+      "module": "Mission Control",
+      "title": "Attempt to create duplicate mission control record",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "A mission control record with specific unique data already exists in the system",
+        "User has navigated to the Mission Control create form"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control create form",
+          "input_data": "",
+          "expected_result": "Create form is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Fill form with the same data as an existing mission control record",
+          "input_data": "Duplicate unique identifier (e.g., same name, ID, or code as existing record)",
+          "expected_result": "Form fields are populated with duplicate data"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the \"Submit\" or \"Create\" button",
+          "input_data": "",
+          "expected_result": "Form submission is rejected"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify duplicate error message is displayed",
+          "input_data": "",
+          "expected_result": "Error message indicates duplicate record and suggests viewing or editing the existing record"
+        }
+      ],
+      "expected_result": "System prevents creation of duplicate mission control records and displays appropriate error message",
+      "test_data": {
+        "record_name": "Duplicate Record Name",
+        "unique_id": "duplicate-identifier"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "medium",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to create form. Query existing records first using page.getByRole('row') to get a record's unique identifier. Fill form with that identifier. Click submit. Check for error message using page.getByText() containing \"duplicate\", \"already exists\", or \"unique\". Verify error is displayed and submission is blocked."
+    },
+    {
+      "test_case_id": "TC-MISSION-007",
+      "module": "Mission Control",
+      "title": "Delete existing mission control record",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "At least one mission control record exists in the system",
+        "User has navigated to and opened an existing mission control record"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to and open an existing mission control record",
+          "input_data": "Valid record ID",
+          "expected_result": "Record details page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the \"Delete\" or \"Remove\" button",
+          "input_data": "",
+          "expected_result": "Deletion confirmation dialog is displayed (if applicable)"
+        },
+        {
+          "step_number": 3,
+          "action": "Confirm the deletion action",
+          "input_data": "",
+          "expected_result": "Deletion is processed and record is removed from the system"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the mission control record is no longer visible in the list",
+          "input_data": "",
+          "expected_result": "Deleted record does not appear in the mission control module list"
+        }
+      ],
+      "expected_result": "User successfully deletes a mission control record and it is removed from the system",
+      "test_data": {
+        "record_id": "existing-record-id"
+      },
+      "tags": [
+        "crud",
+        "delete",
+        "positive",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to record details. Find and click delete button using page.getByRole('button', { name: /delete|remove/i }). If confirmation dialog appears, click confirm using page.getByRole('button', { name: /confirm|yes|delete/i }). Wait for page.waitForLoadState('networkidle'). Verify deletion by checking the record is no longer in the list using page.getByText() or page.getByRole('row')."
+    },
+    {
+      "test_case_id": "TC-MISSION-008",
+      "module": "Mission Control",
+      "title": "Search for mission tasks by name and verify filtered results display",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control module",
+        "At least one mission task exists in the system with a searchable name"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module",
+          "input_data": "",
+          "expected_result": "Mission Control dashboard is displayed with task status columns (PLANNING, IN PROGRESS, AI REVIEW, HUMAN REVIEW, DONE) and search field visible"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the search field and type a task name",
+          "input_data": "Test Task Search",
+          "expected_result": "Search field is focused and accepts input text"
+        },
+        {
+          "step_number": 3,
+          "action": "Press Enter or wait for auto-search to execute",
+          "input_data": "",
+          "expected_result": "Task list is filtered to show only tasks matching the search term"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify search results contain only matching tasks",
+          "input_data": "",
+          "expected_result": "Filtered results display tasks that match the search query in the appropriate status columns"
+        }
+      ],
+      "expected_result": "User successfully searches for mission tasks by name and filtered results are displayed accurately",
+      "test_data": {
+        "search_term": "Test Task Search",
+        "expected_matches": "1+"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "search",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control. Wait for dashboard to load using page.waitForLoadState('networkidle'). Find search field using page.getByPlaceholder(/search tasks/i). Click and type search term using page.getByPlaceholder(/search tasks/i).fill('search text'). Wait for results to update. Verify filtered tasks are visible using page.getByRole('heading', {name: task_name}). Count displayed tasks in status columns."
+    },
+    {
+      "test_case_id": "TC-MISSION-009",
+      "module": "Mission Control",
+      "title": "Create new mission task and verify it appears in PLANNING status column",
+      "type": "positive",
+      "priority": "critical",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control module",
+        "User is on the Mission Control dashboard"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module and view the dashboard",
+          "input_data": "",
+          "expected_result": "Mission Control dashboard is displayed with status columns and '+New Task' button visible"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the '+New Task' button",
+          "input_data": "",
+          "expected_result": "Task creation form or modal is displayed with input fields for task details"
+        },
+        {
+          "step_number": 3,
+          "action": "Fill in task name and other required fields",
+          "input_data": "Task Name: Automation Testing Task, Description: Test task for automation",
+          "expected_result": "Form fields are populated with entered task data"
+        },
+        {
+          "step_number": 4,
+          "action": "Click 'Create' or 'Save' button to submit the task",
+          "input_data": "",
+          "expected_result": "Task creation form closes and user is returned to dashboard"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify the new task appears in the PLANNING status column",
+          "input_data": "",
+          "expected_result": "New task is visible in the PLANNING column and the column count increments from 0 to 1 or higher"
+        }
+      ],
+      "expected_result": "User successfully creates a new mission task and it appears in the PLANNING status column on the dashboard",
+      "test_data": {
+        "task_name": "Automation Testing Task",
+        "task_description": "Test task for automation",
+        "expected_status": "PLANNING"
+      },
+      "tags": [
+        "smoke",
+        "crud",
+        "create",
+        "positive",
+        "critical",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control and wait for dashboard. Find and click '+New Task' button using page.getByRole('button', {name: /new task/i}). Wait for form to appear. Fill task name using page.getByLabel(/task name|title/i).fill(). Fill description using page.getByLabel(/description/i).fill(). Click save using page.getByRole('button', {name: /create|save|submit/i}). Verify task appears in PLANNING column using page.getByText(/planning/i) and count the cards within that column."
+    },
+    {
+      "test_case_id": "TC-MISSION-010",
+      "module": "Mission Control",
+      "title": "Filter tasks by status column and verify status count accuracy",
+      "type": "positive",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control module",
+        "Mission tasks exist in various status states (PLANNING, IN PROGRESS, AI REVIEW, HUMAN REVIEW, DONE)"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module",
+          "input_data": "",
+          "expected_result": "Mission Control dashboard is displayed with all status columns visible"
+        },
+        {
+          "step_number": 2,
+          "action": "Observe the status columns showing task counts (PLANNING, IN PROGRESS, AI REVIEW, HUMAN REVIEW, DONE)",
+          "input_data": "",
+          "expected_result": "Each status column displays a numeric count of tasks in that status"
+        },
+        {
+          "step_number": 3,
+          "action": "Click on one of the status columns or view the status section to filter tasks",
+          "input_data": "IN PROGRESS status",
+          "expected_result": "Tasks are filtered or displayed specifically for the selected status"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify the displayed task count matches the number shown in the status header",
+          "input_data": "",
+          "expected_result": "The number of tasks displayed matches the count indicator in the status column header"
+        }
+      ],
+      "expected_result": "User can view status-filtered task counts and the counts accurately reflect the tasks in each status",
+      "test_data": {
+        "statuses": ["PLANNING", "IN PROGRESS", "AI REVIEW", "HUMAN REVIEW", "DONE"]
+      },
+      "tags": [
+        "crud",
+        "read",
+        "positive",
+        "filter",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control dashboard. Wait for status columns to load using page.waitForLoadState('networkidle'). Get all status column headers using page.getByRole('heading', {name: /planning|in progress|ai review|human review|done/i}). For each status, count tasks displayed using page.locator('xpath//[contains(text(),\"<status>\")]/..//[role=article]'). Extract numeric counts from status headers using page.getByText(/\\d+ tasks/).isVisible(). Compare displayed count to actual task cards in that column."
+    },
+    {
+      "test_case_id": "TC-MISSION-011",
+      "module": "Mission Control",
+      "title": "Attempt to create task with missing required name field and verify validation error",
+      "type": "negative",
+      "priority": "high",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control module",
+        "Task creation form is accessible"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module",
+          "input_data": "",
+          "expected_result": "Mission Control dashboard is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Click '+New Task' button to open task creation form",
+          "input_data": "",
+          "expected_result": "Task creation form is displayed with all required fields"
+        },
+        {
+          "step_number": 3,
+          "action": "Leave the task name field empty and fill only optional fields",
+          "input_data": "Description: Task description only, no name provided",
+          "expected_result": "Task name field remains empty while other fields may be populated"
+        },
+        {
+          "step_number": 4,
+          "action": "Click 'Create' or 'Save' button without filling the required name field",
+          "input_data": "",
+          "expected_result": "Form submission is prevented and validation error message is displayed"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify error message indicates the task name is required",
+          "input_data": "",
+          "expected_result": "Clear error message displays such as 'Task name is required' or similar validation message"
+        }
+      ],
+      "expected_result": "System prevents creation of mission task without required name field and displays appropriate validation error",
+      "test_data": {
+        "task_name": "",
+        "task_description": "Test description without name"
+      },
+      "tags": [
+        "crud",
+        "create",
+        "negative",
+        "validation",
+        "high",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control and open create form using page.getByRole('button', {name: /new task/i}). Do NOT fill task name field. Fill description using page.getByLabel(/description/i).fill(). Click save using page.getByRole('button', {name: /create|save|submit/i}). Check for validation error using page.getByRole('alert') or page.getByText(/required|must|name|field/).isVisible(). Assert that form does NOT submit (modal remains open or page.url() does not change)."
+    },
+    {
+      "test_case_id": "TC-MISSION-012",
+      "module": "Mission Control",
+      "title": "Attempt search with special characters and verify graceful handling",
+      "type": "negative",
+      "priority": "medium",
+      "preconditions": [
+        "Application is accessible at https://d1y938wmsoln1w.cloudfront.net/",
+        "User is logged in as 'vijay'",
+        "User has navigated to the Mission Control module",
+        "Search field is visible and functional"
+      ],
+      "test_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to Mission Control module",
+          "input_data": "",
+          "expected_result": "Mission Control dashboard is displayed with search field visible"
+        },
+        {
+          "step_number": 2,
+          "action": "Click on the search field and enter special characters or invalid search string",
+          "input_data": "!@#$%^&*() OR <script> DROP TABLE",
+          "expected_result": "Search field accepts the input without crashing"
+        },
+        {
+          "step_number": 3,
+          "action": "Press Enter or trigger search",
+          "input_data": "",
+          "expected_result": "Search executes without errors or security vulnerabilities"
+        },
+        {
+          "step_number": 4,
+          "action": "Verify application displays empty results or appropriate no-results message",
+          "input_data": "",
+          "expected_result": "Application handles the search gracefully and displays 'No results found' or similar message instead of error"
+        }
+      ],
+      "expected_result": "System handles searches with special characters gracefully without errors or security issues",
+      "test_data": {
+        "search_term": "!@#$%^&*()",
+        "expected_result": "No results or no-results message displayed"
+      },
+      "tags": [
+        "crud",
+        "read",
+        "negative",
+        "search",
+        "security",
+        "medium",
+        "mission-control"
+      ],
+      "automation_hint": "Use Playwright: navigate to mission control. Get search field using page.getByPlaceholder(/search tasks/i). Type special characters using page.getByPlaceholder().fill('!@#$%^&*()'). Press Enter using page.keyboard.press('Enter'). Wait for results using page.waitForLoadState('networkidle'). Assert page does not show error state using !page.getByRole('alert', {name: /error|failed/i}).isVisible(). Check for 'no results' message using page.getByText(/no results|nothing found|try.*search/i).isVisible()."
+    }
+  ]
+}
